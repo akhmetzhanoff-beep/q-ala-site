@@ -125,7 +125,7 @@ body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bot
 <section class="view" id="v-home">
   <h1>Компания сейчас</h1>
   <p class="sub" id="nowLine">Подключаюсь к HQ…</p><button class="ghost say" id="sayHome" hidden style="margin-bottom:16px">Озвучить сводку</button>
-  <div class="panel" id="goalDay" style="margin-bottom:12px"></div><div class="kpis" id="kpis"></div>
+  <div class="panel" id="goalDay" style="margin-bottom:12px"></div><div class="panel" id="analysisDay" style="margin-bottom:12px"></div><div class="kpis" id="kpis"></div>
   <div class="grid2">
     <div class="panel"><h3>Действия агентов за 24 часа</h3><div class="hours" id="hours"></div><div class="hx"><span>−24 ч</span><span>−12 ч</span><span>сейчас</span></div></div>
     <div class="panel"><h3>Задачи по статусам</h3><div class="stack" id="tstack"></div><div class="legend" id="tlegend"></div><h3 style="margin-top:22px">Самые активные за сутки</h3><div id="topAg"></div></div>
@@ -388,7 +388,14 @@ const short=s=>{s=String(s||'').replace(/\s+/g,' ').replace(/^[^:]{0,40}·\s*/,'
   const uniq=[...new Set(jj.map(j=>short(j.what)).filter(Boolean))].slice(0,4);
   return `<div class="panel" style="margin-bottom:10px"><b style="font-size:17px">${nm}</b>${nums.length?`<div style="margin-top:6px">${nums.join(' · ')}</div>`:''}${uniq.length?'<div style="margin-top:6px">'+uniq.map(s=>'— '+esc(s)).join('<br>')+'</div>':''}</div>`}).join('');
  box.innerHTML=html+(idle.length?`<div class="note" style="margin:4px 2px">Без движения: ${idle.join(', ')}</div>`:'')+(J.filter(j=>!used.has(j)).length?`<div class="note" style="margin:4px 2px">Прочее: ${J.filter(j=>!used.has(j)).length} действий</div>`:'')}
-function renderAll(){renderReport();renderLive();renderHealth();renderMarketing();renderLeads();renderOrg();renderCharts();renderIdeas();renderNow();renderHome();renderAgents();renderInbox();renderNeed();renderProjects();renderMoney();renderFeed();renderSales();renderPlans();renderWins();renderMetrics();renderTg();renderPlan();document.querySelectorAll('.view').forEach(nfText)}
+
+// «Анализ дня»: строки АНАЛИЗ / АРХИВ ПРАВИЛА, которые утренняя задача пишет в лист «Правила»
+function renderAnalysis(){const box=document.getElementById('analysisDay');if(!box)return;const all=(data['Правила']||[]).slice(1).filter(r=>/^\s*(АНАЛИЗ|АРХИВ ПРАВИЛА)/i.test(r[0]||''));
+ if(!all.length){box.innerHTML='<h3>Анализ дня</h3><p class="sub" style="margin:0">Каждое утро в 09:41 система сравнивает вчерашние цифры со средними за неделю и сама меняет правила для агентов. Первый разбор появится здесь завтра.</p>';return}
+ const dates=all.map(r=>String(r[2]||'').slice(0,10)).filter(Boolean).sort();const last=dates[dates.length-1]||'';const today=all.filter(r=>String(r[2]||'').slice(0,10)===last);
+ const item=r=>{const t=String(r[0]).replace(/^\s*АНАЛИЗ\s*[\d.\-]*\s*:?\s*/i,'');const arch=/^\s*АРХИВ/i.test(r[0]);return `<div class="list-row" style="padding:8px 0;border-top:1px solid var(--line,#2a2f3a)"><b style="color:${arch?'#ff8a8a':'var(--acc,#6f8cff)'}">${arch?'Убрали':'Меняем'}</b> · ${esc(t)}${r[1]?` <span class="note">(${esc(r[1])})</span>`:''}</div>`};
+ box.innerHTML=`<h3>Анализ дня${last?' · '+esc(last):''}</h3>`+today.slice(0,8).map(item).join('')+(today.length>8?`<p class="note">и ещё ${today.length-8}</p>`:'')}
+function renderAll(){renderAnalysis();renderReport();renderLive();renderHealth();renderMarketing();renderLeads();renderOrg();renderCharts();renderIdeas();renderNow();renderHome();renderAgents();renderInbox();renderNeed();renderProjects();renderMoney();renderFeed();renderSales();renderPlans();renderWins();renderMetrics();renderTg();renderPlan();document.querySelectorAll('.view').forEach(nfText)}
 function now(){return new Date().toLocaleString('ru-RU',{timeZone:'Asia/Almaty',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})}
 async function append(type,text,link=''){if(!mcp){$('status').textContent='Нет связи с HQ.';return false}$('status').textContent='Отправляю…';try{const row=[now(),type,text,link,'новое','',''];await mcp.callTool(SRV,'append_values',{spreadsheetId:SID,range:'Входящие!A1',values:[row]});$('status').textContent='Принято. Ответ появится здесь после ближайшей смены.';(data['Входящие']=data['Входящие']||[[]]).push(row);renderInbox();renderHome();return true}catch(e){$('status').innerHTML='<span class="err">Не отправилось: '+esc(e?.code||e?.message||'ошибка')+'</span>';return false}}
 $('send').onclick=async()=>{const t=$('msg').value.trim();if(!t)return;const link=(t.match(/https:\/\/\S+/)||[''])[0];if(await append(link?'ссылка':(voiceUsed?'голос':'текст'),t,link)){$('msg').value='';voiceUsed=false}};
@@ -404,7 +411,7 @@ $('lq').addEventListener('input',renderLeads);
 $('sayHome').onclick=e=>say(homeSummary(),e.currentTarget,'Озвучить сводку');
 (async()=>{TTS=await claude.use('tts');document.querySelectorAll('.say').forEach(b=>b.hidden=!TTS)})();
 (async()=>{mcp=await claude.use('mcp');if(!mcp){$('nowLine').innerHTML='<span class="err">Нет ключа доступа. Открой Monica по ссылке с ключом, потом добавь на экран Домой.</span>';return}
-for(const name of ['Регламент','Агенты (задачи по расписанию)','План и рынок','Входящие','Блокеры','Оргструктура','Проекты','Задачи','Журнал','Финансы','Метрики','Telegram','Лиды','Планы агентов','Здоровье','Регионы'])mcp.watchTool(SRV,'get_values',{spreadsheetId:SID,range:name+'!A1:J500'},ev=>{if(ev.type==='data'){const v=findValues(ev.result?.payload);if(v){data[name]=v;renderAll()}}},{refetchInterval:60000});
+for(const name of ['Регламент','Агенты (задачи по расписанию)','План и рынок','Входящие','Блокеры','Оргструктура','Проекты','Задачи','Журнал','Финансы','Метрики','Telegram','Лиды','Планы агентов','Здоровье','Регионы','Правила'])mcp.watchTool(SRV,'get_values',{spreadsheetId:SID,range:name+'!A1:J500'},ev=>{if(ev.type==='data'){const v=findValues(ev.result?.payload);if(v){data[name]=v;renderAll()}}},{refetchInterval:60000});
 setInterval(renderNow,60000)})();
 }
 </script>
