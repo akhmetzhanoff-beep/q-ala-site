@@ -372,7 +372,7 @@ payH:"Оплата доступа",payP:"Укажите номер телефо�
 fPhone:"Телефон ученика (для входа)",fChild:"Имя ученика",fGrade:"Класс",fPayer:"Имя плательщика в Kaspi",
 toPay:"К оплате",kaspi:"1. Оплатить в Kaspi",paid:"2. Я оплатил",
 payHint:"Откроется Kaspi Pay (ТОО «OTES COMPANY»). Введите точную сумму и подтвердите платёж. Затем вернитесь сюда и нажмите «Я оплатил».",
-m1:"Месяц · 4 990 ₸",q3:"3 месяца · 9 990 ₸",y1:"Год · 16 990 ₸",
+tar_m1:"Месяц · 4 990 ₸",tar_q3:"3 месяца · 9 990 ₸",tar_y1:"Год · 16 990 ₸",
 eGrade:"Выберите класс",ePhone:"Проверьте номер телефона",eNet:"Не отправилось. Проверьте интернет и нажмите ещё раз.",
 waitPay:"Платёж проверяется. Обычно это занимает до 30 минут в рабочее время. Доступ откроется на этом устройстве сам.",
 okPay:"Доступ открыт. Можно заниматься!",chk:"Проверить сейчас",open:"Открыть Академию",
@@ -425,7 +425,7 @@ payH:"Қолжетімділікті төлеу",payP:"Оқушының теле
 fPhone:"Оқушының телефоны (кіру үшін)",fChild:"Оқушының аты",fGrade:"Сынып",fPayer:"Kaspi-дегі төлеушінің аты",
 toPay:"Төлеуге",kaspi:"1. Kaspi арқылы төлеу",paid:"2. Мен төледім",
 payHint:"Kaspi Pay ашылады (ЖШС «OTES COMPANY»). Нақты соманы енгізіп, төлемді растаңыз. Содан кейін осында оралып, «Мен төледім» батырмасын басыңыз.",
-m1:"Ай · 4 990 ₸",q3:"3 ай · 9 990 ₸",y1:"Жыл · 16 990 ₸",
+tar_m1:"Ай · 4 990 ₸",tar_q3:"3 ай · 9 990 ₸",tar_y1:"Жыл · 16 990 ₸",
 eGrade:"Сыныпты таңдаңыз",ePhone:"Телефон нөмірін тексеріңіз",eNet:"Жіберілмеді. Интернетті тексеріп, қайта басыңыз.",
 waitPay:"Төлем тексерілуде. Жұмыс уақытында әдетте 30 минутқа дейін. Қолжетімділік осы құрылғыда өзі ашылады.",
 okPay:"Қолжетімділік ашылды. Оқи беруге болады!",chk:"Қазір тексеру",open:"Академияны ашу",
@@ -470,7 +470,7 @@ function applyLang(){document.documentElement.lang=L==="kk"?"kk":"ru";
   document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
   document.querySelectorAll("[data-ih]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-ih"))});
   document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===L)});
-  document.querySelectorAll("#planSeg button").forEach(function(b){b.textContent=t(b.getAttribute("data-p"))});
+  document.querySelectorAll("#planSeg button").forEach(function(b){b.textContent=t("tar_"+b.getAttribute("data-p"))});
   fillGrades();paintPlan();if(document.body.classList.contains("inapp"))render()}
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.getAttribute("data-l");sv("lang",L);applyLang()}});
 
