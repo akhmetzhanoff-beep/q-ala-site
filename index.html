@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Академия Bilim — СОР, СОЧ и ЕНТ для 5–11 классов</title>
+<meta name="description" content="Премиальный онлайн-тренажёр для 5–11 классов: СОР, СОЧ и пробный ЕНТ с разбором каждой ошибки. Русский и казахский язык. Первый тест бесплатно.">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314213d'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='36' font-weight='700' fill='%23f6f2ea' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+:root{--paper:#f6f2ea;--paper2:#efe8dc;--card:#fffdf9;--ink:#14213d;--ink2:#3c4a68;--mute:#6b7589;--blue:#1e3a8a;--sea:#0e7c7b;--sea2:#d7efec;--coral:#e4572e;--line:rgba(20,33,61,.12);--ok:#1f8a4c;--bad:#c2410c;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+.serif{font-family:Lora,Georgia,serif}
+h1,h2,h3{font-family:Lora,Georgia,serif;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin-bottom:14px}
+.lead{color:var(--ink2);font-size:18px;max-width:640px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sea)}
+.eyebrow:before{content:"";width:22px;height:2px;background:var(--sea)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(246,242,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{width:38px;height:38px;border-radius:11px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 22px Lora,serif}
+.logo span{font:700 20px Lora,serif;line-height:1}.logo small{display:block;font:600 10px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:600}.nav a{text-decoration:none;color:var(--ink2)}.nav a:hover{color:var(--ink)}
+.tr{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--mute)}
+.lang button.on{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.b-ink{background:var(--ink);color:var(--paper)}.b-ink:hover{background:#0c1630;box-shadow:0 10px 24px -12px rgba(20,33,61,.6)}
+.b-sea{background:var(--sea);color:#fff}.b-sea:hover{background:#0a6968}
+.b-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.b-line:hover{background:var(--ink);color:var(--paper)}
+.b-kaspi{background:#f14635;color:#fff}.b-kaspi:hover{background:#d93a2a}
+.sm{padding:9px 14px;font-size:13px;border-radius:10px}
+@media(max-width:860px){.nav{display:none}}
+/* hero */
+.hero{padding:64px 0 40px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(36px,5.6vw,62px);line-height:1.04;margin:16px 0 18px}
+.hero h1 em{font-style:italic;color:var(--sea)}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 18px}
+.hnote{font-size:13px;color:var(--mute)}
+.mock{background:var(--ink);color:var(--paper);border-radius:26px;padding:24px;box-shadow:0 40px 80px -40px rgba(20,33,61,.7);position:relative}
+.mock .mh{display:flex;justify-content:space-between;font-size:12px;color:#aab4c8;margin-bottom:14px}
+.mock .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin-bottom:18px}.mock .bar i{display:block;height:100%;width:62%;border-radius:9px;background:#5fd3c4}
+.mock .mq{font:600 19px/1.35 Lora,serif;margin-bottom:16px}
+.mock .mo{border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14px;display:flex;gap:10px}
+.mock .mo b{color:#5fd3c4}.mock .mo.ok{border-color:#5fd3c4;background:rgba(95,211,196,.12)}
+.mock .mx{margin-top:12px;font-size:13px;color:#cfd6e4;border-left:3px solid #5fd3c4;padding-left:12px}
+.badge{position:absolute;right:-12px;top:-14px;background:var(--coral);color:#fff;font-weight:800;font-size:12px;padding:8px 12px;border-radius:12px;transform:rotate(4deg)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.mock{max-width:520px}}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0}
+.nums div{padding:22px 18px;border-right:1px solid var(--line)}.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 30px Lora,serif}.nums span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums div:nth-child(2){border-right:0}.nums div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+section.s{padding:72px 0}
+.alt{background:var(--paper2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.feat i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sea2);color:var(--sea);font-style:normal;font-weight:800;margin-bottom:14px}
+.feat h3{font-size:20px;margin-bottom:6px}.feat p{margin:0;color:var(--ink2);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px;counter-reset:st}
+.steps div{counter-increment:st;padding-top:18px;border-top:2px solid var(--ink)}
+.steps div:before{content:"0" counter(st);font:700 14px Inter;color:var(--sea)}
+.steps h3{font-size:19px;margin:6px 0}.steps p{margin:0;color:var(--ink2);font-size:15px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+/* trial */
+.trial{background:var(--ink);color:var(--paper);border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.trial h2{color:var(--paper)}.trial p{color:#c5cde0;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1.5px solid rgba(246,242,234,.35);background:none;color:var(--paper);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
+.chip.on,.chip:hover{background:var(--paper);color:var(--ink)}
+@media(max-width:760px){.trial{grid-template-columns:1fr;padding:28px}}
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px;max-width:900px}
+@media(max-width:760px){.plans{grid-template-columns:1fr}}
+.plan{background:var(--card);border:1.5px solid var(--line);border-radius:24px;padding:30px;position:relative}
+.plan.best{border-color:var(--ink);box-shadow:0 30px 60px -40px rgba(20,33,61,.5)}
+.plan .tag{position:absolute;top:-13px;left:26px;background:var(--sea);color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px}
+.plan h3{font-size:22px}.price{font:700 44px Lora,serif;margin:12px 0 2px}.price small{font:600 15px Inter;color:var(--mute)}
+.plan .per{color:var(--mute);font-size:14px;margin-bottom:18px}
+.plan ul{list-style:none;padding:0;margin:0 0 22px}.plan li{padding:7px 0 7px 28px;position:relative;font-size:15px;border-bottom:1px dashed var(--line)}
+.plan li:before{content:"✓";position:absolute;left:4px;color:var(--sea);font-weight:800}
+/* pay */
+.pay{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;margin-top:22px;max-width:900px}
+.pay h3{font-size:24px;margin-bottom:6px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
+.f input,.f select{display:block;width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--sea)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;color:var(--ink2)}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.sum{display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:14px;padding:16px 18px;margin:8px 0 18px;font-weight:600}
+.sum b{font:700 26px Lora,serif}
+.paysteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.paysteps{grid-template-columns:1fr}}
+.paysteps .btn{width:100%}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+.msg{border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;font-weight:500}
+.msg.ok{background:#e4f4ea;color:#145c33}.msg.wait{background:#fff4dc;color:#7a5200}.msg.err{background:#fde8e1;color:#8a2c0d}
+/* faq */
+.faq{max-width:820px;margin-top:28px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}.faq summary{font-weight:700;font-size:17px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";font-size:22px;color:var(--sea);line-height:1}.faq details[open] summary:after{content:"–"}
+.faq p{margin:10px 0 0;color:var(--ink2)}
+footer{padding:40px 0 60px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+/* app */
+#app{display:none;min-height:100vh}
+body.inapp #site{display:none}body.inapp #app{display:block}
+.abar{background:var(--ink);color:var(--paper)}
+.abar .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.abar .logo b{background:var(--paper);color:var(--ink)}.abar .logo small{color:#9aa6be}
+.acc{font-size:13px;color:#c5cde0;display:flex;gap:10px;align-items:center}
+.pill{background:rgba(95,211,196,.18);color:#7fe0d3;padding:4px 10px;border-radius:999px;font-weight:700;font-size:12px}
+.pill.free{background:rgba(255,255,255,.12);color:#dfe4ee}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{border:0;background:none;padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--ink2);white-space:nowrap}
+.tabs button.on{background:var(--ink);color:var(--paper)}
+.grades{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 22px}
+.grades button{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:700 17px Lora,serif;color:var(--ink)}
+.grades button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subj{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.sc h3{font-size:18px;margin-bottom:4px}.sc .meta{font-size:13px;color:var(--mute);margin-bottom:14px}
+.sc .row{display:flex;gap:8px}.sc .row .btn{flex:1;padding:10px;font-size:13px}
+.lock{font-size:11px;margin-left:4px;opacity:.7}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;max-width:760px;margin:0 auto 40px}
+.qtop{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.qbar{height:6px;background:var(--paper2);border-radius:9px;margin-bottom:22px}.qbar i{display:block;height:100%;background:var(--sea);border-radius:9px;transition:width .3s}
+.qt{font:600 21px/1.4 Lora,serif;margin-bottom:20px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:16px;color:var(--ink)}
+.opt b{width:26px;height:26px;flex:none;border-radius:8px;background:var(--paper);display:grid;place-items:center;font-size:13px}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e7f5ec}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:#fdeee6}.opt.bad b{background:var(--bad);color:#fff}
+.exp{background:var(--paper);border-left:4px solid var(--sea);border-radius:10px;padding:14px 16px;margin:6px 0 18px;font-size:15px;color:var(--ink2)}
+.res{text-align:center}.res .big{font:700 64px Lora,serif;line-height:1}.res .big small{font-size:24px;color:var(--mute)}
+.tl{text-align:left;margin:22px 0}.tl div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.wall{text-align:center}.wall p{color:var(--ink2)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat b{display:block;font:700 28px Lora,serif}.stat span{font-size:13px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(20,33,61,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal.on{display:flex}.modal .box{margin:0;width:100%;max-width:440px;position:relative}
+.x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:22px;color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<div id="site">
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><b>B</b><div><span>Bilim</span><small data-i="acad">Академия</small></div></a>
+  <nav class="nav"><a href="#inside" data-i="nInside"></a><a href="#how" data-i="nHow"></a><a href="#price" data-i="nPrice"></a><a href="#faq" data-i="nFaq"></a></nav>
+  <div class="tr"><div class="lang"><button data-l="ru">RU</button><button data-l="kk">KZ</button></div><button class="btn b-ink sm" onclick="openLogin()" data-i="login"></button></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow" data-i="heroEy"></span>
+    <h1 data-ih="heroH"></h1>
+    <p class="lead" data-i="heroP"></p>
+    <div class="hcta"><button class="btn b-ink" onclick="startFree()" data-i="ctaFree"></button><a class="btn b-line" href="#price" data-i="ctaPrice"></a></div>
+    <div class="hnote" data-i="heroNote"></div>
+  </div>
+  <div class="mock"><span class="badge" data-i="mockBadge"></span>
+    <div class="mh"><span data-i="mockH"></span><span>7 / 10</span></div><div class="bar"><i></i></div>
+    <div class="mq" data-i="mockQ"></div>
+    <div class="mo"><b>A</b>24 000 ₸</div><div class="mo ok"><b>B</b>19 200 ₸</div><div class="mo"><b>C</b>20 000 ₸</div>
+    <div class="mx" data-i="mockX"></div>
+  </div>
+</div></section>
+
+<div class="wrap"><div class="nums">
+  <div><b>5–11</b><span data-i="n1"></span></div>
+  <div><b id="nSubj">13</b><span data-i="n2"></span></div>
+  <div><b id="nTasks">140 000+</b><span data-i="n3"></span></div>
+  <div><b>RU · KZ</b><span data-i="n4"></span></div>
+</div></div>
+
+<section class="s" id="inside"><div class="wrap">
+  <span class="eyebrow" data-i="inEy"></span><h2 data-i="inH"></h2><p class="lead" data-i="inP"></p>
+  <div class="grid3">
+    <div class="feat"><i>СОР</i><h3 data-i="f1h"></h3><p data-i="f1"></p></div>
+    <div class="feat"><i>СОЧ</i><h3 data-i="f2h"></h3><p data-i="f2"></p></div>
+    <div class="feat"><i>ЕНТ</i><h3 data-i="f3h"></h3><p data-i="f3"></p></div>
+    <div class="feat"><i>✎</i><h3 data-i="f4h"></h3><p data-i="f4"></p></div>
+    <div class="feat"><i>%</i><h3 data-i="f5h"></h3><p data-i="f5"></p></div>
+    <div class="feat"><i>⌂</i><h3 data-i="f6h"></h3><p data-i="f6"></p></div>
+  </div>
+</div></section>
+
+<section class="s alt" id="how"><div class="wrap">
+  <span class="eyebrow" data-i="howEy"></span><h2 data-i="howH"></h2>
+  <div class="steps">
+    <div><h3 data-i="s1h"></h3><p data-i="s1"></p></div><div><h3 data-i="s2h"></h3><p data-i="s2"></p></div>
+    <div><h3 data-i="s3h"></h3><p data-i="s3"></p></div><div><h3 data-i="s4h"></h3><p data-i="s4"></p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap"><div class="trial">
+  <div><h2 data-i="trH"></h2><p data-i="trP"></p><div class="chips" id="trialGrades"></div></div>
+  <button class="btn" style="background:var(--paper);color:var(--ink)" onclick="startFree()" data-i="trB"></button>
+</div></div></section>
+
+<section class="s alt" id="price"><div class="wrap">
+  <span class="eyebrow" data-i="prEy"></span><h2 data-i="prH"></h2><p class="lead" data-i="prP"></p>
+  <div class="plans">
+    <div class="plan"><h3 data-i="pmH"></h3><div class="price">72 900 <small>₸</small></div><div class="per" data-i="pmPer"></div>
+      <ul><li data-i="pl1"></li><li data-i="pl2"></li><li data-i="pl3"></li><li data-i="pl4"></li><li data-i="pl5"></li></ul>
+      <button class="btn b-line" style="width:100%" onclick="pickPlan('m1')" data-i="pick"></button></div>
+    <div class="plan best"><span class="tag" data-i="pyTag"></span><h3 data-i="pyH"></h3><div class="price">529 000 <small>₸</small></div><div class="per" data-i="pyPer"></div>
+      <ul><li data-i="pl1"></li><li data-i="pl2"></li><li data-i="pl3"></li><li data-i="pl4"></li><li data-i="pl5"></li><li data-i="pl6"></li></ul>
+      <button class="btn b-ink" style="width:100%" onclick="pickPlan('y1')" data-i="pick"></button></div>
+  </div>
+
+  <div class="pay" id="pay">
+    <h3 data-i="payH"></h3><p class="hint" style="margin:0" data-i="payP"></p>
+    <div style="margin-top:18px"><div class="seg" id="planSeg"><button data-p="m1"></button><button data-p="y1"></button></div></div>
+    <div class="fgrid">
+      <label class="f"><span data-i="fPhone"></span><input id="pPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __" autocomplete="tel"></label>
+      <label class="f"><span data-i="fChild"></span><input id="pChild" type="text" autocomplete="off"></label>
+      <label class="f"><span data-i="fGrade"></span><select id="pGrade"></select></label>
+      <label class="f"><span data-i="fPayer"></span><input id="pPayer" type="text" autocomplete="name"></label>
+    </div>
+    <div class="sum"><span data-i="toPay"></span><b id="pSum"></b></div>
+    <div class="paysteps">
+      <a class="btn b-kaspi" id="kaspiBtn" href="https://pay.kaspi.kz/pay/0ygfmtdw" target="_blank" rel="noopener" onclick="return beforeKaspi()" data-i="kaspi"></a>
+      <button class="btn b-ink" onclick="iPaid()" data-i="paid"></button>
+    </div>
+    <div class="hint" data-i="payHint"></div>
+    <div id="payMsg"></div>
+  </div>
+</div></section>
+
+<section class="s" id="faq"><div class="wrap">
+  <span class="eyebrow" data-i="faqEy"></span><h2 data-i="faqH"></h2>
+  <div class="faq">
+    <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+    <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+    <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+    <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+    <details><summary data-i="q5"></summary><p data-i="a5"></p></details>
+    <details><summary data-i="q6"></summary><p data-i="a6"></p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b class="serif" style="font-size:16px;color:var(--ink)">Академия Bilim</b><br>ТОО «OTES COMPANY», БИН 211040003575<br>Астана, пр. Мангилик Ел, 20</div>
+  <div style="max-width:460px" data-i="disc"></div>
+</div></footer>
+</div>
+
+<!-- ============ Приложение ============ -->
+<div id="app">
+  <div class="abar"><div class="wrap">
+    <a class="logo" href="#" onclick="goHome();return false"><b>B</b><div><span>Bilim</span><small data-i="acad">Академия</small></div></a>
+    <div class="acc"><span id="accPill" class="pill free"></span><div class="lang"><button data-l="ru">RU</button><button data-l="kk">KZ</button></div></div>
+  </div></div>
+  <div class="wrap">
+    <div class="tabs" id="tabs"><button data-t="train" data-i="tTrain"></button><button data-t="ent" data-i="tEnt"></button><button data-t="err" data-i="tErr"></button><button data-t="prog" data-i="tProg"></button><button data-t="acc" data-i="tAcc"></button></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<div class="modal" id="loginM"><div class="box">
+  <button class="x" onclick="closeLogin()">×</button>
+  <h3 style="font-size:24px;margin-bottom:6px" data-i="lgH"></h3><p class="hint" style="margin-top:0" data-i="lgP"></p>
+  <label class="f" style="margin-top:14px"><span data-i="fPhone"></span><input id="lPhone" type="tel" inputmode="tel" placeholder="+7 7__ ___ __ __"></label>
+  <button class="btn b-ink" style="width:100%;margin-top:14px" onclick="doLogin()" data-i="lgB"></button>
+  <div id="lgMsg"></div>
+</div></div>
+
+<script src="q/data.js"></script><script src="q/nis.js"></script><script src="q/subj.js"></script><script src="q/hist2.js"></script><script src="q/eng2.js"></script><script src="q/bio2.js"></script><script src="q/whist2.js"></script><script src="q/rus.js"></script><script src="q/gen.js"></script><script src="q/facts.js"></script><script src="q/more.js"></script>
+<script>
+(function(){
+var KASPI="https://pay.kaspi.kz/pay/0ygfmtdw", API="/api/acc";
+var PLANS={m1:{sum:72900},y1:{sum:529000}};
+function ld(k,d){try{var v=localStorage.getItem("bl_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem("bl_"+k,JSON.stringify(v))}catch(e){}}
+var L=ld("lang",(navigator.language||"").slice(0,2)==="kk"?"kk":"ru");
+var DEV=ld("dev","");if(!DEV){DEV=(Math.random().toString(36).slice(2)+Date.now().toString(36)).replace(/[^a-z0-9]/g,"");sv("dev",DEV)}
+var ACC=ld("acc",null); // {phone, paid, until, pending}
+var GRADE=ld("grade",9), PLAN=ld("plan","y1");
+var HIST=ld("hist",[]), ERR=ld("err",[]);
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+
+var T={ru:{
+acad:"Академия",nInside:"Что внутри",nHow:"Как учимся",nPrice:"Стоимость",nFaq:"Вопросы",login:"Войти",
+heroEy:"Премиальная подготовка · 5–11 классы",heroH:"СОР, СОЧ и ЕНТ — <em>без пробелов</em> в знаниях",
+heroP:"Тренажёр по школьной программе Казахстана: задания по всем основным предметам, разбор каждой ошибки и пробный ЕНТ в формате экзамена. Родитель видит прогресс ребёнка.",
+ctaFree:"Пройти тест бесплатно",ctaPrice:"Тарифы",heroNote:"Первый тест — без регистрации и оплаты. Русский и казахский язык.",
+mockBadge:"Разбор каждой ошибки",mockH:"ЕНТ · Математическая грамотность",mockQ:"Товар стоил 20 000 ₸. Цену подняли на 20%, затем снизили на 20%. Какой стала цена?",mockX:"После +20%: 24 000 ₸. Скидка 20% считается уже от 24 000: 24 000 × 0,8 = 19 200 ₸.",
+n1:"классы, вся школьная программа",n2:"предметов, включая профильные ЕНТ",n3:"вариантов задач с решением",n4:"два языка обучения",
+inEy:"Что внутри",inH:"Всё, что проверяет школа и ЕНТ",inP:"Задания собраны по темам школьной программы. Задачи с числами каждый раз новые, поэтому ответы не заучить — их нужно понять.",
+f1h:"Тренировка СОР",f1:"10 заданий по одному предмету за 15 минут. Как суммативное оценивание за раздел: быстро проверить тему перед уроком.",
+f2h:"Тренировка СОЧ",f2:"20 заданий по предмету за 40 минут. Повторение за четверть: смешанные темы, итоговый балл и слабые места.",
+f3h:"Пробный ЕНТ",f3:"Для 10–11 классов: 120 заданий, 240 минут, история Казахстана, мат. грамотность, грамотность чтения и два профильных предмета.",
+f4h:"Работа над ошибками",f4:"Каждая ошибка попадает в личный список. К каждой — подробное решение. Повторяйте, пока список не станет пустым.",
+f5h:"Прогресс по предметам",f5:"Процент верных ответов по каждому предмету и теме. Видно, что уже получается, а что нужно подтянуть.",
+f6h:"Отчёт родителю",f6:"Результат любого теста можно отправить родителю в WhatsApp одним нажатием: предмет, балл и слабые темы.",
+howEy:"Как учимся",howH:"Четыре шага к уверенному результату",
+s1h:"Бесплатный тест",s1:"Ребёнок выбирает класс и проходит 10 заданий. Сразу видно уровень.",
+s2h:"Оплата в Kaspi",s2:"Родитель оплачивает доступ и указывает номер ребёнка. Доступ открывается после проверки платежа.",
+s3h:"Ежедневные 20 минут",s3:"СОР по текущей теме, СОЧ в конце четверти, пробный ЕНТ раз в месяц.",
+s4h:"Работа над ошибками",s4:"Слабые темы повторяются, пока не станут сильными. Родитель получает отчёты.",
+trH:"Проверьте уровень прямо сейчас",trP:"10 заданий по выбранному классу, с разбором. Без регистрации.",trB:"Начать бесплатный тест",
+prEy:"Стоимость",prH:"Премиальный доступ ко всем предметам",prP:"Один доступ — все предметы, все режимы и пробные ЕНТ для одного ученика. Вход по номеру телефона, не больше двух устройств.",
+pmH:"Месяц",pmPer:"Доступ на 31 день",pyH:"Учебный год",pyPer:"Доступ на 365 дней · экономия 345 800 ₸",pyTag:"Выгоднее всего",
+pl1:"Все предметы 5–11 классов",pl2:"Тренировки СОР и СОЧ без ограничений",pl3:"Пробные ЕНТ для 10–11 классов",pl4:"Работа над ошибками и прогресс",pl5:"Отчёты родителю в WhatsApp",pl6:"Цена не меняется весь год",pick:"Выбрать",
+payH:"Оплата доступа",payP:"Укажите номер телефона ученика: по нему он будет входить в Академию.",
+fPhone:"Телефон ученика (для входа)",fChild:"Имя ученика",fGrade:"Класс",fPayer:"Имя плательщика в Kaspi",
+toPay:"К оплате",kaspi:"1. Оплатить в Kaspi",paid:"2. Я оплатил",
+payHint:"Откроется Kaspi Pay (ТОО «OTES COMPANY»). Введите точную сумму и подтвердите платёж. Затем вернитесь сюда и нажмите «Я оплатил».",
+m1:"Месяц · 72 900 ₸",y1:"Год · 529 000 ₸",
+eGrade:"Выберите класс",ePhone:"Проверьте номер телефона",eNet:"Не отправилось. Проверьте интернет и нажмите ещё раз.",
+waitPay:"Платёж проверяется. Обычно это занимает до 30 минут в рабочее время. Доступ откроется на этом устройстве сам.",
+okPay:"Доступ открыт. Можно заниматься!",chk:"Проверить сейчас",open:"Открыть Академию",
+faqEy:"Вопросы",faqH:"Частые вопросы родителей",
+q1:"Чем это отличается от бесплатных тестов?",a1:"Здесь задания разбиты по классам, предметам и форматам СОР, СОЧ и ЕНТ, к каждому есть подробное решение, а ошибки собираются в личный список для повторения. Задачи с числами генерируются заново, поэтому их нельзя просто запомнить.",
+q2:"Как ребёнок получит доступ?",a2:"После оплаты нажмите «Я оплатил». Мы проверим платёж, и доступ откроется по номеру телефона ученика. На другом устройстве достаточно ввести этот номер в «Войти».",
+q3:"Можно ли поделиться доступом с одноклассниками?",a3:"Нет. Доступ работает максимум на двух устройствах. Если нужно сменить телефон, напишите нам — сбросим устройства.",
+q4:"На каком языке задания?",a4:"На русском и казахском. Язык переключается в любой момент кнопками RU / KZ.",
+q5:"Это официальные задания ЕНТ?",a5:"Нет. Задания составлены по школьной программе и формату экзаменов, но не являются материалами Национального центра тестирования. Результат на экзамене зависит от ученика, мы его не гарантируем.",
+q6:"Что, если не понравится?",a6:"Сначала пройдите бесплатный тест и посмотрите формат. Если после оплаты доступ не открылся, вернём деньги.",
+disc:"Академия Bilim не является официальным ресурсом Национального центра тестирования и Министерства просвещения РК. Задания составлены по школьной программе и не повторяют реальные экзаменационные материалы.",
+tTrain:"Тренировка",tEnt:"Пробный ЕНТ",tErr:"Ошибки",tProg:"Прогресс",tAcc:"Доступ",
+grade:"Класс",sor:"СОР · 10",soch:"СОЧ · 20",q:"Вопрос",of:"из",next:"Дальше",finish:"Завершить",result:"Результат",
+byTopic:"По темам",again:"Ещё раз",toList:"К предметам",share:"Отправить родителю",
+freeLeft:"Бесплатно: 1 тест",premium:"Премиум до ",guest:"Гость",
+wallH:"Бесплатный тест уже пройден",wallP:"Полный доступ открывает все предметы, СОР, СОЧ, пробные ЕНТ и работу над ошибками.",wallB:"Открыть полный доступ",haveAcc:"У меня есть доступ",
+entH:"Пробный ЕНТ",entP:"120 заданий, 240 минут. Обязательные: история Казахстана (20), математическая грамотность (10), грамотность чтения (10). Выберите пару профильных предметов (по 40).",entOnly:"Пробный ЕНТ доступен для 10–11 классов. Выберите 10 или 11 класс.",entGo:"Начать пробный ЕНТ",
+errH:"Работа над ошибками",errP:"Здесь собраны вопросы, на которые был дан неверный ответ. Ответьте верно — и вопрос уйдёт из списка.",errNone:"Ошибок нет. Отличная работа!",errGo:"Повторить ошибки",
+progH:"Прогресс",progNone:"Пока нет пройденных тестов.",tests:"тестов",answers:"ответов",correct:"верных",
+accH:"Доступ",accPaid:"Полный доступ открыт до ",accFree:"Сейчас открыт бесплатный тест. Полный доступ — в разделе «Стоимость».",logout:"Выйти",buy:"Купить доступ",
+lgH:"Вход в Академию",lgP:"Введите номер телефона ученика, указанный при оплате.",lgB:"Войти",
+lgNo:"Доступ по этому номеру не найден. Проверьте номер или оплатите доступ.",lgPend:"Платёж по этому номеру ещё проверяется. Доступ откроется сам.",lgLimit:"Доступ уже используется на двух устройствах. Напишите нам, чтобы сбросить устройства.",lgBlock:"Доступ по этому номеру отключён.",lgExp:"Срок доступа закончился. Продлите его в разделе «Стоимость».",
+time:"Осталось",pts:"баллов",simp:"Упрощённый подсчёт: 1 балл за верный ответ.",
+mathN:"Математика: базовые задачи",nisN:"Логика и олимпиадная математика",
+shareT:"Академия Bilim — результат"
+},kk:{
+acad:"Академиясы",nInside:"Ішінде не бар",nHow:"Қалай оқимыз",nPrice:"Бағасы",nFaq:"Сұрақтар",login:"Кіру",
+heroEy:"Премиум дайындық · 5–11 сыныптар",heroH:"БЖБ, ТЖБ және ҰБТ — <em>олқылықсыз</em> білім",
+heroP:"Қазақстан мектеп бағдарламасы бойынша тренажёр: барлық негізгі пәндер, әр қатенің талдауы және емтихан форматындағы сынақ ҰБТ. Ата-ана баланың прогресін көреді.",
+ctaFree:"Тегін тест тапсыру",ctaPrice:"Тарифтер",heroNote:"Бірінші тест — тіркелусіз және төлемсіз. Орыс және қазақ тілдерінде.",
+mockBadge:"Әр қатенің талдауы",mockH:"ҰБТ · Математикалық сауаттылық",mockQ:"Тауар 20 000 ₸ тұрды. Бағасы 20%-ға өсіп, кейін 20%-ға төмендеді. Бағасы қанша болды?",mockX:"+20%-дан кейін: 24 000 ₸. 20% жеңілдік 24 000-нан есептеледі: 24 000 × 0,8 = 19 200 ₸.",
+n1:"сыныптар, бүкіл мектеп бағдарламасы",n2:"пән, ҰБТ бейіндік пәндерімен",n3:"шешімі бар есеп нұсқасы",n4:"екі оқу тілі",
+inEy:"Ішінде не бар",inH:"Мектеп пен ҰБТ тексеретін бәрі",inP:"Тапсырмалар мектеп бағдарламасының тақырыптары бойынша жинақталған. Сандық есептер әр жолы жаңа, сондықтан жауапты жаттап алу мүмкін емес — оны түсіну керек.",
+f1h:"БЖБ жаттығуы",f1:"Бір пәннен 15 минутта 10 тапсырма. Бөлім бойынша жиынтық бағалау сияқты: сабақ алдында тақырыпты тез тексеру.",
+f2h:"ТЖБ жаттығуы",f2:"Пәннен 40 минутта 20 тапсырма. Тоқсанды қайталау: аралас тақырыптар, қорытынды балл және әлсіз жерлер.",
+f3h:"Сынақ ҰБТ",f3:"10–11 сыныптарға: 120 тапсырма, 240 минут, Қазақстан тарихы, мат. сауаттылық, оқу сауаттылығы және екі бейіндік пән.",
+f4h:"Қатемен жұмыс",f4:"Әр қате жеке тізімге түседі. Әрқайсысына толық шешім бар. Тізім бос болғанша қайталаңыз.",
+f5h:"Пәндер бойынша прогресс",f5:"Әр пән мен тақырып бойынша дұрыс жауаптар пайызы. Не шығып жатқаны, нені күшейту керегі көрінеді.",
+f6h:"Ата-анаға есеп",f6:"Кез келген тест нәтижесін ата-анаға WhatsApp-қа бір басумен жіберуге болады: пән, балл және әлсіз тақырыптар.",
+howEy:"Қалай оқимыз",howH:"Сенімді нәтижеге төрт қадам",
+s1h:"Тегін тест",s1:"Бала сыныбын таңдап, 10 тапсырма орындайды. Деңгейі бірден көрінеді.",
+s2h:"Kaspi арқылы төлем",s2:"Ата-ана қолжетімділікті төлеп, баланың нөмірін көрсетеді. Төлем тексерілгеннен кейін ашылады.",
+s3h:"Күнде 20 минут",s3:"Ағымдағы тақырып бойынша БЖБ, тоқсан соңында ТЖБ, айына бір рет сынақ ҰБТ.",
+s4h:"Қатемен жұмыс",s4:"Әлсіз тақырыптар күшті болғанша қайталанады. Ата-ана есеп алады.",
+trH:"Деңгейді қазір тексеріңіз",trP:"Таңдалған сынып бойынша талдауы бар 10 тапсырма. Тіркелусіз.",trB:"Тегін тестті бастау",
+prEy:"Бағасы",prH:"Барлық пәнге премиум қолжетімділік",prP:"Бір қолжетімділік — бір оқушыға барлық пән, барлық режим және сынақ ҰБТ. Телефон нөмірі арқылы кіру, екі құрылғыдан артық емес.",
+pmH:"Ай",pmPer:"31 күнге қолжетімділік",pyH:"Оқу жылы",pyPer:"365 күнге қолжетімділік · 345 800 ₸ үнемдеу",pyTag:"Ең тиімді",
+pl1:"5–11 сыныптардың барлық пәні",pl2:"Шектеусіз БЖБ және ТЖБ жаттығулары",pl3:"10–11 сыныптарға сынақ ҰБТ",pl4:"Қатемен жұмыс және прогресс",pl5:"Ата-анаға WhatsApp арқылы есеп",pl6:"Баға жыл бойы өзгермейді",pick:"Таңдау",
+payH:"Қолжетімділікті төлеу",payP:"Оқушының телефон нөмірін көрсетіңіз: ол Академияға осы нөмір арқылы кіреді.",
+fPhone:"Оқушының телефоны (кіру үшін)",fChild:"Оқушының аты",fGrade:"Сынып",fPayer:"Kaspi-дегі төлеушінің аты",
+toPay:"Төлеуге",kaspi:"1. Kaspi арқылы төлеу",paid:"2. Мен төледім",
+payHint:"Kaspi Pay ашылады (ЖШС «OTES COMPANY»). Нақты соманы енгізіп, төлемді растаңыз. Содан кейін осында оралып, «Мен төледім» батырмасын басыңыз.",
+m1:"Ай · 72 900 ₸",y1:"Жыл · 529 000 ₸",
+eGrade:"Сыныпты таңдаңыз",ePhone:"Телефон нөмірін тексеріңіз",eNet:"Жіберілмеді. Интернетті тексеріп, қайта басыңыз.",
+waitPay:"Төлем тексерілуде. Жұмыс уақытында әдетте 30 минутқа дейін. Қолжетімділік осы құрылғыда өзі ашылады.",
+okPay:"Қолжетімділік ашылды. Оқи беруге болады!",chk:"Қазір тексеру",open:"Академияны ашу",
+faqEy:"Сұрақтар",faqH:"Ата-аналардың жиі сұрақтары",
+q1:"Тегін тесттерден айырмашылығы неде?",a1:"Мұнда тапсырмалар сынып, пән және БЖБ, ТЖБ, ҰБТ форматтары бойынша бөлінген, әрқайсысына толық шешім бар, ал қателер қайталау үшін жеке тізімге жиналады. Сандық есептер жаңадан жасалады, сондықтан оларды жай жаттап алу мүмкін емес.",
+q2:"Бала қолжетімділікті қалай алады?",a2:"Төлегеннен кейін «Мен төледім» батырмасын басыңыз. Біз төлемді тексереміз, қолжетімділік оқушының телефон нөмірі бойынша ашылады. Басқа құрылғыда «Кіру» бөліміне осы нөмірді енгізу жеткілікті.",
+q3:"Қолжетімділікті сыныптастармен бөлісуге бола ма?",a3:"Жоқ. Қолжетімділік ең көбі екі құрылғыда жұмыс істейді. Телефонды ауыстыру керек болса, бізге жазыңыз — құрылғыларды тазартамыз.",
+q4:"Тапсырмалар қай тілде?",a4:"Орыс және қазақ тілдерінде. Тілді кез келген уақытта RU / KZ батырмаларымен ауыстыруға болады.",
+q5:"Бұл ресми ҰБТ тапсырмалары ма?",a5:"Жоқ. Тапсырмалар мектеп бағдарламасы мен емтихан форматы бойынша құрастырылған, бірақ Ұлттық тестілеу орталығының материалдары емес. Емтихан нәтижесі оқушыға байланысты, біз оған кепілдік бермейміз.",
+q6:"Ұнамаса ше?",a6:"Алдымен тегін тест тапсырып, форматты көріңіз. Төлегеннен кейін қолжетімділік ашылмаса, ақшаны қайтарамыз.",
+disc:"Bilim академиясы Ұлттық тестілеу орталығының және ҚР Оқу-ағарту министрлігінің ресми ресурсы емес. Тапсырмалар мектеп бағдарламасы бойынша құрастырылған және нақты емтихан материалдарын қайталамайды.",
+tTrain:"Жаттығу",tEnt:"Сынақ ҰБТ",tErr:"Қателер",tProg:"Прогресс",tAcc:"Қолжетімділік",
+grade:"Сынып",sor:"БЖБ · 10",soch:"ТЖБ · 20",q:"Сұрақ",of:"/",next:"Келесі",finish:"Аяқтау",result:"Нәтиже",
+byTopic:"Тақырыптар бойынша",again:"Тағы бір рет",toList:"Пәндерге",share:"Ата-анаға жіберу",
+freeLeft:"Тегін: 1 тест",premium:"Премиум ",guest:"Қонақ",
+wallH:"Тегін тест тапсырылды",wallP:"Толық қолжетімділік барлық пәнді, БЖБ, ТЖБ, сынақ ҰБТ және қатемен жұмысты ашады.",wallB:"Толық қолжетімділікті ашу",haveAcc:"Менде қолжетімділік бар",
+entH:"Сынақ ҰБТ",entP:"120 тапсырма, 240 минут. Міндетті: Қазақстан тарихы (20), математикалық сауаттылық (10), оқу сауаттылығы (10). Бейіндік пәндер жұбын таңдаңыз (40-тан).",entOnly:"Сынақ ҰБТ 10–11 сыныптарға арналған. 10 немесе 11 сыныпты таңдаңыз.",entGo:"Сынақ ҰБТ бастау",
+errH:"Қатемен жұмыс",errP:"Мұнда қате жауап берілген сұрақтар жиналған. Дұрыс жауап беріңіз — сұрақ тізімнен кетеді.",errNone:"Қате жоқ. Керемет!",errGo:"Қателерді қайталау",
+progH:"Прогресс",progNone:"Әзірге тапсырылған тест жоқ.",tests:"тест",answers:"жауап",correct:"дұрыс",
+accH:"Қолжетімділік",accPaid:"Толық қолжетімділік ашық: ",accFree:"Қазір тегін тест ашық. Толық қолжетімділік — «Бағасы» бөлімінде.",logout:"Шығу",buy:"Қолжетімділік сатып алу",
+lgH:"Академияға кіру",lgP:"Төлем кезінде көрсетілген оқушының телефон нөмірін енгізіңіз.",lgB:"Кіру",
+lgNo:"Бұл нөмір бойынша қолжетімділік табылмады. Нөмірді тексеріңіз немесе төлеңіз.",lgPend:"Бұл нөмір бойынша төлем әлі тексерілуде. Қолжетімділік өзі ашылады.",lgLimit:"Қолжетімділік екі құрылғыда қолданылып жатыр. Құрылғыларды тазарту үшін бізге жазыңыз.",lgBlock:"Бұл нөмір бойынша қолжетімділік өшірілген.",lgExp:"Қолжетімділік мерзімі аяқталды. «Бағасы» бөлімінде ұзартыңыз.",
+time:"Қалды",pts:"балл",simp:"Жеңілдетілген есеп: дұрыс жауапқа 1 балл.",
+mathN:"Математика: негізгі есептер",nisN:"Логика және олимпиадалық математика",
+shareT:"Bilim академиясы — нәтиже"
+}};
+function t(k){return (T[L]&&T[L][k])||T.ru[k]||k}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+/* ---------- предметы ---------- */
+function sName(s){if(s==="math")return t("mathN");if(s==="nis")return t("nisN");var n=window.SUBJN&&SUBJN[s];return n?(n[L]||n.ru):s}
+var ORDER=["math","mathp","read","hist","phys","chem","bio","geo","inf","eng","whist","rus","nis"];
+function subjects(g){return ORDER.filter(function(s){return GEN.count(s,g)>0})}
+function topicName(k){var o=window.TOPICS&&TOPICS[k];return o?(o[L]||o.ru):k}
+function qText(q){return (q[L]||q.ru)[0]}function qExp(q){return (q[L]||q.ru)[1]}
+function qOpts(q){return L==="ru"?(q.oru||q.o):q.o}
+function makeSet(s,n,g){return GEN.make(s,n,g)}
+(function(){var tot=0;try{tot=GEN.countAll(11)}catch(e){}if(tot){var r=Math.floor(tot/10000)*10000;document.getElementById("nTasks").textContent=fmt(r)+"+"}var ss={};for(var g=5;g<=11;g++)subjects(g).forEach(function(s){ss[s]=1});document.getElementById("nSubj").textContent=Object.keys(ss).length})();
+
+/* ---------- язык ---------- */
+function applyLang(){document.documentElement.lang=L==="kk"?"kk":"ru";
+  document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
+  document.querySelectorAll("[data-ih]").forEach(function(el){el.innerHTML=t(el.getAttribute("data-ih"))});
+  document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===L)});
+  document.querySelectorAll("#planSeg button").forEach(function(b){b.textContent=t(b.getAttribute("data-p"))});
+  fillGrades();paintPlan();if(document.body.classList.contains("inapp"))render()}
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){L=b.getAttribute("data-l");sv("lang",L);applyLang()}});
+
+function fillGrades(){var sel=document.getElementById("pGrade"),v=sel.value||GRADE;sel.innerHTML="";for(var g=5;g<=11;g++){var o=document.createElement("option");o.value=g;o.textContent=g+(L==="kk"?" сынып":" класс");sel.appendChild(o)}sel.value=v;
+  var c=document.getElementById("trialGrades");c.innerHTML="";for(var g2=5;g2<=11;g2++){var b=document.createElement("button");b.className="chip"+(g2===GRADE?" on":"");b.textContent=g2+(L==="kk"?" сынып":" класс");b.onclick=(function(x){return function(){GRADE=x;sv("grade",x);fillGrades()}})(g2);c.appendChild(b)}}
+
+/* ---------- оплата ---------- */
+function paintPlan(){document.querySelectorAll("#planSeg button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===PLAN)});document.getElementById("pSum").textContent=fmt(PLANS[PLAN].sum)+" ₸"}
+document.querySelectorAll("#planSeg button").forEach(function(b){b.onclick=function(){PLAN=b.getAttribute("data-p");sv("plan",PLAN);paintPlan()}});
+window.pickPlan=function(p){PLAN=p;sv("plan",p);paintPlan();document.getElementById("pay").scrollIntoView({behavior:"smooth"})};
+function phoneOf(x){var d=String(x||"").replace(/\D/g,"");if(d.length===11&&(d[0]==="8"||d[0]==="7"))d="7"+d.slice(1);if(d.length===10)d="7"+d;return d.length===11&&d[0]==="7"?d:""}
+function msg(id,cls,txt,extra){document.getElementById(id).innerHTML='<div class="msg '+cls+'">'+esc(txt)+(extra||"")+"</div>"}
+window.beforeKaspi=function(){if(!phoneOf(document.getElementById("pPhone").value)){msg("payMsg","err",t("ePhone"));return false}sv("kaspiAt",Date.now());return true};
+window.iPaid=function(){var p=phoneOf(document.getElementById("pPhone").value);if(!p){msg("payMsg","err",t("ePhone"));return}
+  var data={act:"order",phone:p,plan:PLAN,child:document.getElementById("pChild").value,payer:document.getElementById("pPayer").value,grade:document.getElementById("pGrade").value,lang:L,dev:DEV};
+  fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(d){if(!d.ok)throw 0;ACC={phone:p,paid:false,pending:true};sv("acc",ACC);GRADE=+data.grade||GRADE;sv("grade",GRADE);check(function(){if(isPaid())paidMsg();else showWait()})}).catch(function(){msg("payMsg","err",t("eNet"))})};
+function showWait(){msg("payMsg","wait",t("waitPay"),'<div style="margin-top:10px"><button class="btn b-ink sm" onclick="checkNow()">'+esc(t("chk"))+"</button></div>");poll()}
+var pollT=null;function poll(){clearTimeout(pollT);pollT=setTimeout(function(){check(function(){if(ACC&&ACC.paid)paidMsg();else if(ACC&&ACC.pending)poll()})},20000)}
+function paidMsg(){var el=document.getElementById("payMsg");if(el)msg("payMsg","ok",t("okPay"),'<div style="margin-top:10px"><button class="btn b-sea sm" onclick="openApp()">'+esc(t("open"))+"</button></div>")}
+window.checkNow=function(){check(function(){if(ACC&&ACC.paid)paidMsg();else showWait()})};
+function check(cb){if(!ACC||!ACC.phone){if(cb)cb();return}
+  fetch(API+"?act=check&phone="+ACC.phone+"&dev="+DEV,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){ACC.paid=!!d.paid;ACC.until=d.until||"";ACC.pending=!!d.pending;ACC.limit=!!d.limit;ACC.blocked=!!d.blocked;ACC.expired=!!d.expired;sv("acc",ACC);if(cb)cb(d)}).catch(function(){if(cb)cb(null)})}
+function isPaid(){return !!(ACC&&ACC.paid&&ACC.until&&Date.parse(ACC.until)>Date.now())}
+
+/* ---------- вход ---------- */
+window.openLogin=function(){if(isPaid()){openApp();return}document.getElementById("loginM").classList.add("on");document.getElementById("lgMsg").innerHTML="";if(ACC&&ACC.phone)document.getElementById("lPhone").value="+"+ACC.phone};
+window.closeLogin=function(){document.getElementById("loginM").classList.remove("on")};
+window.doLogin=function(){var p=phoneOf(document.getElementById("lPhone").value);if(!p){msg("lgMsg","err",t("ePhone"));return}
+  fetch(API+"?act=check&phone="+p+"&dev="+DEV,{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){
+    if(d.paid){ACC={phone:p,paid:true,until:d.until};sv("acc",ACC);closeLogin();openApp();return}
+    if(d.pending){ACC={phone:p,pending:true};sv("acc",ACC);msg("lgMsg","wait",t("lgPend"));return}
+    msg("lgMsg","err",t(d.limit?"lgLimit":d.blocked?"lgBlock":d.expired?"lgExp":"lgNo"))}).catch(function(){msg("lgMsg","err",t("eNet"))})};
+
+/* ---------- приложение ---------- */
+var TAB="train",RUN=null,TIMER=null;
+window.openApp=function(){document.body.classList.add("inapp");location.hash="app";window.scrollTo(0,0);render()};
+window.goHome=function(){document.body.classList.remove("inapp");stopRun();history.replaceState(null,"",location.pathname);render()};
+window.startFree=function(){openApp();if(!isPaid()&&!ld("freeUsed",0)){var s=subjects(GRADE)[0];startRun({kind:"sor",subj:s,grade:GRADE,qs:makeSet(s,10,GRADE),mins:15,free:1})}};
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){TAB=b.getAttribute("data-t");stopRun();render()}});
+function stopRun(){RUN=null;clearInterval(TIMER)}
+function pill(){var p=document.getElementById("accPill");if(isPaid()){p.className="pill";p.textContent=t("premium")+new Date(ACC.until).toLocaleDateString(L==="kk"?"kk-KZ":"ru-RU")}else{p.className="pill free";p.textContent=ld("freeUsed",0)?t("guest"):t("freeLeft")}}
+function V(h){document.getElementById("view").innerHTML=h}
+function render(){if(!document.body.classList.contains("inapp"))return;pill();document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-t")===TAB&&!RUN)});
+  if(RUN)return drawQ();({train:vTrain,ent:vEnt,err:vErr,prog:vProg,acc:vAcc})[TAB]()}
+function gradeRow(){var h='<div class="grades">';for(var g=5;g<=11;g++)h+='<button class="'+(g===GRADE?"on":"")+'" onclick="setGrade('+g+')">'+g+"</button>";return h+"</div>"}
+window.setGrade=function(g){GRADE=g;sv("grade",g);render()};
+function lockTxt(){return isPaid()||!ld("freeUsed",0)?"":'<span class="lock">🔒</span>'}
+function vTrain(){var h='<div class="hint" style="margin:0">'+esc(t("grade"))+"</div>"+gradeRow()+'<div class="subj">';
+  subjects(GRADE).forEach(function(s){var c=GEN.count(s,GRADE);h+='<div class="sc"><h3>'+esc(sName(s))+'</h3><div class="meta">'+fmt(c)+" "+(L==="kk"?"тапсырма":"заданий")+'</div><div class="row"><button class="btn b-ink" onclick="go(\'sor\',\''+s+'\')">'+esc(t("sor"))+lockTxt()+'</button><button class="btn b-line" onclick="go(\'soch\',\''+s+'\')">'+esc(t("soch"))+lockTxt()+"</button></div></div>"});
+  V(h+"</div>")}
+function canRun(){if(isPaid())return true;return !ld("freeUsed",0)}
+window.go=function(kind,s){if(!canRun())return wall();var n=kind==="sor"?10:20;startRun({kind:kind,subj:s,grade:GRADE,qs:makeSet(s,n,GRADE),mins:kind==="sor"?15:40,free:!isPaid()})};
+function wall(){RUN=null;V('<div class="box wall"><h2 style="font-size:28px" >'+esc(t("wallH"))+"</h2><p>"+esc(t("wallP"))+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn b-ink" onclick="goBuy()">'+esc(t("wallB"))+'</button><button class="btn b-line" onclick="openLogin()">'+esc(t("haveAcc"))+"</button></div></div>")}
+window.goBuy=function(){goHome();setTimeout(function(){document.getElementById("pay").scrollIntoView({behavior:"smooth"})},50)};
+var PAIRS=[["mathp","phys"],["mathp","inf"],["mathp","geo"],["bio","chem"],["geo","eng"],["whist","geo"],["chem","phys"],["rus","whist"]];
+var PAIR=ld("pair",0);
+function vEnt(){if(GRADE<10){V('<div class="hint" style="margin:0">'+esc(t("grade"))+"</div>"+gradeRow()+'<div class="box"><p>'+esc(t("entOnly"))+"</p></div>");return}
+  var h='<div class="hint" style="margin:0">'+esc(t("grade"))+"</div>"+gradeRow()+'<div class="box"><h2 style="font-size:30px">'+esc(t("entH"))+'</h2><p style="color:var(--ink2)">'+esc(t("entP"))+'</p><div class="seg" style="margin:18px 0">';
+  PAIRS.forEach(function(p,i){h+='<button class="'+(i===PAIR?"on":"")+'" onclick="setPair('+i+')">'+esc(sName(p[0]))+" + "+esc(sName(p[1]))+"</button>"});
+  V(h+'</div><button class="btn b-ink" onclick="goEnt()">'+esc(t("entGo"))+(isPaid()?"":' <span class="lock">🔒</span>')+'</button><p class="hint">'+esc(t("simp"))+"</p></div>")}
+window.setPair=function(i){PAIR=i;sv("pair",i);render()};
+window.goEnt=function(){if(!isPaid())return wall();var p=PAIRS[PAIR],g=GRADE,qs=[];
+  [["hist",20],["math",10],["read",10],[p[0],40],[p[1],40]].forEach(function(x){qs=qs.concat(makeSet(x[0],x[1],g))});
+  startRun({kind:"ent",subj:"ent",grade:g,qs:qs,mins:240,free:0})};
+function vErr(){var h='<div class="box"><h2 style="font-size:30px">'+esc(t("errH"))+'</h2><p style="color:var(--ink2)">'+esc(t("errP"))+"</p>";
+  if(!ERR.length){V(h+'<div class="empty">'+esc(t("errNone"))+"</div></div>");return}
+  V(h+'<p><b>'+ERR.length+"</b> "+(L==="kk"?"сұрақ":"вопросов")+'</p><button class="btn b-ink" onclick="goErr()">'+esc(t("errGo"))+"</button></div>")}
+window.goErr=function(){var qs=ERR.slice(-20).map(function(id){return GEN.byId(id)}).filter(Boolean);if(!qs.length){ERR=[];sv("err",ERR);return render()}startRun({kind:"err",subj:"err",grade:GRADE,qs:qs,mins:0,free:0})};
+function vProg(){if(!HIST.length){V('<div class="box"><h2 style="font-size:30px">'+esc(t("progH"))+'</h2><div class="empty">'+esc(t("progNone"))+"</div></div>");return}
+  var tot=0,ok=0,by={};HIST.forEach(function(r){tot+=r.n;ok+=r.ok;var k=r.subj;by[k]=by[k]||{n:0,ok:0};by[k].n+=r.n;by[k].ok+=r.ok});
+  var h='<div class="stat"><div><b>'+HIST.length+"</b><span>"+esc(t("tests"))+"</span></div><div><b>"+tot+"</b><span>"+esc(t("answers"))+"</span></div><div><b>"+Math.round(ok*100/Math.max(tot,1))+"%</b><span>"+esc(t("correct"))+'</span></div></div><div class="box"><div class="tl">';
+  Object.keys(by).forEach(function(k){var nm=k==="ent"?t("tEnt"):k==="err"?t("tErr"):sName(k);h+="<div><span>"+esc(nm)+"</span><b>"+Math.round(by[k].ok*100/by[k].n)+"%</b></div>"});
+  V(h+"</div></div>")}
+function vAcc(){var h='<div class="box"><h2 style="font-size:30px">'+esc(t("accH"))+"</h2>";
+  if(isPaid())h+="<p>"+esc(t("accPaid"))+new Date(ACC.until).toLocaleDateString(L==="kk"?"kk-KZ":"ru-RU")+"</p><p class='hint'>+"+ACC.phone+'</p><button class="btn b-line" onclick="logout()">'+esc(t("logout"))+"</button>";
+  else h+="<p>"+esc(t("accFree"))+'</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn b-ink" onclick="goBuy()">'+esc(t("buy"))+'</button><button class="btn b-line" onclick="openLogin()">'+esc(t("login"))+"</button></div>";
+  V(h+"</div>")}
+window.logout=function(){ACC=null;sv("acc",null);render()};
+
+/* ---------- тест ---------- */
+function startRun(r){if(!r.qs||!r.qs.length)return;r.i=0;r.ans=[];r.end=r.mins?Date.now()+r.mins*60000:0;RUN=r;if(r.free)sv("freeUsed",1);clearInterval(TIMER);if(r.end)TIMER=setInterval(tick,1000);window.scrollTo(0,0);render()}
+function left(){var s=Math.max(0,Math.round((RUN.end-Date.now())/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function tick(){if(!RUN)return clearInterval(TIMER);var el=document.getElementById("tm");if(el)el.textContent=left();if(RUN.end&&Date.now()>RUN.end){clearInterval(TIMER);finishRun()}}
+function title(){return RUN.kind==="ent"?t("tEnt"):RUN.kind==="err"?t("errH"):sName(RUN.subj)+" · "+(RUN.kind==="sor"?t("sor"):t("soch"))}
+function drawQ(){if(RUN.done)return drawRes();var q=RUN.qs[RUN.i],a=RUN.ans[RUN.i],o=qOpts(q),n=RUN.qs.length;
+  var h='<div class="box"><div class="qtop"><span>'+esc(title())+"</span><span>"+esc(t("q"))+" "+(RUN.i+1)+" "+esc(t("of"))+" "+n+(RUN.end?' · '+esc(t("time"))+' <b id="tm">'+left()+"</b>":"")+'</span></div><div class="qbar"><i style="width:'+Math.round(RUN.i*100/n)+'%"></i></div><div class="qt">'+esc(qText(q))+"</div>";
+  o.forEach(function(x,k){var c="";if(a!=null){if(k===q.a)c=" ok";else if(k===a)c=" bad"}h+='<button class="opt'+c+'" '+(a!=null?"disabled":"")+' onclick="pick('+k+')"><b>'+"ABCD"[k]+"</b><span>"+esc(x)+"</span></button>"});
+  if(a!=null){h+='<div class="exp">'+esc(qExp(q))+"</div>";h+='<button class="btn b-ink" onclick="nextQ()">'+esc(RUN.i+1<n?t("next"):t("finish"))+"</button>"}
+  V(h+"</div>")}
+window.pick=function(k){if(!RUN||RUN.ans[RUN.i]!=null)return;var q=RUN.qs[RUN.i];RUN.ans[RUN.i]=k;
+  var id=q.id;if(k!==q.a){if(ERR.indexOf(id)<0)ERR.push(id)}else{var j=ERR.indexOf(id);if(j>=0)ERR.splice(j,1)}ERR=ERR.slice(-300);sv("err",ERR);drawQ()};
+window.nextQ=function(){if(RUN.i+1<RUN.qs.length){RUN.i++;drawQ();window.scrollTo(0,0)}else finishRun()};
+function finishRun(){clearInterval(TIMER);var ok=0,tp={};RUN.qs.forEach(function(q,i){var r=RUN.ans[i]===q.a;if(r)ok++;var k=q.t;tp[k]=tp[k]||{n:0,ok:0};tp[k].n++;if(r)tp[k].ok++});
+  RUN.done=1;RUN.ok=ok;RUN.tp=tp;HIST.push({subj:RUN.subj,kind:RUN.kind,g:RUN.grade,n:RUN.qs.length,ok:ok,at:Date.now()});HIST=HIST.slice(-500);sv("hist",HIST);drawRes()}
+function drawRes(){var n=RUN.qs.length,h='<div class="box res"><div class="hint">'+esc(title())+'</div><div class="big">'+RUN.ok+"<small> / "+n+'</small></div><div class="hint">'+(RUN.kind==="ent"?esc(t("pts"))+" · "+esc(t("simp")):Math.round(RUN.ok*100/n)+"%")+'</div><div class="tl"><b>'+esc(t("byTopic"))+"</b>";
+  var weak=[];Object.keys(RUN.tp).forEach(function(k){var x=RUN.tp[k];if(x.ok<x.n)weak.push(topicName(k));h+="<div><span>"+esc(topicName(k))+"</span><b>"+x.ok+" / "+x.n+"</b></div>"});
+  var txt=t("shareT")+"\n"+title()+", "+RUN.grade+(L==="kk"?" сынып":" класс")+"\n"+RUN.ok+" / "+n+(weak.length?"\n"+(L==="kk"?"Қайталау: ":"Повторить: ")+weak.slice(0,4).join(", "):"")+"\n"+location.origin;
+  h+='</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn b-sea" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+esc(t("share"))+'</a><button class="btn b-ink" onclick="again()">'+esc(t("again"))+'</button><button class="btn b-line" onclick="toList()">'+esc(t("toList"))+"</button></div></div>";V(h)}
+window.again=function(){var r=RUN;stopRun();if(r.kind==="ent")return goEnt();if(r.kind==="err")return goErr();go(r.kind,r.subj)};
+window.toList=function(){stopRun();render()};
+
+/* ---------- старт ---------- */
+applyLang();
+if(ACC&&ACC.phone){check(function(){pill();if(ACC.pending&&document.getElementById("pPhone")){document.getElementById("pPhone").value="+"+ACC.phone;showWait()}})}
+if(location.hash==="#app")openApp();
+})();
+</script>
+</body>
+</html>

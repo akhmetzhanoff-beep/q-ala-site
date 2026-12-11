@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Bilim · оплаты</title>
+<style>
+body{margin:0;background:#f6f2ea;color:#14213d;font:15px/1.5 Inter,system-ui,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+h1{font:700 24px Georgia,serif;margin:8px 0 4px}.m{color:#6b7589;font-size:13px}
+.f{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}.f button{border:1.5px solid rgba(20,33,61,.15);background:#fff;border-radius:10px;padding:8px 12px;font-weight:700}
+.f button.on{background:#14213d;color:#fff}
+.c{background:#fff;border:1px solid rgba(20,33,61,.12);border-radius:14px;padding:14px;margin-bottom:10px}
+.c b{font-size:17px}.st{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:800;margin-left:6px}
+.pending{background:#fff1cc;color:#7a5200}.active{background:#dff3e6;color:#145c33}.blocked{background:#fde3da;color:#8a2c0d}
+.a{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.a button{border:0;border-radius:9px;padding:9px 12px;font-weight:700;color:#fff;background:#14213d}
+.a .g{background:#0e7c7b}.a .r{background:#c2410c}.a .l{background:#fff;color:#14213d;border:1.5px solid #14213d}
+</style></head><body><div class="w">
+<h1>Академия Bilim · оплаты</h1><div class="m">Сверьте поступление в Kaspi и нажмите «Открыть доступ». Ссылку никому не передавайте.</div>
+<div class="f" id="f"><button data-s="pending" class="on">Ждут проверки</button><button data-s="active">Активные</button><button data-s="blocked">Отключены</button><button data-s="">Все</button></div>
+<div id="list" class="m">Загрузка…</div></div>
+<script>
+var KEY=(function(){var m=location.hash.match(/k=([a-f0-9]+)/);if(m){try{localStorage.setItem("bl_admin",m[1])}catch(e){}return m[1]}try{return localStorage.getItem("bl_admin")||""}catch(e){return ""}})(),API="/api/acc",F="pending",U={};
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function d(s){return s?new Date(s).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}):"—"}
+function load(){fetch(API+"?act=list&key="+KEY,{cache:"no-store"}).then(r=>r.json()).then(x=>{U=x.users||{};draw()}).catch(()=>{list.textContent="Не загрузилось, обновите страницу."})}
+function draw(){var ks=Object.keys(U).filter(p=>!F||U[p].status===F).sort((a,b)=>(U[b].ordered||"").localeCompare(U[a].ordered||""));
+if(!ks.length){list.innerHTML='<div class="c">Пусто.</div>';return}
+list.innerHTML=ks.map(p=>{var u=U[p],sum=u.plan==="y1"?529000:72900,pl=u.plan==="y1"?"год":"месяц";
+return '<div class="c"><b>+'+p+'</b><span class="st '+u.status+'">'+({pending:"ждёт",active:"активен",blocked:"отключён"}[u.status]||u.status)+'</span>'
++'<div class="m">Тариф: '+pl+' · '+fmt(sum)+' ₸ · Плательщик: '+(u.payer||"—")+' · Ученик: '+(u.child||"—")+', '+(u.grade||"?")+' кл. · Заявка: '+d(u.ordered)+(u.until?' · До: '+d(u.until):'')+' · Устройств: '+((u.devices||[]).length)+'/2'+(u.renew?' · <b>продление: '+(u.renew.plan==="y1"?"год":"месяц")+'</b>':'')+'</div>'
++'<div class="a"><button class="g" onclick="act(\'activate\',\''+p+'\')">'+(u.status==="active"?"Продлить":"Открыть доступ")+'</button><button class="l" onclick="act(\'reset\',\''+p+'\')">Сбросить устройства</button><button class="r" onclick="act(\'block\',\''+p+'\')">Отключить</button></div></div>'}).join("")}
+function act(a,p){if(a==="block"&&!confirm("Отключить доступ +"+p+"?"))return;fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:a,phone:p,key:KEY})}).then(r=>r.json()).then(load)}
+document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{F=b.dataset.s;document.querySelectorAll("#f button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+load();setInterval(load,30000);
+</script></body></html>
