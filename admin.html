@@ -23,9 +23,9 @@ function d(s){return s?new Date(s).toLocaleString("ru-RU",{day:"2-digit",month:"
 function load(){fetch(API+"?act=list&key="+KEY,{cache:"no-store"}).then(r=>r.json()).then(x=>{U=x.users||{};draw()}).catch(()=>{list.textContent="Не загрузилось, обновите страницу."})}
 function draw(){var ks=Object.keys(U).filter(p=>!F||U[p].status===F).sort((a,b)=>(U[b].ordered||"").localeCompare(U[a].ordered||""));
 if(!ks.length){list.innerHTML='<div class="c">Пусто.</div>';return}
-list.innerHTML=ks.map(p=>{var u=U[p],sum=u.plan==="y1"?529000:72900,pl=u.plan==="y1"?"год":"месяц";
+list.innerHTML=ks.map(p=>{var u=U[p],sum={m1:4990,q3:9990,y1:16990}[u.plan]||4990,pl={m1:"месяц",q3:"3 месяца",y1:"год"}[u.plan]||"месяц";
 return '<div class="c"><b>+'+p+'</b><span class="st '+u.status+'">'+({pending:"ждёт",active:"активен",blocked:"отключён"}[u.status]||u.status)+'</span>'
-+'<div class="m">Тариф: '+pl+' · '+fmt(sum)+' ₸ · Плательщик: '+(u.payer||"—")+' · Ученик: '+(u.child||"—")+', '+(u.grade||"?")+' кл. · Заявка: '+d(u.ordered)+(u.until?' · До: '+d(u.until):'')+' · Устройств: '+((u.devices||[]).length)+'/2'+(u.renew?' · <b>продление: '+(u.renew.plan==="y1"?"год":"месяц")+'</b>':'')+'</div>'
++'<div class="m">Тариф: '+pl+' · '+fmt(sum)+' ₸ · Плательщик: '+(u.payer||"—")+' · Ученик: '+(u.child||"—")+', '+(u.grade||"?")+' кл. · Заявка: '+d(u.ordered)+(u.until?' · До: '+d(u.until):'')+' · Устройств: '+((u.devices||[]).length)+'/2'+(u.renew?' · <b>продление: '+({m1:"месяц",q3:"3 месяца",y1:"год"}[u.renew.plan]||"")+'</b>':'')+'</div>'
 +'<div class="a"><button class="g" onclick="act(\'activate\',\''+p+'\')">'+(u.status==="active"?"Продлить":"Открыть доступ")+'</button><button class="l" onclick="act(\'reset\',\''+p+'\')">Сбросить устройства</button><button class="r" onclick="act(\'block\',\''+p+'\')">Отключить</button></div></div>'}).join("")}
 function act(a,p){if(a==="block"&&!confirm("Отключить доступ +"+p+"?"))return;fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({act:a,phone:p,key:KEY})}).then(r=>r.json()).then(load)}
 document.querySelectorAll("#f button").forEach(b=>b.onclick=()=>{F=b.dataset.s;document.querySelectorAll("#f button").forEach(x=>x.classList.toggle("on",x===b));draw()});

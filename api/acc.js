@@ -7,7 +7,7 @@ const NTFY = process.env.BILIM_NTFY || "";
 const ADMIN_URL = process.env.BILIM_ADMIN_URL || "";
 const PATH = "bilim/" + DBK + "/db.json";
 const MAXDEV = 2;
-const PLANS = { m1: { days: 31, sum: 72900, ru: "1 месяц" }, y1: { days: 365, sum: 529000, ru: "1 год" } };
+const PLANS = { m1: { days: 31, sum: 4990, ru: "1 месяц" }, q3: { days: 93, sum: 9990, ru: "3 месяца" }, y1: { days: 365, sum: 16990, ru: "1 год" } };
 
 async function load() {
   const r = await list({ prefix: PATH, limit: 1 });
