@@ -82,7 +82,7 @@ module.exports = async (req, res) => {
       await save(db);
       if (NTFY) {
         const msg = "Bilim: оплата " + PLANS[plan].sum.toLocaleString("ru-RU") + " ₸ (" + PLANS[plan].ru + ")\nТел: +" + p + "\nПлательщик: " + (u.payer || "—") + "\nУченик: " + (u.child || "—") + ", " + (u.grade || "?") + " класс\nПроверьте Kaspi и включите доступ.";
-        try { await fetch("https://ntfy.sh/" + NTFY, { method: "POST", body: msg, headers: { Title: "Академия Bilim: новая оплата", Tags: "moneybag", Click: ADMIN_URL } }); } catch (e) {}
+        try { await fetch("https://ntfy.sh/", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic: NTFY, title: "Академия Bilim: новая оплата", message: msg, tags: ["moneybag"], click: ADMIN_URL || undefined, priority: 4 }) }); } catch (e) {}
       }
       return res.json({ ok: true, pending: u.status === "pending" });
     }
