@@ -1,23 +1,31 @@
 // Академия Bilim — доступ по номеру телефона, заявки на оплату Kaspi, лимит 2 устройства.
-const { put, list } = require("@vercel/blob");
+const { put, list, del } = require("@vercel/blob");
 
 const ADMIN = process.env.BILIM_ADMIN_KEY || "";
 const DBK = process.env.BILIM_DB_KEY || "dev";
 const NTFY = process.env.BILIM_NTFY || "";
 const ADMIN_URL = process.env.BILIM_ADMIN_URL || "";
-const PATH = "bilim/" + DBK + "/db.json";
+const PREFIX = "bilim/" + DBK + "/v/";
 const MAXDEV = 2;
 const PLANS = { m1: { days: 31, sum: 4990, ru: "1 месяц" }, q3: { days: 93, sum: 9990, ru: "3 месяца" }, y1: { days: 365, sum: 16990, ru: "1 год" } };
 
+// Каждая запись — новый файл с уникальным именем: так CDN никогда не отдаёт устаревшие данные.
+async function versions() {
+  let out = [], cursor;
+  do { const r = await list({ prefix: PREFIX, cursor, limit: 1000 }); out = out.concat(r.blobs); cursor = r.hasMore ? r.cursor : null; } while (cursor);
+  return out.sort((a, b) => a.pathname < b.pathname ? 1 : -1);
+}
 async function load() {
-  const r = await list({ prefix: PATH, limit: 1 });
-  if (!r.blobs.length) return { users: {} };
-  const res = await fetch(r.blobs[0].url + "?t=" + Date.now(), { cache: "no-store" });
-  if (!res.ok) return { users: {} };
-  try { return await res.json(); } catch (e) { return { users: {} }; }
+  const v = await versions();
+  if (!v.length) return { users: {} };
+  const res = await fetch(v[0].url, { cache: "no-store" });
+  if (!res.ok) throw new Error("db read " + res.status);
+  return await res.json();
 }
 async function save(db) {
-  await put(PATH, JSON.stringify(db), { access: "public", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60 });
+  const name = PREFIX + String(Date.now()).padStart(15, "0") + "-" + Math.random().toString(36).slice(2, 8) + ".json";
+  await put(name, JSON.stringify(db), { access: "public", addRandomSuffix: false, contentType: "application/json", cacheControlMaxAge: 31536000 });
+  try { const v = await versions(); const old = v.slice(20).map(b => b.url); if (old.length) await del(old); } catch (e) {}
 }
 function phoneOf(x) {
   let d = String(x || "").replace(/\D/g, "");
