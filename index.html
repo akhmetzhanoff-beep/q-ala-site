@@ -76,7 +76,7 @@ section.s{padding:72px 0}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 /* trial */
 .trial{background:var(--ink);color:var(--paper);border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
-.trial h2{color:var(--paper)}.trial p{color:#c5cde0;margin:0}
+.trial h2{color:var(--paper)}.trial>*{min-width:0}.trial p{color:#c5cde0;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chip{border:1.5px solid rgba(246,242,234,.35);background:none;color:var(--paper);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
 .chip.on,.chip:hover{background:var(--paper);color:var(--ink)}
@@ -200,7 +200,41 @@ body.inapp #site{display:none}body.inapp #app{display:block}
  .stat{gap:8px}.stat div{padding:12px}.stat b{font-size:22px}
  .modal{align-items:flex-end;padding:0}.modal .box{max-width:none;border-radius:22px 22px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
+
+/* ===== тёмная тема (как прототип из архива) ===== */
+html.dk{--paper:#0b1120;--paper2:#111827;--card:#1e293b;--ink:#f8fafc;--ink2:#cbd5e1;--mute:#94a3b8;--sea:#38bdf8;--sea2:rgba(56,189,248,.14);--coral:#fbbf24;--line:rgba(148,163,184,.18);--ok:#22c55e;--bad:#f87171}
+html.dk body{font-family:Inter,system-ui,sans-serif}
+html.dk h1,html.dk h2,html.dk h3,html.dk .serif,html.dk .logo span,html.dk .price,html.dk .nums b,html.dk .stat b,html.dk .res .big,html.dk .qt,html.dk .sum b,html.dk .grades button{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+html.dk .top{background:rgba(11,17,32,.9)}
+html.dk .logo b{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#0b1120}
+html.dk .b-ink{background:var(--sea);color:#0b1120}html.dk .b-ink:hover{background:#7dd3fc}
+html.dk .b-line{color:var(--ink);border-color:rgba(148,163,184,.4)}html.dk .b-line:hover{background:var(--card);color:var(--ink)}
+html.dk .b-sea{background:#22c55e;color:#0b1120}
+html.dk .lang button.on{background:var(--sea);color:#0b1120}
+html.dk .mock{background:var(--paper2);border:1px solid var(--line)}
+html.dk .badge{color:#0b1120}
+html.dk .hero h1 em{color:var(--sea)}
+html.dk .trial{background:linear-gradient(135deg,#111827,#1e293b);border:1px solid var(--line)}
+html.dk .trial .btn{background:var(--sea)!important;color:#0b1120!important}
+html.dk .chip{border-color:rgba(148,163,184,.35);color:var(--ink)}html.dk .chip.on,html.dk .chip:hover{background:var(--sea);color:#0b1120;border-color:var(--sea)}
+html.dk .plan.best{border-color:var(--sea);box-shadow:0 30px 60px -30px rgba(56,189,248,.35)}
+html.dk .plan .tag{background:var(--coral);color:#0b1120}
+html.dk .steps div{border-top-color:var(--sea)}
+html.dk .f input,html.dk .f select,html.dk .seg button,html.dk .opt{background:var(--paper2);color:var(--ink)}
+html.dk .seg button.on{background:var(--sea);border-color:var(--sea);color:#0b1120}
+html.dk .opt b{background:var(--card)}
+html.dk .opt.ok{background:rgba(34,197,94,.14)}html.dk .opt.bad{background:rgba(248,113,113,.14)}
+html.dk .msg.ok{background:rgba(34,197,94,.15);color:#86efac}html.dk .msg.wait{background:rgba(251,191,36,.14);color:#fde68a}html.dk .msg.err{background:rgba(248,113,113,.15);color:#fecaca}
+html.dk .abar{background:#111827;border-bottom:1px solid var(--line)}html.dk .abar .logo b{background:linear-gradient(135deg,#38bdf8,#22c55e);color:#0b1120}
+html.dk .tabs button.on,html.dk .grades button.on{background:var(--sea);color:#0b1120;border-color:var(--sea)}
+html.dk .grades button{background:var(--card)}
+html.dk .mcta{background:rgba(11,17,32,.95)}html.dk .bnav{background:#111827}html.dk .bnav button.on{background:var(--card);color:var(--sea)}
+html.dk .modal{background:rgba(0,0,0,.6)}
+html.dk .plan li:before,html.dk .eyebrow{color:var(--sea)}html.dk .eyebrow:before{background:var(--sea)}
+html.dk .feat i{color:var(--sea)}
+html.dk .mock,html.dk .abar,html.dk .trial h2{color:var(--ink)}html.dk .mock .mq,html.dk .exp{font-family:Inter,system-ui,sans-serif}html.dk .mock .mx{color:var(--ink2)}html.dk .chip{color:var(--ink)}
 </style>
+<script>if(/^\/dark/.test(location.pathname)){document.documentElement.classList.add("dk");document.querySelector('meta[name=theme-color]').setAttribute("content","#0b1120")}</script>
 </head>
 <body>
 <div id="site">
