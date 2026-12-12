@@ -102,7 +102,7 @@ label.f{display:block;font-size:13px;font-weight:600;color:var(--ink2)}
 .seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;color:var(--ink2)}
 .seg button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .sum{display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:14px;padding:16px 18px;margin:8px 0 18px;font-weight:600}
-.sum b{font:700 26px Lora,serif}
+.sum b{font:700 26px Lora,serif}.sum>span:first-child{white-space:nowrap}.sum b{white-space:nowrap}@media(max-width:460px){.sum{flex-wrap:wrap;gap:10px}.sum>span:last-child{width:100%;justify-content:space-between}}
 .paysteps{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.paysteps{grid-template-columns:1fr}}
 .paysteps .btn{width:100%}
 .hint{font-size:13px;color:var(--mute);margin-top:10px}
@@ -315,7 +315,7 @@ html.dk .mock,html.dk .abar,html.dk .trial h2{color:var(--ink)}html.dk .mock .mq
       <label class="f"><span data-i="fGrade"></span><select id="pGrade"></select></label>
       <label class="f"><span data-i="fPayer"></span><input id="pPayer" type="text" autocomplete="name"></label>
     </div>
-    <div class="sum"><span data-i="toPay"></span><b id="pSum"></b></div>
+    <div class="sum"><span data-i="toPay"></span><span style="display:flex;align-items:center;gap:10px"><b id="pSum"></b><button class="btn b-line sm" type="button" onclick="copySum(this)" data-i="copy"></button></span></div>
     <div class="paysteps">
       <a class="btn b-kaspi" id="kaspiBtn" href="https://pay.kaspi.kz/pay/0ygfmtdw" target="_blank" rel="noopener" onclick="return beforeKaspi()" data-i="kaspi"></a>
       <button class="btn b-ink" onclick="iPaid()" data-i="paid"></button>
@@ -418,6 +418,7 @@ q3:"Можно ли поделиться доступом с однокласс�
 q4:"На каком языке задания?",a4:"На русском и казахском. Язык переключается в любой момент кнопками RU / KZ.",
 q5:"Это официальные задания ЕНТ?",a5:"Нет. Задания составлены по школьной программе и формату экзаменов, но не являются материалами Национального центра тестирования. Результат на экзамене зависит от ученика, мы его не гарантируем.",
 q6:"Что, если не понравится?",a6:"Сначала пройдите бесплатный тест и посмотрите формат. Если после оплаты доступ не открылся, вернём деньги.",
+upsell:"Это был бесплатный тест. Полный доступ открывает все предметы 5–11 классов, СОР, СОЧ, пробные ЕНТ и работу над ошибками — от 4 990 ₸ в месяц.",upsellB:"Открыть полный доступ",copy:"Скопировать сумму",copied:"Сумма скопирована",vars:"вариантов",
 supL:"Техподдержка",supB:"Написать в техподдержку",supT:"Здравствуйте! Вопрос по Академии Bilim: ",q7:"Как связаться с техподдержкой?",a7:"Напишите нам в WhatsApp на рабочий номер:",
 disc:"Академия Bilim не является официальным ресурсом Национального центра тестирования и Министерства просвещения РК. Задания составлены по школьной программе и не повторяют реальные экзаменационные материалы.",
 tTrain:"Тренировка",tEnt:"Пробный ЕНТ",tErr:"Ошибки",tProg:"Прогресс",tAcc:"Доступ",
@@ -472,6 +473,7 @@ q3:"Қолжетімділікті сыныптастармен бөлісуге
 q4:"Тапсырмалар қай тілде?",a4:"Орыс және қазақ тілдерінде. Тілді кез келген уақытта RU / KZ батырмаларымен ауыстыруға болады.",
 q5:"Бұл ресми ҰБТ тапсырмалары ма?",a5:"Жоқ. Тапсырмалар мектеп бағдарламасы мен емтихан форматы бойынша құрастырылған, бірақ Ұлттық тестілеу орталығының материалдары емес. Емтихан нәтижесі оқушыға байланысты, біз оған кепілдік бермейміз.",
 q6:"Ұнамаса ше?",a6:"Алдымен тегін тест тапсырып, форматты көріңіз. Төлегеннен кейін қолжетімділік ашылмаса, ақшаны қайтарамыз.",
+upsell:"Бұл тегін тест еді. Толық қолжетімділік 5–11 сыныптардың барлық пәнін, БЖБ, ТЖБ, сынақ ҰБТ және қатемен жұмысты ашады — айына 4 990 ₸-ден.",upsellB:"Толық қолжетімділікті ашу",copy:"Соманы көшіру",copied:"Сома көшірілді",vars:"нұсқа",
 supL:"Техникалық қолдау",supB:"Қолдау қызметіне жазу",supT:"Сәлеметсіз бе! Bilim академиясы бойынша сұрақ: ",q7:"Техникалық қолдаумен қалай байланысамын?",a7:"Жұмыс нөміріне WhatsApp арқылы жазыңыз:",
 disc:"Bilim академиясы Ұлттық тестілеу орталығының және ҚР Оқу-ағарту министрлігінің ресми ресурсы емес. Тапсырмалар мектеп бағдарламасы бойынша құрастырылған және нақты емтихан материалдарын қайталамайды.",
 tTrain:"Жаттығу",tEnt:"Сынақ ҰБТ",tErr:"Қателер",tProg:"Прогресс",tAcc:"Қолжетімділік",
@@ -519,6 +521,7 @@ function fillGrades(){var sel=document.getElementById("pGrade"),v=sel.value||GRA
 /* ---------- оплата ---------- */
 function paintPlan(){document.querySelectorAll("#planSeg button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-p")===PLAN)});document.getElementById("pSum").textContent=fmt(PLANS[PLAN].sum)+" ₸"}
 document.querySelectorAll("#planSeg button").forEach(function(b){b.onclick=function(){PLAN=b.getAttribute("data-p");sv("plan",PLAN);paintPlan()}});
+window.copySum=function(el){var v=String(PLANS[PLAN].sum);try{navigator.clipboard.writeText(v)}catch(e){}el.textContent=t("copied");setTimeout(function(){el.textContent=t("copy")},2000)};
 window.pickPlan=function(p){PLAN=p;sv("plan",p);paintPlan();document.getElementById("pay").scrollIntoView({behavior:"smooth"})};
 function phoneOf(x){var d=String(x||"").replace(/\D/g,"");if(d.length===11&&(d[0]==="8"||d[0]==="7"))d="7"+d.slice(1);if(d.length===10)d="7"+d;return d.length===11&&d[0]==="7"?d:""}
 function msg(id,cls,txt,extra){document.getElementById(id).innerHTML='<div class="msg '+cls+'">'+esc(txt)+(extra||"")+"</div>"}
@@ -558,10 +561,10 @@ function gradeRow(){var h='<div class="grades">';for(var g=5;g<=11;g++)h+='<butt
 window.setGrade=function(g){GRADE=g;sv("grade",g);render()};
 function lockTxt(){return isPaid()||!ld("freeUsed",0)?"":'<span class="lock">🔒</span>'}
 function vTrain(){var h='<div class="hint" style="margin:0">'+esc(t("grade"))+"</div>"+gradeRow()+'<div class="subj">';
-  subjects(GRADE).forEach(function(s){var c=GEN.count(s,GRADE);h+='<div class="sc"><div><h3>'+esc(sName(s))+'</h3><div class="meta">'+(c>=200?fmt(c)+" "+(L==="kk"?"тапсырма":"заданий"):(L==="kk"?"талдауы бар тапсырмалар":"задания с разбором"))+'</div></div><div class="row"><button class="btn b-ink" onclick="go(\'sor\',\''+s+'\')">'+esc(t("sor"))+lockTxt()+'</button><button class="btn b-line" onclick="go(\'soch\',\''+s+'\')">'+esc(t("soch"))+lockTxt()+"</button></div></div>"});
+  subjects(GRADE).forEach(function(s){var c=GEN.count(s,GRADE),n1=Math.min(10,c),n2=Math.min(20,c);h+='<div class="sc"><div><h3>'+esc(sName(s))+'</h3><div class="meta">'+(c>=200?fmt(c)+" "+t("vars"):(L==="kk"?"талдауы бар тапсырмалар":"задания с разбором"))+'</div></div><div class="row"><button class="btn b-ink" onclick="go(\'sor\',\''+s+'\')">'+(L==="kk"?"БЖБ":"СОР")+" · "+n1+lockTxt()+'</button>'+(n2>n1?'<button class="btn b-line" onclick="go(\'soch\',\''+s+'\')">'+(L==="kk"?"ТЖБ":"СОЧ")+" · "+n2+lockTxt()+"</button>":"")+"</div></div>"});
   V(h+"</div>")}
 function canRun(){if(isPaid())return true;return !ld("freeUsed",0)}
-window.go=function(kind,s){if(!canRun())return wall();var n=kind==="sor"?10:20;startRun({kind:kind,subj:s,grade:GRADE,qs:makeSet(s,n,GRADE),mins:kind==="sor"?15:40,free:!isPaid()})};
+window.go=function(kind,s){if(!canRun())return wall();var n=Math.min(kind==="sor"?10:20,GEN.count(s,GRADE));startRun({kind:kind,subj:s,grade:GRADE,qs:makeSet(s,n,GRADE),mins:kind==="sor"?15:40,free:!isPaid()})};
 function wall(){RUN=null;V('<div class="box wall"><h2 style="font-size:28px" >'+esc(t("wallH"))+"</h2><p>"+esc(t("wallP"))+'</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><button class="btn b-ink" onclick="goBuy()">'+esc(t("wallB"))+'</button><button class="btn b-line" onclick="openLogin()">'+esc(t("haveAcc"))+"</button></div><p class=\"hint\" style=\"margin-top:16px\">"+esc(t("supL"))+': <a href="'+supUrl("")+'" target="_blank" rel="noopener">+7 701 099 95 92</a></p></div>')}
 window.goBuy=function(){goHome();setTimeout(function(){document.getElementById("pay").scrollIntoView({behavior:"smooth"})},50)};
 var PAIRS=[["mathp","phys"],["mathp","inf"],["mathp","geo"],["bio","chem"],["geo","eng"],["whist","geo"],["chem","phys"],["rus","whist"]];
@@ -608,7 +611,10 @@ function finishRun(){clearInterval(TIMER);var ok=0,tp={};RUN.qs.forEach(function
 function drawRes(){var n=RUN.qs.length,h='<div class="box res"><div class="hint">'+esc(title())+'</div><div class="big">'+RUN.ok+"<small> / "+n+'</small></div><div class="hint">'+(RUN.kind==="ent"?esc(t("pts"))+" · "+esc(t("simp")):Math.round(RUN.ok*100/n)+"%")+'</div><div class="tl"><b>'+esc(t("byTopic"))+"</b>";
   var weak=[];Object.keys(RUN.tp).forEach(function(k){var x=RUN.tp[k];if(x.ok<x.n)weak.push(topicName(k));h+="<div><span>"+esc(topicName(k))+"</span><b>"+x.ok+" / "+x.n+"</b></div>"});
   var txt=t("shareT")+"\n"+title()+", "+RUN.grade+(L==="kk"?" сынып":" класс")+"\n"+RUN.ok+" / "+n+(weak.length?"\n"+(L==="kk"?"Қайталау: ":"Повторить: ")+weak.slice(0,4).join(", "):"")+"\n"+location.origin;
-  h+='</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn b-sea" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+esc(t("share"))+'</a><button class="btn b-ink" onclick="again()">'+esc(t("again"))+'</button><button class="btn b-line" onclick="toList()">'+esc(t("toList"))+"</button></div></div>";V(h)}
+  var share='<a class="btn b-sea" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">'+esc(t("share"))+'</a>';
+  if(!isPaid())h+='</div><div class="msg ok" style="text-align:left;margin:0 0 16px">'+esc(t("upsell"))+'</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn b-ink" onclick="goBuy()">'+esc(t("upsellB"))+'</button>'+share+'<button class="btn b-line" onclick="toList()">'+esc(t("toList"))+'</button></div></div>';
+  else h+='</div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">'+share+'<button class="btn b-ink" onclick="again()">'+esc(t("again"))+'</button><button class="btn b-line" onclick="toList()">'+esc(t("toList"))+'</button></div></div>';
+  V(h)}
 window.again=function(){var r=RUN;stopRun();if(r.kind==="ent")return goEnt();if(r.kind==="err")return goErr();go(r.kind,r.subj)};
 window.toList=function(){stopRun();render()};
 
