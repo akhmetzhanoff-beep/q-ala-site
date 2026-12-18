@@ -37,7 +37,7 @@ function cfg(): array {
   $f = jdir() . '/config.json';
   $c = is_readable($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
   $ch = false;
-  foreach (['secret' => 32, 'admin_key' => 18] as $k => $n) if (empty($c[$k])) { $c[$k] = bin2hex(random_bytes($n)); $ch = true; }
+  foreach (['secret' => 32, 'admin_key' => 18, 'ads_key' => 20] as $k => $n) if (empty($c[$k])) { $c[$k] = bin2hex(random_bytes($n)); $ch = true; }
   if (!isset($c['ntfy'])) { $c['ntfy'] = 'juz140-pay-' . bin2hex(random_bytes(6)); $ch = true; }
   foreach (['notify_email' => '', 'kaspi_url' => 'https://pay.kaspi.kz/pay/0ygfmtdw', 'admin_url' => ''] as $k => $v) if (!isset($c[$k])) { $c[$k] = $v; $ch = true; }
   if ($ch) { file_put_contents($f, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)); @chmod($f, 0600); }
@@ -143,6 +143,8 @@ function grant(array &$u, string $plan, int $days): void {
   $rank = ['start' => 1, 'pro' => 2, 'max' => 3];
   if (($rank[$plan] ?? 0) >= ($rank[$u['plan'] ?? ''] ?? 0) || (int)($u['until'] ?? 0) <= time()) $u['plan'] = $plan;
 }
+// Пришёл из Google Ads: метка gclid (src = google_ads) или utm_source = google / google_ads / googleads.
+function is_ads_src(string $src): bool { return (bool)preg_match('/^google[ _-]?ads(\||$)|^google\|/i', $src) || $src === 'google'; }
 function log_ev(string $e, array $extra = []): void {
   $r = ['t' => time(), 'e' => $e] + $extra;
   @file_put_contents(jdir() . '/events.jsonl', json_encode($r, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
@@ -287,6 +289,30 @@ if (in_array($a, ['me', 'save', 'order', 'paid', 'logout'], true)) {
   out(['ok' => true, 'me' => pub($db, $r['uid'])]);
 }
 
+// ---------- Google Ads: приёмник от скрипта в аккаунте Google Ads ----------
+// Скрипт раз в час присылает расход, клики и показы кампаний JUZ140 по дням. В рекламе ничего не меняет.
+if ($a === 'ads_push') {
+  if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') fail('method', 405);
+  if (!hash_equals(cfg()['ads_key'], (string)($in['key'] ?? ''))) fail('forbidden', 403);
+  $days = [];
+  foreach (array_slice((array)($in['days'] ?? []), 0, 400) as $r) {
+    $d = (string)($r['d'] ?? '');
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $d)) continue;
+    $days[$d] = ['cost' => round(max(0, (float)($r['cost'] ?? 0)), 2), 'clicks' => max(0, (int)($r['clicks'] ?? 0)), 'impr' => max(0, (int)($r['impr'] ?? 0))];
+  }
+  $camps = [];
+  foreach (array_slice((array)($in['camps'] ?? []), 0, 50) as $c) $camps[] = ['name' => s($c['name'] ?? '', 120), 'st' => s($c['st'] ?? '', 20), 'serving' => s($c['serving'] ?? '', 30), 'type' => s($c['type'] ?? '', 30), 'budget' => round((float)($c['budget'] ?? 0), 2)];
+  $f = jdir() . '/ads.json';
+  $old = is_readable($f) ? (json_decode((string)file_get_contents($f), true) ?: []) : [];
+  $all = ($old['days'] ?? []);
+  // свежие дни заменяют старые, старше 400 дней выбрасываем
+  foreach ($days as $d => $v) $all[$d] = $v;
+  ksort($all); $all = array_slice($all, -400, null, true);
+  $rec = ['sync' => time(), 'cur' => s($in['cur'] ?? '', 5), 'tz' => s($in['tz'] ?? '', 40), 'acc' => s($in['acc'] ?? '', 20), 'match' => s($in['match'] ?? '', 40), 'camps' => $camps, 'days' => $all];
+  file_put_contents($f, json_encode($rec, JSON_UNESCAPED_UNICODE), LOCK_EX); @chmod($f, 0600);
+  out(['ok' => true, 'days' => count($days), 'camps' => count($camps)]);
+}
+
 // ---------- админка ----------
 if (strpos($a, 'adm_') === 0) {
   if (!hash_equals(cfg()['admin_key'], (string)($in['key'] ?? ''))) fail('forbidden', 403);
@@ -302,10 +328,11 @@ if (strpos($a, 'adm_') === 0) {
     usort($orders, fn($x, $y) => $y['t'] <=> $x['t']);
     out(['ok' => true, 'users' => $users, 'orders' => $orders, 'plans' => PLANS, 'ntfy' => cfg()['ntfy']]);
   }
+  if ($a === 'adm_ads_key') out(['ok' => true, 'key' => cfg()['ads_key'], 'url' => 'https://' . ($_SERVER['HTTP_HOST'] ?? 'juz140-edu.kz') . '/api.php']);
   if ($a === 'adm_stats') {
     $days = max(1, min(90, (int)($in['days'] ?? 14)));
     $from = strtotime('today', time()) - ($days - 1) * 86400;
-    $f = jdir() . '/events.jsonl'; $byDay = []; $src = []; $funnel = []; $seen = []; $qs = []; $lang = [];
+    $f = jdir() . '/events.jsonl'; $byDay = []; $src = []; $funnel = []; $seen = []; $qs = []; $lang = []; $adsPv = 0;
     if (is_readable($f)) {
       $h = fopen($f, 'r');
       while (($line = fgets($h)) !== false) {
@@ -319,15 +346,29 @@ if (strpos($a, 'adm_') === 0) {
         if ($e === 'pv') {
           $s = !empty($r['rc']) ? 'Реферал' : (!empty($r['gclid']) ? 'Google Ads' : (!empty($r['src']) ? $r['src'] : (!empty($r['ref']) ? parse_url($r['ref'], PHP_URL_HOST) ?: 'Ссылка' : 'Прямой')));
           $src[$s] = ($src[$s] ?? 0) + 1;
+          if (!empty($r['gclid']) || is_ads_src((string)($r['src'] ?? ''))) $adsPv++;
         }
         if ($e === 'test_start') $lang[$r['lang'] ?? 'ru'] = ($lang[$r['lang'] ?? 'ru'] ?? 0) + 1;
       }
       fclose($h);
     }
-    $db = db_read(); $money = 0; $paid = 0;
-    foreach ($db['orders'] as $o) if ($o['st'] === 'ok' && ($o['ok_at'] ?? 0) >= $from) { $money += $o['sum']; $paid++; }
+    $db = db_read(); $money = 0; $paid = 0; $adsReg = 0; $adsPaid = 0; $adsMoney = 0;
+    foreach ($db['orders'] as $o) if ($o['st'] === 'ok' && ($o['ok_at'] ?? 0) >= $from) {
+      $money += $o['sum']; $paid++;
+      if (is_ads_src((string)($db['users'][$o['uid']]['src'] ?? ''))) { $adsPaid++; $adsMoney += $o['sum']; }
+    }
+    foreach ($db['users'] as $u) if (($u['created'] ?? 0) >= $from && is_ads_src((string)($u['src'] ?? ''))) $adsReg++;
+    $af = jdir() . '/ads.json'; $ads = is_readable($af) ? (json_decode((string)file_get_contents($af), true) ?: []) : [];
+    $cost = 0; $clicks = 0; $impr = 0; $fromD = date('Y-m-d', $from);
+    foreach (($ads['days'] ?? []) as $d => $v) {
+      if ($d < $fromD) continue;
+      $cost += $v['cost']; $clicks += $v['clicks']; $impr += $v['impr'];
+      $byDay[$d]['cost'] = round(($byDay[$d]['cost'] ?? 0) + $v['cost'], 2); $byDay[$d]['clk'] = ($byDay[$d]['clk'] ?? 0) + $v['clicks'];
+    }
     ksort($byDay); arsort($src); ksort($qs, SORT_NATURAL);
-    out(['ok' => true, 'days' => $byDay, 'src' => $src, 'funnel' => $funnel, 'money' => $money, 'paid' => $paid, 'qs' => $qs, 'lang' => $lang]);
+    $adsOut = ['sync' => $ads['sync'] ?? 0, 'cur' => $ads['cur'] ?? '', 'acc' => $ads['acc'] ?? '', 'match' => $ads['match'] ?? '', 'camps' => $ads['camps'] ?? [],
+      'cost' => round($cost, 2), 'clicks' => $clicks, 'impr' => $impr, 'pv' => $adsPv, 'reg' => $adsReg, 'paid' => $adsPaid, 'money' => $adsMoney];
+    out(['ok' => true, 'days' => $byDay, 'src' => $src, 'funnel' => $funnel, 'money' => $money, 'paid' => $paid, 'qs' => $qs, 'lang' => $lang, 'ads' => $adsOut]);
   }
   if (in_array($a, ['adm_ok', 'adm_no', 'adm_grant', 'adm_reset'], true)) {
     $r = db_tx(function (&$db) use ($a, $in) {
