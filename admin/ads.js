@@ -7,7 +7,7 @@
   function fmt(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
   function dt(t) { var d = new Date(t * 1000); return d.toLocaleDateString("ru-RU", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }); }
   function call(a, d) { return fetch(URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ a: a, key: key() }, d || {})) }).then(function (r) { return r.json(); }).catch(function () { return { ok: false, error: "net" }; }); }
-  function cur(a) { var c = a.cur || "KZT"; return c === "KZT" ? "₸" : c; }
+  function cur(a) { var c = a.cur || "KZT"; return { KZT: "₸", USD: "$", EUR: "€", RUB: "₽" }[c] || c; }
   function money(v, a) { return (v < 100 && v % 1 ? String(Math.round(v * 100) / 100).replace(".", ",") : fmt(v)) + " " + cur(a); }
   function css() {
     if (document.getElementById("j140ads-css")) return;
