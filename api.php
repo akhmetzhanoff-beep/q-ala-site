@@ -129,7 +129,10 @@ function notify(string $title, string $msg, string $click = ''): void {
   $hdr = "Content-Type: application/json\r\n";
   $body = ['topic' => $c['ntfy'], 'title' => $title, 'message' => $msg, 'tags' => ['moneybag'], 'priority' => 4];
   if ($click !== '') $body['click'] = $click;
-  if (!empty($c['notify_email'])) $body['email'] = $c['notify_email'];
+  if (!empty($c['notify_email'])) {
+    $h = "From: JUZ140 <noreply@juz140-edu.kz>\r\nContent-Type: text/plain; charset=utf-8\r\n";
+    @mail($c['notify_email'], '=?UTF-8?B?' . base64_encode($title) . '?=', $msg . ($click !== '' ? "\n\n" . $click : ''), $h);
+  }
   @file_get_contents('https://ntfy.sh/', false, stream_context_create(['http' => ['method' => 'POST', 'timeout' => 5, 'ignore_errors' => true, 'header' => $hdr, 'content' => json_encode($body, JSON_UNESCAPED_UNICODE)]]));
 }
 function grant(array &$u, string $plan, int $days): void {
