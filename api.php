@@ -13,7 +13,9 @@ const PLANS = [
   'max'   => ['days' => 365, 'sum' => 19960, 'old' => 49900, 'ru' => 'MAX · 12 месяцев'],
 ];
 // Подарки пригласившему за оплаченные покупки друзей: число покупок => [тариф, дней].
-const REWARDS = [1 => ['start', 31], 2 => ['pro', 183], 3 => ['max', 365]];
+// Подарки за друзей-покупателей. Купивший всегда получает больше. '' = продление своего тарифа.
+const REWARDS_FREE = [1 => ['start', 31], 2 => ['start', 31], 3 => ['pro', 31]];
+const REWARDS_BUYER = [1 => ['', 31], 2 => ['', 62], 3 => ['max', 365]];
 const FRIEND_BONUS_DAYS = 14;
 const MAX_DEVICES = 2;
 
@@ -120,7 +122,7 @@ function pub(array $db, string $uid): array {
     'name' => $u['name'], 'phone' => '+' . $u['phone'], 'email' => $u['email'] ?? '', 'code' => $u['code'],
     'goal' => $u['goal'] ?? 0, 'pair' => $u['pair'] ?? '', 'lang' => $u['lang'] ?? 'ru',
     'access' => access($u), 'order' => $ord, 'results' => array_slice($u['results'] ?? [], -10),
-    'refs' => ['joined' => (int)($u['ref_joined'] ?? 0), 'paid' => $paidRefs], 'bonus' => !empty($u['ref']),
+    'refs' => ['joined' => (int)($u['ref_joined'] ?? 0), 'paid' => $paidRefs], 'buyer' => !empty($u['bought']), 'bonus' => !empty($u['ref']),
     'progress' => $u['progress'] ?? (object)[],
   ];
 }
@@ -152,7 +154,7 @@ $a = (string)($in['a'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') exit;
 
 if ($a === 'cfg') {
-  out(['ok' => true, 'plans' => PLANS, 'kaspi' => cfg()['kaspi_url'], 'rewards' => REWARDS, 'bonus' => FRIEND_BONUS_DAYS]);
+  out(['ok' => true, 'plans' => PLANS, 'kaspi' => cfg()['kaspi_url'], 'rewards' => ['free' => REWARDS_FREE, 'buyer' => REWARDS_BUYER], 'bonus' => FRIEND_BONUS_DAYS]);
 }
 
 if ($a === 'ev') {
@@ -345,7 +347,8 @@ if (strpos($a, 'adm_') === 0) {
           $rf = &$db['users'][$u['ref']];
           $rf['paid_refs'] = (int)($rf['paid_refs'] ?? 0) + 1;
           $lv = $rf['paid_refs'];
-          if (isset(REWARDS[$lv])) { grant($rf, REWARDS[$lv][0], REWARDS[$lv][1]); $rf['gifts'][] = ['lv' => $lv, 't' => time()]; }
+          $buyer = !empty($rf['bought']); $tbl = $buyer ? REWARDS_BUYER : REWARDS_FREE;
+          if (isset($tbl[$lv])) { $gp = $tbl[$lv][0] !== '' ? $tbl[$lv][0] : (($rf['plan'] ?? '') ?: 'start'); grant($rf, $gp, $tbl[$lv][1]); $rf['gifts'][] = ['lv' => $lv, 'p' => $gp, 'buyer' => $buyer, 't' => time()]; }
         }
         return $msg;
       }

@@ -113,7 +113,7 @@ function refs(){
   var u=data.users.filter(function(x){return x.ref_joined||x.paid_refs}).sort(function(a,b){return b.paid_refs-a.paid_refs||b.ref_joined-a.ref_joined});
   var tot=data.users.filter(function(x){return x.ref}).length;
   return'<div class="kpis"><div class="kpi"><b>'+tot+'</b><span>Пришли по ссылкам</span></div><div class="kpi"><b>'+u.length+'</b><span>Приглашают</span></div><div class="kpi"><b>'+data.users.reduce(function(a,x){return a+x.paid_refs},0)+'</b><span>Покупок друзей</span></div></div>'+
-  '<div class="card"><h2>Кто приглашает</h2><table><tr><th>Ученик</th><th class="n">Пришли</th><th class="n">Купили</th></tr>'+(u.map(function(x){return'<tr><td>'+esc(x.name)+' <span class="sm">'+esc(x.code)+'</span></td><td class="n">'+x.ref_joined+'</td><td class="n">'+x.paid_refs+'</td></tr>'}).join("")||'<tr><td colspan="3" class="sm">Пока никого</td></tr>')+'</table><p class="sm" style="margin-top:8px">Подарки начисляются сами при подтверждении оплаты друга: 1 покупка = START на месяц, 2 = PRO на 6 месяцев, 3 = MAX на год. Другу +14 дней.</p></div>';
+  '<div class="card"><h2>Кто приглашает</h2><table><tr><th>Ученик</th><th class="n">Пришли</th><th class="n">Купили</th></tr>'+(u.map(function(x){return'<tr><td>'+esc(x.name)+' <span class="sm">'+esc(x.code)+'</span></td><td class="n">'+x.ref_joined+'</td><td class="n">'+x.paid_refs+'</td></tr>'}).join("")||'<tr><td colspan="3" class="sm">Пока никого</td></tr>')+'</table><p class="sm" style="margin-top:8px">Подарки начисляются сами при подтверждении оплаты друга. Без тарифа: 1 = START 1 мес, 2 = ещё +1 мес START, 3 = PRO 1 мес. С тарифом: 1 = +1 мес к тарифу, 2 = ещё +2 мес, 3 = MAX на год. Другу +14 дней.</p></div>';
 }
 load();
 })();

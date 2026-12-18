@@ -154,7 +154,10 @@
         feats[p].map(function (f) { return "<li>" + t(f) + "</li>"; }).join("") + '</ul><a class="btn ' + (p === "pro" ? "em" : "navy") + ' full" href="#/pay/' + p + '">' + t("buy") + "</a></div>";
     }).join("") + '</div><p class="note">' + t("pr_note") + "</p>";
   }
-  function rewardRow() { return '<div class="rew"><div><b>START</b>' + t("rw1") + '</div><div><b>PRO</b>' + t("rw2") + '</div><div><b>MAX</b>' + t("rw3") + "</div></div>"; }
+  function rewardRow() {
+    return '<table class="rewt"><tr><th></th><th>' + t("rw_free") + '</th><th class="hi">' + t("rw_paid") + "</th></tr>" +
+      [1, 2, 3].map(function (i) { return "<tr><td>" + t("rw" + i) + "</td><td>" + t("rwf" + i) + '</td><td class="hi">' + t("rwb" + i) + "</td></tr>"; }).join("") + "</table>";
+  }
   function home() {
     var p = S.role === "p";
     var heroCard = '<div class="phone"><div class="ph-h"><img src="img/barys.svg" alt="BARYS"><div><b>Керемет!</b><small>SUPER TEST</small></div></div>' +
@@ -382,7 +385,7 @@
       var hist = (me.results || []).slice().reverse();
       html += '<div class="card blk"><h3>' + t("c_hist") + "</h3>" + (hist.length ? hist.map(function (r) { var d = new Date((r.t > 1e12 ? r.t : r.t * 1000)); return '<div class="row"><span>' + (r.kind === "super" ? "SUPER TEST" : esc(subjName(r.kind))) + " · " + d.toLocaleDateString("ru-RU") + "</span><b>" + (r.pts ? r.pts + " / 140" : r.ok + "/" + r.n) + "</b></div>"; }).join("") : '<p class="note">' + t("c_nohist") + "</p>") + "</div>";
       // рефералка
-      html += '<div class="ref-hero blk"><h3 class="uf" style="font-size:18px">' + t("c_ref") + '</h3><p style="color:#C9D6EE;margin:6px 0 12px">' + t("c_ref_s") + '</p><div class="kpis" style="margin:0 0 12px"><div class="kpi"><b>' + me.refs.joined + "</b><span>" + t("c_joined") + '</span></div><div class="kpi"><b>' + me.refs.paid + "</b><span>" + t("c_bought") + '</span></div><div class="kpi"><b>' + (me.refs.paid >= 3 ? "MAX" : me.refs.paid >= 2 ? "PRO" : me.refs.paid >= 1 ? "START" : "0 ₸") + "</b><span>🎁</span></div></div>" +
+      html += '<div class="ref-hero blk"><h3 class="uf" style="font-size:18px">' + t("c_ref") + '</h3><p style="color:#C9D6EE;margin:6px 0 12px">' + t("c_ref_s") + '</p><div class="kpis" style="margin:0 0 12px"><div class="kpi"><b>' + me.refs.joined + "</b><span>" + t("c_joined") + '</span></div><div class="kpi"><b>' + me.refs.paid + "</b><span>" + t("c_bought") + '</span></div><div class="kpi"><b>' + (me.refs.paid >= 3 ? (me.buyer ? "MAX" : "PRO") : me.refs.paid >= 1 ? (me.buyer ? "+" + (me.refs.paid >= 2 ? 3 : 1) + (S.lang === "kk" ? " ай" : " мес") : "START") : "0 ₸") + "</b><span>🎁</span></div></div>" +
         '<div class="reflink" style="background:rgba(255,255,255,.1);color:#fff"><span style="flex:1">' + esc(link) + '</span></div><div class="grid2" style="margin-top:10px"><button class="btn em" id="cl">' + t("c_copy") + '</button><a class="btn wa" id="cw" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(t("wa_inv", { url: link })) + '">' + t("c_share") + "</a></div>" + rewardRow().replace(/class="rew"/, 'class="rew" style="color:var(--ink)"') + "</div>";
       html += '<div class="stack blk"><button class="btn line full" id="lo">' + t("c_logout") + "</button></div></div>";
       render(html, !acc.active);
