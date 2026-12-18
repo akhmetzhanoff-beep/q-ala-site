@@ -19,3 +19,8 @@ RewriteRule ^r/([A-Za-z0-9]{4,10})/?$ index.html [L]
 <FilesMatch "\.(jsonl|bak)$">
 Require all denied
 </FilesMatch>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|js|css|json|php)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
