@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>JUZ140 · Админка</title>
+<meta name="theme-color" content="#0B1830">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JUZ140 Админ">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--navy:#0B1830;--em:#53E3A6;--emd:#0E8F5F;--mut:#5B6B85;--line:#E3E9F2;--bg:#F3F6FB;--red:#F0556A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--navy);padding-bottom:30px}
+header{background:var(--navy);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 16px 0;position:sticky;top:0;z-index:5}
+header h1{font-size:18px;display:flex;justify-content:space-between;align-items:center}
+header h1 b{color:var(--em)}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+.tabs button{border:0;background:none;color:#9FB2D3;font-weight:700;font-size:14px;padding:10px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:#fff;border-color:var(--em)}
+main{max-width:760px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;box-shadow:0 6px 18px rgba(11,24,48,.06)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px}
+.kpi span{font-size:12px;color:var(--mut)}
+.o{display:flex;flex-direction:column;gap:6px}
+.o .h{display:flex;justify-content:space-between;font-weight:800}
+.o .m{font-size:14px;color:var(--mut)}
+.btns{display:flex;gap:8px;margin-top:6px}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:800;font-size:15px;flex:1}
+.ok{background:var(--em);color:var(--navy)}
+.no{background:#FFE9EC;color:#B42338}
+.gr{background:var(--bg);color:var(--navy)}
+.pill{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#E9FBF3;color:var(--emd)}
+.pill.w{background:#FFF4E3;color:#A35F00}.pill.r{background:#FFE9EC;color:#B42338}.pill.g{background:var(--bg);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-size:12px}
+td.n,th.n{text-align:right}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--em)}
+input,select{font:inherit;padding:11px;border:2px solid var(--line);border-radius:11px;width:100%}
+.login{max-width:420px;margin:60px auto;padding:16px}
+h2{font-size:16px;margin:4px 0 10px}
+.sm{font-size:13px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700}.seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+var API="../api.php";
+var m=location.hash.match(/k=([a-f0-9]{20,})/); if(m){localStorage.setItem("j140_admin",m[1]);history.replaceState(null,"",location.pathname);}
+var KEY=localStorage.getItem("j140_admin")||"", tab=localStorage.getItem("j140_tab")||"pay", data=null, stats=null, days=7, q="";
+var PL={start:"START 1 мес",pro:"PRO 6 мес",max:"MAX 12 мес"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return String(Math.round(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function dt(t){var d=new Date(t*1000);return d.toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}
+function api(a,d){return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({a:a,key:KEY},d||{}))}).then(function(r){return r.json()}).catch(function(){return{ok:false,error:"net"}})}
+var app=document.getElementById("app");
+function login(msg){app.innerHTML='<div class="login card"><h2>JUZ140 · Админка</h2><p class="sm" style="margin-bottom:10px">'+(msg||"Откройте секретную ссылку админки или вставьте ключ.")+'</p><input id="k" placeholder="Ключ"><button class="btn ok" style="width:100%;margin-top:10px" id="go">Войти</button></div>';document.getElementById("go").onclick=function(){KEY=document.getElementById("k").value.trim();localStorage.setItem("j140_admin",KEY);load()}}
+function load(){if(!KEY)return login();Promise.all([api("adm_list"),api("adm_stats",{days:days})]).then(function(r){if(!r[0].ok)return login(r[0].error==="forbidden"?"Неверный ключ.":"Нет связи с сервером.");data=r[0];stats=r[1];draw()})}
+function draw(){
+  var wait=data.orders.filter(function(o){return o.st==="check"}).length;
+  var h='<header><h1><span>JUZ<b>140</b> · админка</span><button class="btn gr" style="flex:0;padding:7px 10px;font-size:13px" id="rl">↻</button></h1><div class="tabs">'+
+  [["pay","Оплаты"+(wait?" ("+wait+")":"")],["fun","Воронка"],["usr","Ученики"],["ref","Рефералы"]].map(function(x){return'<button data-t="'+x[0]+'" class="'+(tab===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div></header><main>';
+  if(tab==="pay")h+=pays(); if(tab==="fun")h+=funnel(); if(tab==="usr")h+=users(); if(tab==="ref")h+=refs();
+  app.innerHTML=h+'</main>';
+  app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tab=b.getAttribute("data-t");localStorage.setItem("j140_tab",tab);draw()}});
+  document.getElementById("rl").onclick=load;
+  app.querySelectorAll("[data-ok],[data-no]").forEach(function(b){b.onclick=function(){var ok=b.hasAttribute("data-ok"),no=b.getAttribute(ok?"data-ok":"data-no");if(!confirm((ok?"Подтвердить оплату ":"Отклонить ")+no+"?"))return;b.disabled=true;api(ok?"adm_ok":"adm_no",{no:no}).then(load)}});
+  app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){days=+b.getAttribute("data-d");api("adm_stats",{days:days}).then(function(s){stats=s;draw()})}});
+  var s=document.getElementById("q");if(s){s.oninput=function(){q=s.value.toLowerCase();var p=s.selectionStart;draw();var n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)}}
+  app.querySelectorAll("[data-g]").forEach(function(b){b.onclick=function(){var p=prompt("Тариф: start, pro или max","start");if(!p||!PL[p])return;api("adm_grant",{uid:b.getAttribute("data-g"),plan:p}).then(load)}});
+  app.querySelectorAll("[data-rs]").forEach(function(b){b.onclick=function(){if(confirm("Сбросить устройства ученика?"))api("adm_reset",{uid:b.getAttribute("data-rs")}).then(load)}});
+}
+function stPill(s){return{check:'<span class="pill w">Проверить</span>',new:'<span class="pill g">Не оплачен</span>',ok:'<span class="pill">Оплачен</span>',no:'<span class="pill r">Отклонён</span>',cancel:'<span class="pill g">Отменён</span>'}[s]||s}
+function pays(){
+  var o=data.orders, chk=o.filter(function(x){return x.st==="check"}), rest=o.filter(function(x){return x.st!=="check"&&x.st!=="cancel"}).slice(0,60);
+  var today=new Date().toDateString(), money=o.filter(function(x){return x.st==="ok"&&new Date(x.ok_at*1000).toDateString()===today}).reduce(function(a,x){return a+x.sum},0);
+  var all=o.filter(function(x){return x.st==="ok"}).reduce(function(a,x){return a+x.sum},0);
+  var h='<div class="kpis"><div class="kpi"><b>'+chk.length+'</b><span>Ждут проверки</span></div><div class="kpi"><b>'+fmt(money)+'</b><span>₸ сегодня</span></div><div class="kpi"><b>'+fmt(all)+'</b><span>₸ всего</span></div></div>';
+  h+='<p class="sm" style="margin:0 0 10px">Перед подтверждением проверьте поступление в Kaspi по сумме и имени плательщика. Уведомления о новых оплатах: приложение ntfy, тема <b>'+esc(data.ntfy)+'</b></p>';
+  if(!chk.length)h+='<div class="card sm">Новых оплат на проверку нет.</div>';
+  h+=chk.map(card).join("");
+  if(rest.length)h+='<h2 style="margin-top:14px">Все заказы</h2>'+rest.map(card).join("");
+  return h;
+  function card(x){return'<div class="card o"><div class="h"><span>'+esc(x.no)+' · '+fmt(x.sum)+' ₸</span>'+stPill(x.st)+'</div><div class="m">'+esc(PL[x.plan])+' · '+esc(x.name)+' · '+esc(x.phone)+(x.ref?' · по приглашению':'')+'</div><div class="m">Создан '+dt(x.t)+(x.paid_at?' · «Я оплатил» '+dt(x.paid_at):'')+(x.payer?' · плательщик: <b>'+esc(x.payer)+'</b>':'')+'</div>'+(x.st==="check"||x.st==="new"?'<div class="btns"><button class="btn ok" data-ok="'+x.no+'">Подтвердить</button><button class="btn no" data-no="'+x.no+'">Отклонить</button></div>':'')+'</div>'}
+}
+function funnel(){
+  var f=stats.funnel||{}, steps=[["pv","Посетители"],["test_start","Начали тест"],["test_finish","Завершили тест"],["wa","Отправили в WhatsApp"],["reg","Создали кабинет"],["order","Открыли оплату"],["paid_click","Нажали «Я оплатил»"]];
+  var top=f.pv||1;
+  var h='<div class="seg">'+[1,7,14,30].map(function(d){return'<button data-d="'+d+'" class="'+(days===d?"on":"")+'">'+(d===1?"Сегодня":d+" дн.")+'</button>'}).join("")+'</div>';
+  h+='<div class="kpis"><div class="kpi"><b>'+fmt(stats.paid)+'</b><span>Оплат</span></div><div class="kpi"><b>'+fmt(stats.money)+'</b><span>₸ выручка</span></div><div class="kpi"><b>'+(f.pv?Math.round(100*(stats.paid||0)/f.pv*10)/10:0)+'%</b><span>Конверсия</span></div></div>';
+  h+='<div class="card"><h2>Воронка</h2>'+steps.map(function(s){var v=f[s[0]]||0;return'<div class="row"><span>'+s[1]+'</span><b>'+fmt(v)+' <span class="sm">'+Math.round(100*v/top)+'%</span></b></div><div class="bar"><i style="width:'+Math.min(100,100*v/top)+'%"></i></div>'}).join("")+'</div>';
+  h+='<div class="card"><h2>Источники</h2>'+(Object.keys(stats.src||{}).map(function(k){return'<div class="row"><span>'+esc(k)+'</span><b>'+stats.src[k]+'</b></div>'}).join("")||'<p class="sm">Пока нет данных</p>')+'</div>';
+  h+='<div class="card"><h2>Язык теста</h2><div class="row"><span>Русский</span><b>'+((stats.lang||{}).ru||0)+'</b></div><div class="row"><span>Қазақша</span><b>'+((stats.lang||{}).kk||0)+'</b></div></div>';
+  var qq=stats.qs||{}, k=Object.keys(qq).sort(function(a,b){return a-b});
+  if(k.length){var mx=qq[k[0]]||1;h+='<div class="card"><h2>Где уходят из теста</h2><p class="sm">Сколько раз дошли до каждого задания.</p>'+k.map(function(i){return'<div class="row"><span>Задание '+i+'</span><b>'+qq[i]+'</b></div><div class="bar"><i style="width:'+(100*qq[i]/mx)+'%"></i></div>'}).join("")+'</div>'}
+  var dd=stats.days||{};h+='<div class="card"><h2>По дням</h2><table><tr><th>День</th><th class="n">Визиты</th><th class="n">Тест</th><th class="n">Кабинет</th><th class="n">Оплата</th></tr>'+Object.keys(dd).reverse().map(function(d){var x=dd[d];return'<tr><td>'+d.slice(5)+'</td><td class="n">'+(x.pv||0)+'</td><td class="n">'+(x.test_finish||0)+'</td><td class="n">'+(x.reg||0)+'</td><td class="n">'+(x.paid_click||0)+'</td></tr>'}).join("")+'</table></div>';
+  return h;
+}
+function users(){
+  var u=data.users.slice().sort(function(a,b){return b.created-a.created}).filter(function(x){return!q||(x.name+x.phone+x.email+x.code).toLowerCase().indexOf(q)>=0});
+  return'<input id="q" placeholder="Поиск: имя, телефон, код" value="'+esc(q)+'" style="margin-bottom:10px"><p class="sm" style="margin-bottom:8px">Всего: '+data.users.length+' · с доступом: '+data.users.filter(function(x){return x.access.active}).length+'</p>'+u.slice(0,200).map(function(x){return'<div class="card o"><div class="h"><span>'+esc(x.name)+'</span>'+(x.access.active?'<span class="pill">'+x.access.plan.toUpperCase()+' до '+x.access.until+'</span>':'<span class="pill g">Бесплатно</span>')+'</div><div class="m">'+esc(x.phone)+(x.email?' · '+esc(x.email):'')+' · '+(x.role==="parent"?"родитель":"ученик")+' · '+dt(x.created)+'</div><div class="m">Источник: '+esc(x.src||"—")+(x.ref?' · пригласил: '+esc(x.ref):'')+' · код '+esc(x.code)+' · тестов: '+x.tests+(x.last?' · последний: '+(x.last.pts||0)+'/140':'')+'</div><div class="btns"><button class="btn gr" data-g="'+x.id+'">Выдать доступ</button><button class="btn gr" data-rs="'+x.id+'">Сбросить устройства</button></div></div>'}).join("");
+}
+function refs(){
+  var u=data.users.filter(function(x){return x.ref_joined||x.paid_refs}).sort(function(a,b){return b.paid_refs-a.paid_refs||b.ref_joined-a.ref_joined});
+  var tot=data.users.filter(function(x){return x.ref}).length;
+  return'<div class="kpis"><div class="kpi"><b>'+tot+'</b><span>Пришли по ссылкам</span></div><div class="kpi"><b>'+u.length+'</b><span>Приглашают</span></div><div class="kpi"><b>'+data.users.reduce(function(a,x){return a+x.paid_refs},0)+'</b><span>Покупок друзей</span></div></div>'+
+  '<div class="card"><h2>Кто приглашает</h2><table><tr><th>Ученик</th><th class="n">Пришли</th><th class="n">Купили</th></tr>'+(u.map(function(x){return'<tr><td>'+esc(x.name)+' <span class="sm">'+esc(x.code)+'</span></td><td class="n">'+x.ref_joined+'</td><td class="n">'+x.paid_refs+'</td></tr>'}).join("")||'<tr><td colspan="3" class="sm">Пока никого</td></tr>')+'</table><p class="sm" style="margin-top:8px">Подарки начисляются сами при подтверждении оплаты друга: 1 покупка = START на месяц, 2 = PRO на 6 месяцев, 3 = MAX на год. Другу +14 дней.</p></div>';
+}
+load();
+})();
+</script>
+</body>
+</html>

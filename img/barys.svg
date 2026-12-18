@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>BARYS</title>
+<defs><radialGradient id="f" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE3EE"/></radialGradient></defs>
+<circle cx="100" cy="104" r="92" fill="#53E3A6" opacity=".18"/>
+<path d="M44 58 L38 22 L74 44 Z" fill="#DCE3EE"/><path d="M49 52 L46 32 L66 45 Z" fill="#F7B6C2"/>
+<path d="M156 58 L162 22 L126 44 Z" fill="#DCE3EE"/><path d="M151 52 L154 32 L134 45 Z" fill="#F7B6C2"/>
+<ellipse cx="100" cy="102" rx="66" ry="62" fill="url(#f)"/>
+<g fill="#5B6B85" opacity=".75">
+<circle cx="70" cy="62" r="5"/><circle cx="84" cy="52" r="4"/><circle cx="100" cy="48" r="5"/><circle cx="116" cy="52" r="4"/><circle cx="130" cy="62" r="5"/>
+<path d="M50 96c-6 2-8 8-6 12 4-2 7-6 6-12z"/><path d="M150 96c6 2 8 8 6 12-4-2-7-6-6-12z"/>
+<circle cx="56" cy="118" r="4"/><circle cx="144" cy="118" r="4"/><circle cx="62" cy="134" r="3"/><circle cx="138" cy="134" r="3"/>
+</g>
+<ellipse cx="76" cy="94" rx="15" ry="16" fill="#0B1830"/><ellipse cx="124" cy="94" rx="15" ry="16" fill="#0B1830"/>
+<ellipse cx="76" cy="95" rx="10" ry="11" fill="#2FC98A"/><ellipse cx="124" cy="95" rx="10" ry="11" fill="#2FC98A"/>
+<ellipse cx="76" cy="96" rx="4" ry="8" fill="#0B1830"/><ellipse cx="124" cy="96" rx="4" ry="8" fill="#0B1830"/>
+<circle cx="80" cy="89" r="3.5" fill="#fff"/><circle cx="128" cy="89" r="3.5" fill="#fff"/>
+<ellipse cx="100" cy="132" rx="30" ry="22" fill="#fff"/>
+<path d="M91 118 h18 l-9 10 z" fill="#E98A9C"/>
+<path d="M100 128 v6 M100 134 q-8 8-15 2 M100 134 q8 8 15 2" stroke="#0B1830" stroke-width="3" fill="none" stroke-linecap="round"/>
+<g stroke="#9AA8BF" stroke-width="2" stroke-linecap="round"><path d="M70 128 L40 122"/><path d="M70 134 L42 138"/><path d="M130 128 L160 122"/><path d="M130 134 L158 138"/></g>
+<path d="M60 160 q40 26 80 0 l6 14 q-46 24 -92 0z" fill="#0B1830"/><text x="100" y="176" font-family="Arial Black,Arial" font-weight="900" font-size="14" text-anchor="middle" fill="#53E3A6">140</text>
+</svg>
