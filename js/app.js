@@ -177,7 +177,7 @@
     html += '<section class="s" id="prices" style="background:#fff"><div class="wrap"><h2>' + t("pr_h") + '</h2><p class="sub">' + t("pr_sub") + "</p>" + planCards() + "</div></section>";
     html += '<section class="s"><div class="wrap"><h2>' + t("gift_h") + '</h2><div class="gift"><div class="card"><h3>' + t("g1h") + '</h3><div class="big">−60%</div><p>' + t("g1p") + '</p><a class="btn navy" style="margin-top:12px" href="#prices" onclick="document.getElementById(\'prices\').scrollIntoView({behavior:\'smooth\'});return false">' + t("buy") + "</a></div>" +
       '<div class="card"><h3>' + t("g2h") + '</h3><div class="big">0 ₸</div><p>' + t("g2p") + "</p>" + rewardRow() + '<p class="note">' + t("rw_f") + "</p></div></div></div></section>";
-    html += '<section class="s" style="padding-top:0"><div class="wrap"><h2>' + t("faq_h") + "</h2>" + [1, 2, 3, 4, 5].map(function (i) { return '<details class="faq"><summary>' + t("q" + i) + "</summary><p>" + t("a" + i) + "</p></details>"; }).join("") + "</div></section>";
+    html += '<section class="s" style="padding-top:0"><div class="wrap"><h2>' + t("faq_h") + "</h2>" + [1, 2, 3, 5].map(function (i) { return '<details class="faq"><summary>' + t("q" + i) + "</summary><p>" + t("a" + i) + "</p></details>"; }).join("") + "</div></section>";
     html += footer();
     render(html, true);
   }
