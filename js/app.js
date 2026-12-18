@@ -3,7 +3,6 @@
   "use strict";
   var API = "api.php";
   var SITE = location.origin + location.pathname.replace(/[^/]*$/, "");
-  var WA_SUPPORT = "77010999592";
   var PLANS = { start: { sum: 5160, old: 12900, m: 430 }, pro: { sum: 9960, old: 24900, m: 830 }, max: { sum: 19960, old: 49900, m: 1663 } };
   var PAIRS = [["mathp", "phys"], ["mathp", "inf"], ["mathp", "geo"], ["bio", "chem"], ["bio", "geo"], ["chem", "phys"], ["geo", "eng"], ["eng", "whist"]];
   var SECMAX = { lit: 10, read: 10, hist: 20, p1: 50, p2: 50 };
@@ -182,10 +181,7 @@
     html += footer();
     render(html, true);
   }
-  function footer() {
-    return '<footer><div class="wrap"><p><b>JUZ140</b> · ' + (S.lang === "kk" ? "ҰБТ-ға онлайн дайындық" : "Онлайн-подготовка к ЕНТ") + '</p><p style="margin-top:8px">ТОО «OTES COMPANY», БИН 211040003575, Астана, пр. Мангилик Ел, 20</p>' +
-      '<p style="margin-top:8px"><a href="https://wa.me/' + WA_SUPPORT + '" target="_blank" rel="noopener">' + t("foot_sup") + ": +7 701 099 95 92</a></p><p style=\"margin-top:8px\">" + t("a4") + "</p></div></footer>";
-  }
+  function footer() { return ""; }
   function mocks() {
     var m1 = '<div class="mock"><div class="mh"><span>' + t("m1") + '</span><span class="pill n">BARYS</span></div><div class="score"><div class="n">96<small> / 140</small></div><div class="bar"><i style="width:69%"></i></div></div><div class="mini"><span>' + t("c_target") + '</span><b>125</b></div><div class="bar"><i style="width:77%"></i></div><div class="mini"><span>' + t("sec_lit") + '</span><b>8/10</b></div><div class="mini"><span>' + t("sec_hist") + "</span><b>14/20</b></div></div>";
     var m2 = '<div class="mock"><div class="mh"><span>' + t("m2") + "</span><span>18.12</span></div>" + [["Проценты", "Пайыздар", "10"], ["Казахское ханство", "Қазақ хандығы", "10"], ["Кинематика", "Кинематика", "10"], ["Функции", "Функциялар", "10"]].map(function (r, i) { return '<div class="row"><span>' + (S.lang === "kk" ? r[1] : r[0]) + '</span><span class="pill' + (i ? " w" : "") + '">' + (i ? r[2] + " ✎" : "✓") + "</span></div>"; }).join("") + "</div>";
