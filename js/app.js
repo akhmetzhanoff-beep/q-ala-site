@@ -157,9 +157,8 @@
   function rewardRow() { return '<div class="rew"><div><b>START</b>' + t("rw1") + '</div><div><b>PRO</b>' + t("rw2") + '</div><div><b>MAX</b>' + t("rw3") + "</div></div>"; }
   function home() {
     var p = S.role === "p";
-    var res = lastLocalRes();
     var heroCard = '<div class="phone"><div class="ph-h"><img src="img/barys.svg" alt="BARYS"><div><b>Керемет!</b><small>SUPER TEST</small></div></div>' +
-      '<div class="score"><div class="n">' + (res ? res.pts : 96) + "<small> / 140</small></div><div class=\"bar\"><i style=\"width:" + Math.round((res ? res.pts : 96) / 1.4) + '%"></i></div></div>' +
+      '<div class="score"><div class="n">96<small> / 140</small></div><div class="bar"><i style="width:69%"></i></div></div>' +
       [["sec_lit", 80], ["sec_read", 70], ["sec_hist", 60]].map(function (x) { return '<div class="mini"><span>' + t(x[0]) + "</span><b>" + x[1] + '%</b></div><div class="bar"><i style="width:' + x[1] + '%"></i></div>'; }).join("") + "</div>";
     var html = '<section class="hero"><div class="wrap"><div>' +
       '<div class="role"><button data-role="s" class="' + (p ? "" : "on") + '">' + t("role_s") + '</button><button data-role="p" class="' + (p ? "on" : "") + '">' + t("role_p") + "</button></div>" +
