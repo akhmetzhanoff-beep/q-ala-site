@@ -48,11 +48,6 @@ h2{font-size:16px;margin:4px 0 10px}
 .sm{font-size:13px;color:var(--mut)}
 .row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700}.seg button.on{border-color:var(--navy);background:var(--navy);color:#fff}
-.k4{grid-template-columns:repeat(2,1fr)}
-@media(min-width:620px){.k4{grid-template-columns:repeat(4,1fr)}}
-.ads h2{display:flex;justify-content:space-between;align-items:center}
-.ads .kpi{background:var(--bg)}
-.ok2{color:var(--emd)}.warn{color:#A35F00}
 </style>
 </head>
 <body>
@@ -78,7 +73,6 @@ function draw(){
   app.innerHTML=h+'</main>';
   app.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){tab=b.getAttribute("data-t");localStorage.setItem("j140_tab",tab);draw()}});
   document.getElementById("rl").onclick=load;
-  var sc=document.getElementById("adscr");if(sc)sc.onclick=adsScript;
   app.querySelectorAll("[data-ok],[data-no]").forEach(function(b){b.onclick=function(){var ok=b.hasAttribute("data-ok"),no=b.getAttribute(ok?"data-ok":"data-no");if(!confirm((ok?"Подтвердить оплату ":"Отклонить ")+no+"?"))return;b.disabled=true;api(ok?"adm_ok":"adm_no",{no:no}).then(load)}});
   app.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){days=+b.getAttribute("data-d");api("adm_stats",{days:days}).then(function(s){stats=s;draw()})}});
   var s=document.getElementById("q");if(s){s.oninput=function(){q=s.value.toLowerCase();var p=s.selectionStart;draw();var n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)}}
@@ -102,36 +96,15 @@ function funnel(){
   var f=stats.funnel||{}, steps=[["pv","Посетители"],["test_start","Начали тест"],["test_finish","Завершили тест"],["wa","Отправили в WhatsApp"],["reg","Создали кабинет"],["order","Открыли оплату"],["paid_click","Нажали «Я оплатил»"]];
   var top=f.pv||1;
   var h='<div class="seg">'+[1,7,14,30].map(function(d){return'<button data-d="'+d+'" class="'+(days===d?"on":"")+'">'+(d===1?"Сегодня":d+" дн.")+'</button>'}).join("")+'</div>';
-  h+=adsBlock();
   h+='<div class="kpis"><div class="kpi"><b>'+fmt(stats.paid)+'</b><span>Оплат</span></div><div class="kpi"><b>'+fmt(stats.money)+'</b><span>₸ выручка</span></div><div class="kpi"><b>'+(f.pv?Math.round(100*(stats.paid||0)/f.pv*10)/10:0)+'%</b><span>Конверсия</span></div></div>';
   h+='<div class="card"><h2>Воронка</h2>'+steps.map(function(s){var v=f[s[0]]||0;return'<div class="row"><span>'+s[1]+'</span><b>'+fmt(v)+' <span class="sm">'+Math.round(100*v/top)+'%</span></b></div><div class="bar"><i style="width:'+Math.min(100,100*v/top)+'%"></i></div>'}).join("")+'</div>';
   h+='<div class="card"><h2>Источники</h2>'+(Object.keys(stats.src||{}).map(function(k){return'<div class="row"><span>'+esc(k)+'</span><b>'+stats.src[k]+'</b></div>'}).join("")||'<p class="sm">Пока нет данных</p>')+'</div>';
   h+='<div class="card"><h2>Язык теста</h2><div class="row"><span>Русский</span><b>'+((stats.lang||{}).ru||0)+'</b></div><div class="row"><span>Қазақша</span><b>'+((stats.lang||{}).kk||0)+'</b></div></div>';
   var qq=stats.qs||{}, k=Object.keys(qq).sort(function(a,b){return a-b});
   if(k.length){var mx=qq[k[0]]||1;h+='<div class="card"><h2>Где уходят из теста</h2><p class="sm">Сколько раз дошли до каждого задания.</p>'+k.map(function(i){return'<div class="row"><span>Задание '+i+'</span><b>'+qq[i]+'</b></div><div class="bar"><i style="width:'+(100*qq[i]/mx)+'%"></i></div>'}).join("")+'</div>'}
-  var dd=stats.days||{};h+='<div class="card"><h2>По дням</h2><table><tr><th>День</th><th class="n">Визиты</th><th class="n">Тест</th><th class="n">Кабинет</th><th class="n">Оплата</th><th class="n">Расход</th></tr>'+Object.keys(dd).reverse().map(function(d){var x=dd[d];return'<tr><td>'+d.slice(5)+'</td><td class="n">'+(x.pv||0)+'</td><td class="n">'+(x.test_finish||0)+'</td><td class="n">'+(x.reg||0)+'</td><td class="n">'+(x.paid_click||0)+'</td><td class="n">'+(x.cost?fmt(x.cost):'·')+'</td></tr>'}).join("")+'</table></div>';
+  var dd=stats.days||{};h+='<div class="card"><h2>По дням</h2><table><tr><th>День</th><th class="n">Визиты</th><th class="n">Тест</th><th class="n">Кабинет</th><th class="n">Оплата</th></tr>'+Object.keys(dd).reverse().map(function(d){var x=dd[d];return'<tr><td>'+d.slice(5)+'</td><td class="n">'+(x.pv||0)+'</td><td class="n">'+(x.test_finish||0)+'</td><td class="n">'+(x.reg||0)+'</td><td class="n">'+(x.paid_click||0)+'</td></tr>'}).join("")+'</table></div>';
   return h;
 }
-function cur(a){var c=(a&&a.cur)||"KZT";return c==="KZT"?"₸":c}
-function money(v,a){return v==null?"—":(v<100&&v%1?String(Math.round(v*100)/100).replace(".",","):fmt(v))+" "+cur(a)}
-function adsBlock(){
-  var a=stats.ads||{}, per=function(n){return n>0?money(a.cost/n,a):"—"};
-  var vis=a.pv||0;
-  var h='<div class="card ads"><h2><span>Google Ads · JUZ140</span><button class="btn gr" style="flex:0;padding:7px 10px;font-size:13px" id="adscr">Скрипт</button></h2>';
-  if(!a.sync){h+='<p class="sm" style="margin-bottom:10px">Скрипт из Google Ads ещё не присылал данных. Он отправляет цифры раз в час.</p>'}
-  else{var age=(Date.now()/1000-a.sync)/3600;h+='<p class="sm '+(age<2.5?"ok2":"warn")+'" style="margin-bottom:10px">Обновлено '+dt(a.sync)+(a.acc?' · аккаунт '+esc(a.acc):'')+(age>=2.5?' · давно не было данных, проверьте скрипт':'')+'</p>'}
-  h+='<div class="kpis k4"><div class="kpi"><b>'+money(a.cost||0,a)+'</b><span>Расход</span></div><div class="kpi"><b>'+per(vis)+'</b><span>Цена посетителя</span></div><div class="kpi"><b>'+per(a.reg)+'</b><span>Цена кабинета</span></div><div class="kpi"><b>'+per(a.paid)+'</b><span>Цена покупателя</span></div></div>';
-  h+='<div class="row"><span>Показы</span><b>'+fmt(a.impr)+'</b></div><div class="row"><span>Клики</span><b>'+fmt(a.clicks)+(a.impr?' <span class="sm">'+(Math.round(1000*a.clicks/a.impr)/10)+'%</span>':'')+'</b></div><div class="row"><span>Цена клика</span><b>'+per(a.clicks)+'</b></div><div class="row"><span>Посетители с рекламы на сайте</span><b>'+fmt(vis)+'</b></div><div class="row"><span>Кабинеты с рекламы</span><b>'+fmt(a.reg)+'</b></div><div class="row"><span>Покупатели с рекламы</span><b>'+fmt(a.paid)+(a.money?' <span class="sm">'+fmt(a.money)+' ₸</span>':'')+'</b></div>';
-  var c=a.camps||[], ST={ENABLED:"включена",PAUSED:"на паузе",REMOVED:"удалена"};
-  if(a.sync)h+='<p class="sm" style="margin-top:8px">'+(c.length?'Кампании: '+c.map(function(x){return esc(x.name)+' ('+(ST[x.st]||esc(x.st).toLowerCase())+')'}).join(", "):'Кампаний с JUZ140 в названии в аккаунте нет.')+'</p>';
-  return h+'</div>';
-}
-function adsScript(){api("adm_ads_key").then(function(r){if(!r.ok)return alert("Нет связи");
-  var code="// JUZ140: раз в час отправляет на сайт расход, клики и показы кампаний JUZ140.\n// Ничего в рекламе не меняет и бюджет не трогает.\nvar URL = '"+r.url+"';\nvar KEY = '"+r.key+"';\nvar MATCH = /juz\\s*-?\\s*140/i;\n\nfunction main() {\n  var acc = AdsApp.currentAccount();\n  var tz = acc.getTimeZone();\n  var camps = [], ids = {};\n  var it = AdsApp.search(\"SELECT campaign.id, campaign.name, campaign.status, campaign.serving_status, campaign.advertising_channel_type, campaign_budget.amount_micros FROM campaign WHERE campaign.status != 'REMOVED'\");\n  while (it.hasNext()) {\n    var r = it.next();\n    if (!MATCH.test(r.campaign.name)) continue;\n    ids[r.campaign.id] = 1;\n    camps.push({name: r.campaign.name, st: r.campaign.status, serving: r.campaign.servingStatus, type: r.campaign.advertisingChannelType, budget: Number((r.campaignBudget || {}).amountMicros || 0) / 1e6});\n  }\n  var days = {};\n  for (var i = 0; i < 30; i++) days[Utilities.formatDate(new Date(Date.now() - i * 864e5), tz, 'yyyy-MM-dd')] = {cost: 0, clicks: 0, impr: 0};\n  var rep = AdsApp.search(\"SELECT campaign.id, segments.date, metrics.cost_micros, metrics.clicks, metrics.impressions FROM campaign WHERE segments.date DURING LAST_30_DAYS\");\n  while (rep.hasNext()) {\n    var x = rep.next();\n    if (!ids[x.campaign.id]) continue;\n    var d = days[x.segments.date] || (days[x.segments.date] = {cost: 0, clicks: 0, impr: 0});\n    d.cost += Number(x.metrics.costMicros || 0) / 1e6;\n    d.clicks += Number(x.metrics.clicks || 0);\n    d.impr += Number(x.metrics.impressions || 0);\n  }\n  var list = [];\n  for (var k in days) list.push({d: k, cost: Math.round(days[k].cost * 100) / 100, clicks: days[k].clicks, impr: days[k].impr});\n  var res = UrlFetchApp.fetch(URL, {method: 'post', contentType: 'application/json', muteHttpExceptions: true,\n    payload: JSON.stringify({a: 'ads_push', key: KEY, cur: acc.getCurrencyCode(), tz: tz, acc: acc.getCustomerId(), match: 'JUZ140', camps: camps, days: list})});\n  Logger.log(res.getResponseCode() + ' ' + res.getContentText());\n}\n";
-  var done=function(){alert("Скрипт скопирован. Вставьте его в Google Ads: Инструменты → Массовые действия → Скрипты.")};
-  if(navigator.clipboard)navigator.clipboard.writeText(code).then(done,function(){prompt("Скопируйте скрипт",code)});else prompt("Скопируйте скрипт",code);
-  window.__j140AdsScript=code;
-})}
 function users(){
   var u=data.users.slice().sort(function(a,b){return b.created-a.created}).filter(function(x){return!q||(x.name+x.phone+x.email+x.code).toLowerCase().indexOf(q)>=0});
   return'<input id="q" placeholder="Поиск: имя, телефон, код" value="'+esc(q)+'" style="margin-bottom:10px"><p class="sm" style="margin-bottom:8px">Всего: '+data.users.length+' · с доступом: '+data.users.filter(function(x){return x.access.active}).length+'</p>'+u.slice(0,200).map(function(x){return'<div class="card o"><div class="h"><span>'+esc(x.name)+'</span>'+(x.access.active?'<span class="pill">'+x.access.plan.toUpperCase()+' до '+x.access.until+'</span>':'<span class="pill g">Бесплатно</span>')+'</div><div class="m">'+esc(x.phone)+(x.email?' · '+esc(x.email):'')+' · '+(x.role==="parent"?"родитель":"ученик")+' · '+dt(x.created)+'</div><div class="m">Источник: '+esc(x.src||"—")+(x.ref?' · пригласил: '+esc(x.ref):'')+' · код '+esc(x.code)+' · тестов: '+x.tests+(x.last?' · последний: '+(x.last.pts||0)+'/140':'')+'</div><div class="btns"><button class="btn gr" data-g="'+x.id+'">Выдать доступ</button><button class="btn gr" data-rs="'+x.id+'">Сбросить устройства</button></div></div>'}).join("");
