@@ -9,7 +9,7 @@ W.medEv=ev;
 function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-яәіңғүұқөһ0-9 ]+/gi,' ')}
 var CATN={ai:'Искусственный интеллект',management:'Бизнес и управление',growth:'Рост и стратегия',sales:'Продажи',marketing:'Маркетинг',finance:'Финансы',legal:'Право и налоги РК',other:'Навыки и карьера',books:'Саммари книг'};
 W.medCat=CATN;
-function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')}
 // header
 var bg=$('.burger');if(bg)bg.onclick=function(){$('.nav').classList.toggle('open')};
 $$('form[data-search]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var q=$('input',f).value.trim();ev('search',{search_term:q});location.href='/kursy/'+(q?'?q='+encodeURIComponent(q):'')})});

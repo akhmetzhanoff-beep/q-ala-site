@@ -33,7 +33,8 @@
 - Сервер: academy-orders/edu-orders.csv (заказы), edu-events.log (просмотры платных уроков и пейволла).
 
 ## Деплой
-- Plesk → mindera.education → Git → репозиторий https://github.com/akhmetzhanoff-beep/q-ala-site.git, ветка `mindera`, путь развёртывания `/httpdocs/academy-preview`, режим автоматический.
+- Подключено 21.12.2026: Plesk → mindera.education → Git → mindera.git (https://github.com/akhmetzhanoff-beep/q-ala-site.git), ветка `mindera`, путь `/httpdocs/academy-preview`, режим автоматический. Первый деплой прошёл, сайт живой.
+- Веб-хук GitHub ещё не добавлен: GitHub просит подтверждение владельца (GitHub Mobile). Пока его нет, после push нажимать в Plesk Git «Получить сейчас» (Claude делает это сам через Chrome). Адрес веб-хука смотреть в Plesk → Git → настройки mindera.git; в GitHub: Settings → Webhooks → Add webhook, Payload URL = этот адрес, Content type application/json, событие push.
 - Git-деплой перезаписывает файлы из репозитория и не трогает файлы, которых нет в Git (платные данные, кабинеты).
 - Откат: Plesk → Git → развернуть предыдущий коммит, или `git revert` и push. Полный откат: распаковать academy-orders/mindera-backup-20261220.zip в /httpdocs/academy-preview.
 - Пересборка страниц: `python3 claude/build.py <путь к копии katalog-b7f3e1/data>` из корня репозитория, затем commit и push в `mindera`.
