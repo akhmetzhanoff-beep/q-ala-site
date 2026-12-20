@@ -1,0 +1,25 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+</FilesMatch>
+</IfModule>
+# MindEra: closed areas stay out of search
+<If "%{REQUEST_URI} =~ m#^/(learn|start/kab|max/kab|max/learn|pro/cex|katalog-b7f3e1|api|urok|oplata|kabinet|claude)(/|$)#">
+Header set X-Robots-Tag "noindex, nofollow, noarchive"
+</If>
+# mindera.education: this folder is the domain root
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.mindera\.education$ [NC]
+RewriteRule ^(.*)$ https://mindera.education/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^mindera\.education$ [NC]
+RewriteRule ^$ index.html [L]
+RewriteCond %{HTTP_HOST} ^mindera\.education$ [NC]
+RewriteRule ^academy-preview/(.*)$ /$1 [L]
+RewriteRule ^claude/ - [F,L]
+</IfModule>
+ErrorDocument 404 /404.html

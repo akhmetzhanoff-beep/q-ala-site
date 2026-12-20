@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /api/
+Disallow: /urok/
+Disallow: /oplata/
+Disallow: /kabinet/
+Disallow: /learn/
+Disallow: /start/kab/
+Disallow: /max/kab/
+Disallow: /katalog-b7f3e1/
+Sitemap: https://mindera.education/sitemap.xml

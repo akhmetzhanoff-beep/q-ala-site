@@ -1,0 +1,266 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Бесплатный урок: ведите Threads с ИИ · AI Академия</title>
+<meta name="description" content="Бесплатный урок AI Академии: 5 глав от первого поста до автопилота. ИИ пишет посты вашим голосом, оформляет профиль, отвечает людям и публикует по расписанию.">
+<link rel="canonical" href="https://q-ala.kz/academy-preview/start/free/">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MX3T5BTR');</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHBG3SNX34"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DHBG3SNX34');</script>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#14213d;background:radial-gradient(900px 420px at 0% 0%,#ffe3d6 0,transparent 60%),radial-gradient(800px 400px at 100% 40%,#e3e9ff 0,transparent 60%),#f3f5fb}
+a{color:#e8452f}.w{max-width:860px;margin:0 auto;padding:0 18px}
+.top{background:#0b1427;color:#fff;position:sticky;top:0;z-index:5}.top .w{display:flex;align-items:center;justify-content:space-between;height:60px;gap:10px}
+.logo{display:flex;gap:10px;align-items:center;color:#fff;text-decoration:none;font-weight:800}.logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ff7a4d,#f14635);display:grid;place-items:center}.logo small{display:block;font-weight:500;font-size:11px;color:#9fb0d6;letter-spacing:.06em}
+.top a.cab{background:#f14635;color:#fff;border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+.hero{background:linear-gradient(135deg,#0b1427 0%,#1b2a52 60%,#3a1f3d 100%);color:#fff;padding:34px 0 40px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;right:-140px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(241,70,53,.22)}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:#ffb08f}
+.hero h1{font-size:40px;line-height:1.08;letter-spacing:-1px;margin:14px 0 12px;position:relative;z-index:1}.hero h1 em{font-style:normal;color:#ff8a5c}
+.hero p.lead{font-size:18px;color:#d5dcf0;margin:0 0 18px;max-width:640px;position:relative;z-index:1}
+.gets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;position:relative;z-index:1;margin:0 0 20px}
+.gets div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center}
+.gets svg{flex:0 0 auto;color:#4ade80}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:15px 22px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;cursor:pointer}
+.red{background:linear-gradient(135deg,#f14635,#ff7a4d);color:#fff;box-shadow:0 12px 26px rgba(241,70,53,.35)}.ghost{background:#fff0eb;color:#e8452f}.dark{background:#0b1427;color:#fff}
+.prog{position:sticky;top:60px;z-index:4;background:rgba(243,245,251,.95);backdrop-filter:blur(6px);border-bottom:1px solid #e3e7f2;padding:10px 0}
+.prog .w{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:700}.prog .bar{flex:1;height:10px;background:#e3e8f2;border-radius:99px;overflow:hidden}.prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#16a34a,#4ade80);transition:width .4s}
+.step{background:#fff;border-radius:24px;padding:24px 22px 20px;margin:20px 0;box-shadow:0 10px 28px rgba(20,33,61,.07);border-top:6px solid var(--c)}
+.step h2{display:flex;gap:12px;align-items:center;font-size:24px;line-height:1.2;margin:0 0 6px}
+.step h2 .n{width:44px;height:44px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:20px;flex:0 0 auto}
+.step .why{color:#4a5670;margin:0 0 12px}
+.c1{--c:#f14635;--t:#fff4ef}.c2{--c:#7c3aed;--t:#f5efff}.c3{--c:#2563eb;--t:#eef4ff}.c4{--c:#db2777;--t:#fff0f7}.c5{--c:#0d9488;--t:#eafaf7}.c6{--c:#d97706;--t:#fff7e8}.c7{--c:#16a34a;--t:#ecfbf1}
+.do{list-style:none;padding:0;margin:0 0 12px;counter-reset:d}.do li{position:relative;background:var(--t);border-radius:14px;padding:11px 14px 11px 48px;margin:0 0 8px;counter-increment:d}
+.do li:before{content:counter(d);position:absolute;left:12px;top:11px;width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tip{background:var(--t);border-left:4px solid var(--c);border-radius:0 14px 14px 0;padding:12px 16px;margin:12px 0;font-size:16px}
+.prompt{background:linear-gradient(135deg,#0b1427,#1b2a52);color:#e9eefc;border-radius:16px;padding:16px 18px;white-space:pre-wrap;font:14.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+.pl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--c);margin:14px 0 4px}
+.copy{background:#fff0eb;color:#e8452f;border:0;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer;font-size:15px}
+.ex{background:#f7f8fc;border:1px dashed #cfd6e6;border-radius:16px;padding:14px 16px;margin:10px 0;font-size:16px}.ex b{color:var(--c)}
+.done-row{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#f7f8fc;cursor:pointer;font-weight:700;user-select:none}
+.done-row input{width:22px;height:22px;accent-color:#16a34a}
+.step.ok{border-top-color:#16a34a}.step.ok .done-row{background:#ecfbf1;color:#14532d}
+.qz{--c:#f14635;--t:#fff4ef}.qz-q{background:var(--t);border-radius:16px;padding:16px;margin:0 0 12px}.qz-q>b{display:block;margin:0 0 10px}
+.qz-q label{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid #f1e3dc;border-radius:12px;padding:10px 12px;margin:0 0 8px;cursor:pointer;font-size:16px;line-height:1.4}
+.qz-q input{margin-top:3px;accent-color:#f14635;width:18px;height:18px;flex:0 0 auto}.qz-q label.ok{border-color:#16a34a;background:#ecfbf1}.qz-q label.bad{border-color:#e11d48;background:#fff0f3}
+.qz-why{display:none;font-size:14.5px;margin:6px 0 0}.qz.fin .qz-why{display:block}.res{display:none;border-radius:16px;padding:16px;margin:10px 0;font-weight:700}.res.on{display:block}.res.g{background:#ecfbf1;color:#14532d}.res.m{background:#fff7e8;color:#7c4a03}.res big{display:block;font-size:30px}
+.next{background:linear-gradient(135deg,#0b1427,#1b2a52 60%,#3a1f3d);color:#fff;border-radius:26px;padding:28px 22px;margin:26px 0 30px}
+.next h2{font-size:28px;line-height:1.15;margin:0 0 10px}.next ul{padding-left:20px;color:#d5dcf0}.next .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.next .btns .btn{flex:1 1 230px}
+.inst{display:inline-block;background:#fff4e0;color:#8a4b00;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-top:12px}
+footer{color:#5d6b85;font-size:13px;text-align:center;padding:10px 18px 140px}
+@media (max-width:600px){body{font-size:16.5px}.hero h1{font-size:31px}.gets{grid-template-columns:1fr}.step{padding:20px 16px 16px;border-radius:20px}.step h2{font-size:21px}.step h2 .n{width:38px;height:38px;font-size:17px}.next h2{font-size:23px}}
+.tools{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 12px}
+.tool{background:var(--t);border-radius:16px;padding:14px 14px 12px;border:1px solid rgba(0,0,0,.04)}
+.tool b{display:block;font-size:17px}.tool .pr{display:block;font-size:14.5px;color:#334155;margin:4px 0 6px}.tool .need{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;background:#fff;color:var(--c);margin-bottom:6px}
+.tool a{font-size:14px;word-break:break-all}
+.sum{background:#0b1427;color:#fff;border-radius:16px;padding:14px 16px;margin:10px 0;font-size:16px}.sum b{color:#ff9a72}
+.cmdl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--c);margin:14px 0 4px;display:flex;gap:8px;align-items:center}
+.cmdl:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tones{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}.tones button{border:2px solid #e3dbfa;background:#fff;color:#4c1d95;border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.tones button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.plan{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:15.5px}.plan td{background:var(--t);padding:10px 12px}.plan td:first-child{border-radius:12px 0 0 12px;font-weight:800;white-space:nowrap;color:var(--c)}.plan td:last-child{border-radius:0 12px 12px 0}
+.month{background:linear-gradient(135deg,#0b1427,#1b2a52 60%,#0d4f4a);color:#fff;border-radius:26px;padding:26px 22px;margin:22px 0}
+.month h2{font-size:27px;line-height:1.15;margin:8px 0 12px}.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.kpi div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 12px}.kpi big{display:block;font-size:28px;font-weight:900;color:#4ade80;line-height:1.1}.kpi span{font-size:14px;color:#cfd8ee}
+.month .ex2{background:rgba(255,255,255,.08);border-left:4px solid #ff8a5c;border-radius:0 14px 14px 0;padding:12px 14px;margin:12px 0;color:#e7ecfa;font-size:16px}
+.month small{display:block;color:#9fb0d6;font-size:13px;margin-top:8px}
+.risk{--c:#e11d48;--t:#fff0f3}
+.can-h{position:relative;z-index:1;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffb08f;margin:6px 0 10px}
+.can{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1;margin:0 0 18px}
+.can div{border-radius:18px;padding:14px 14px 12px;color:#fff;background:var(--g);box-shadow:0 10px 22px rgba(0,0,0,.18)}
+.can b{display:flex;gap:8px;align-items:center;font-size:16.5px;line-height:1.25;margin:0 0 4px}.can b svg{flex:0 0 auto}.can span{display:block;font-size:14px;line-height:1.4;color:rgba(255,255,255,.88)}
+.g1{--g:linear-gradient(135deg,#f14635,#ff8a5c)}.g2{--g:linear-gradient(135deg,#7c3aed,#a78bfa)}.g3{--g:linear-gradient(135deg,#2563eb,#60a5fa)}.g4{--g:linear-gradient(135deg,#db2777,#f472b6)}.g5{--g:linear-gradient(135deg,#0d9488,#2dd4bf)}.g6{--g:linear-gradient(135deg,#d97706,#fbbf24)}.g7{--g:linear-gradient(135deg,#16a34a,#4ade80)}.g8{--g:linear-gradient(135deg,#0891b2,#22d3ee)}
+.buy{position:relative;z-index:1;background:#fff;color:#14213d;border-radius:22px;padding:18px 18px 16px;margin:4px 0 0;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.buy p{margin:0;font-size:16px}.buy p b{font-size:19px;display:block;margin-bottom:2px}.buy s{color:#94a3b8}.buy .btns{display:flex;flex-direction:column;gap:8px}.buy .btn{padding:13px 18px;font-size:16px}
+.cnt{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.cnt button{border:2px solid #b7ebe3;background:#fff;color:#0f766e;border-radius:12px;padding:8px 14px;font:inherit;font-weight:800;cursor:pointer}.cnt button.on{background:#0d9488;border-color:#0d9488;color:#fff}
+@media (max-width:860px){.can{grid-template-columns:repeat(2,1fr)}}@media (max-width:600px){.can{grid-template-columns:1fr 1fr;gap:8px}.can div{padding:12px 11px 10px}.can b{font-size:15px}.can span{font-size:13px}.buy{grid-template-columns:1fr}}
+.do a,.tip a{word-break:break-all}
+.adv{background:#f7f8fc;border:1px dashed #cfd6e6;border-radius:16px;padding:14px 16px;margin:12px 0;font-size:15.5px}
+@media (max-width:600px){.tools{grid-template-columns:1fr}.kpi{grid-template-columns:1fr}.month h2{font-size:23px}.plan{font-size:15px}}
+
+
+.hero.mini{padding:22px 0 24px}.hero.mini h1{font-size:34px;margin:10px 0 8px}.hero.mini p.lead{margin:0;font-size:17px}
+.road{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;position:relative;z-index:1}.road span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;color:#e3e9fb}.road b{color:#ff9a72}
+.chl{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:0 0 6px}
+.chl i{font-style:normal;background:var(--t);border-radius:99px;padding:2px 10px;letter-spacing:0;text-transform:none;font-weight:700;color:#475569}
+.res1{display:flex;gap:10px;align-items:center;background:#ecfbf1;color:#14532d;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15.5px;margin:6px 0 12px}
+.res1 svg{flex:0 0 auto;color:#16a34a}
+.need1{font-size:15px;color:#475569;margin:0 0 10px}.need1 b{color:#14213d}
+.got{background:linear-gradient(135deg,#0b1427,#1b2a52 60%,#3a1f3d);color:#fff;border-radius:26px;padding:26px 20px;margin:24px 0}
+.got h2{font-size:28px;line-height:1.15;margin:8px 0 6px}.got>p{color:#d5dcf0;margin:0 0 16px}
+.love{background:linear-gradient(135deg,#fff4ef,#ffe4ec);border-radius:24px;padding:24px 20px;margin:20px 0;border:1px solid #ffd6c7}
+.love h2{font-size:26px;line-height:1.15;margin:0 0 10px;color:#14213d}.love p{margin:0 0 8px;color:#334155}.love small{color:#64748b;font-size:13px}
+.plats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.plats span{background:#fff;color:#14213d;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}.plats span.on{background:#ff8a5c;color:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.langs button{border:2px solid #e3dbfa;background:#fff;color:#4c1d95;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.langs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+@media (max-width:600px){.hero.mini{padding:16px 0 18px}.hero.mini h1{font-size:25px}.hero.mini p.lead{font-size:15.5px}.road{display:none}.got h2,.love h2{font-size:22px}}
+
+.hero.mini{padding:22px 0 24px}.hero.mini h1{font-size:34px;margin:10px 0 8px}.hero.mini p.lead{margin:0;font-size:17px}
+.road{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;position:relative;z-index:1}.road span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;color:#e3e9fb}.road b{color:#ff9a72}
+.chl{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:0 0 6px}
+.chl i{font-style:normal;background:var(--t);border-radius:99px;padding:2px 10px;letter-spacing:0;text-transform:none;font-weight:700;color:#475569}
+.res1{display:flex;gap:10px;align-items:center;background:#ecfbf1;color:#14532d;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15.5px;margin:6px 0 12px}
+.res1 svg{flex:0 0 auto;color:#16a34a}
+.need1{font-size:15px;color:#475569;margin:0 0 10px}.need1 b{color:#14213d}
+.got{background:linear-gradient(135deg,#0b1427,#1b2a52 60%,#3a1f3d);color:#fff;border-radius:26px;padding:26px 20px;margin:24px 0}
+.got h2{font-size:28px;line-height:1.15;margin:8px 0 6px}.got>p{color:#d5dcf0;margin:0 0 16px}
+.love{background:linear-gradient(135deg,#fff4ef,#ffe4ec);border-radius:24px;padding:24px 20px;margin:20px 0;border:1px solid #ffd6c7}
+.love h2{font-size:26px;line-height:1.15;margin:0 0 10px;color:#14213d}.love p{margin:0 0 8px;color:#334155}.love small{color:#64748b;font-size:13px}
+.plats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.plats span{background:#fff;color:#14213d;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}.plats span.on{background:#ff8a5c;color:#fff}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.langs button{border:2px solid #e3dbfa;background:#fff;color:#4c1d95;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.langs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+@media (max-width:600px){.hero.mini{padding:16px 0 18px}.hero.mini h1{font-size:25px}.hero.mini p.lead{font-size:15.5px}.road{display:none}.got h2,.love h2{font-size:22px}}
+
+.hero.mini{padding:22px 0 24px}.hero.mini h1{font-size:34px;margin:10px 0 8px}.hero.mini p.lead{margin:0;font-size:17px}
+.road{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;position:relative;z-index:1}.road span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;color:#e3e9fb}.road b{color:#ff9a72}
+.chl{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:0 0 6px}
+.chl i{font-style:normal;background:var(--t);border-radius:99px;padding:2px 10px;letter-spacing:0;text-transform:none;font-weight:700;color:#475569}
+.res1{display:flex;gap:10px;align-items:center;background:#ecfbf1;color:#14532d;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15.5px;margin:6px 0 12px}
+.res1 svg{flex:0 0 auto;color:#16a34a}
+.need1{font-size:15px;color:#475569;margin:0 0 10px}.need1 b{color:#14213d}
+.got{background:linear-gradient(135deg,#0b1427,#1b2a52 60%,#3a1f3d);color:#fff;border-radius:26px;padding:26px 20px;margin:24px 0}
+.got h2{font-size:28px;line-height:1.15;margin:8px 0 6px}.got>p{color:#d5dcf0;margin:0 0 16px}
+.love{background:linear-gradient(135deg,#fff4ef,#ffe4ec);border-radius:24px;padding:24px 20px;margin:20px 0;border:1px solid #ffd6c7}
+.love h2{font-size:26px;line-height:1.15;margin:0 0 10px;color:#14213d}.love p{margin:0 0 8px;color:#334155}.love small{color:#64748b;font-size:13px}
+.plats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.plats span{background:#fff;color:#14213d;border-radius:12px;padding:8px 14px;font-weight:800;font-size:15px}.plats span.on{background:#ff8a5c;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.chips button{border:2px solid #e2e8f0;background:#fff;color:#334155;border-radius:999px;padding:7px 13px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:all .15s}.chips button.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.12)}.mh{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600;color:#94a3b8;font-size:12px}.live{display:inline-block;background:#ecfbf1;color:#15803d;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;text-transform:none;letter-spacing:0;margin-left:6px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}.langs button{border:2px solid #e3dbfa;background:#fff;color:#4c1d95;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}.langs button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+@media (max-width:600px){.hero.mini{padding:16px 0 18px}.hero.mini h1{font-size:25px}.hero.mini p.lead{font-size:15.5px}.road{display:none}.got h2,.love h2{font-size:22px}}
+</style></head><body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX3T5BTR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<header class="top"><div class="w"><a class="logo" href="/academy-preview/start/"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg></i><span>AI Академия<small>БЕСПЛАТНЫЙ УРОК</small></span></a><a class="cab" href="/academy-preview/start/kab/">Личный кабинет</a></div></header>
+<section class="hero mini"><div class="w">
+<span class="pill">Бесплатный урок · Threads с ИИ</span>
+<h1>Ведите Threads с ИИ: <em>от первого поста до автопилота</em></h1>
+<p class="lead">5 коротких глав от простого к сложному. После каждой у вас готовый результат. Начинаем прямо сейчас.</p>
+<div class="road"><span><b>1</b> Первые посты</span><span><b>2</b> Ваш голос</span><span><b>3</b> Шапка профиля</span><span><b>4</b> ИИ в браузере</span><span><b>5</b> Автопилот</span></div>
+</div></section>
+<div class="prog"><div class="w"><span id="pc">Глава 1 из 5</span><div class="bar"><i id="pb"></i></div><span id="pp">0%</span></div></div>
+<main class="w">
+
+<section class="step c1" id="s1"><p class="chl">Глава 1 <i>10 минут</i></p><h2><span class="n">1</span>Первые посты за 10 минут</h2>
+<p class="need1">Понадобится: <b>бесплатный Claude или ChatGPT</b> и ваш Threads. Больше ничего.</p>
+<p class="why">Нажмите на кнопки, и задание для ИИ ниже соберётся само под вас.</p><p class="pl">Ваша сфера</p><div class="chips" data-g="niche"><button data-v="своя">Своя тема</button><button data-v="кондитер">Кондитер</button><button data-v="салон">Салон красоты</button><button data-v="юрист">Юрист</button><button data-v="ремонт">Ремонт</button><button data-v="кафе">Кафе, ресторан</button><button data-v="коуч">Эксперт, коуч</button><button data-v="магазин">Магазин</button></div><p class="pl">Цель постов</p><div class="chips" data-g="goal"><button data-v="продажи">Продажи</button><button data-v="бренд">Личный бренд</button><button data-v="охваты">Охваты</button><button data-v="доверие">Доверие</button></div><p class="pl">Форматы постов <i class="mh">можно несколько</i></p><div class="chips" data-g="fmt" data-m="1"><button data-v="совет">Совет</button><button data-v="история">История</button><button data-v="ошибка">Частая ошибка</button><button data-v="вопрос">Вопрос читателям</button><button data-v="мнение">Мнение</button><button data-v="список">Список</button><button data-v="доипосле">До и после</button></div><p class="pl">Длина</p><div class="chips" data-g="len"><button data-v="200">Коротко</button><button data-v="350">Средне</button><button data-v="500">Подробно</button></div><p class="pl">Эмодзи</p><div class="chips" data-g="emo"><button data-v="нет">Без эмодзи</button><button data-v="мало">1-2 эмодзи</button></div>
+<ol class="do"><li>Откройте Claude (claude.ai) или ChatGPT.</li><li>Скопируйте задание ниже и отправьте. Если выбрали Своя тема, впишите её вместо скобок.</li><li>Выберите пост, который больше нравится, и опубликуйте его в Threads.</li></ol>
+<p class="cmdl">Задание для ИИ <span class="live">меняется от кнопок</span></p><div class="prompt" id="p1"></div><button class="copy" data-copy="p1">Копировать</button>
+<div class="ex"><b>Пример поста:</b> Самая частая ошибка при заказе торта: выбирать по фото из интернета. Спросите кондитера, что он сам советует к вашему празднику, и торт будет и вкуснее, и дешевле. А вы как выбираете торт?</div>
+<div class="res1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат главы: готовые посты под вашу сферу и первый пост в Threads</div><label class="done-row"><input type="checkbox" data-s="1">Пост опубликован</label></section>
+
+<section class="step c2" id="s2"><p class="chl">Глава 2 <i>10 минут</i></p><h2><span class="n">2</span>Ваш голос: ИИ пишет как вы</h2>
+<p class="why">Чтобы посты звучали как вы, а не как робот, дайте ИИ ваш стиль один раз. Отметьте тон и языки, инструкция соберётся сама.</p>
+<p class="pl">Тон <i class="mh">можно несколько</i></p><div class="chips" data-g="tone" data-m="1"><button data-v="мягкий и бережный">Мягкий</button><button data-v="добрый и поддерживающий">Добрый</button><button data-v="с лёгким юмором, но без сарказма">С юмором</button><button data-v="как психолог: спокойно, с вопросами к читателю">Как психолог</button><button data-v="экспертный: конкретика, цифры только проверенные, примеры из практики">Экспертный</button><button data-v="дерзкий и прямой, но уважительный">Прямой</button></div><p class="pl">Языки постов <i class="mh">можно несколько</i></p><div class="chips" data-g="lang" data-m="1"><button data-v="русский">Русский</button><button data-v="казахский">Қазақша</button><button data-v="английский">English</button></div><p class="pl">Обращение к читателю</p><div class="chips" data-g="addr"><button data-v="вы">На вы</button><button data-v="ты">На ты</button></div><p class="pl">Куда вести людей</p><div class="chips" data-g="cta"><button data-v="whatsapp">WhatsApp</button><button data-v="сайт">Сайт</button><button data-v="подписка">Подписка</button><button data-v="нет">Без призыва</button></div><p class="pl">Как часто призыв</p><div class="chips" data-g="ctaf"><button data-v="3">Каждый 3-й пост</button><button data-v="5">Каждый 5-й пост</button><button data-v="1">В каждом посте</button></div>
+<p class="cmdl">Инструкция для ИИ <span class="live">меняется от кнопок</span></p><div class="prompt" id="p2"></div><button class="copy" data-copy="p2">Копировать</button>
+<ol class="do"><li>В Claude создайте проект, например Мой Threads, и вставьте инструкцию в его настройки. В ChatGPT то же самое делается через Проекты.</li><li>Теперь в этом проекте просто пишите: напиши 10 постов на неделю. ИИ уже знает вашу тему и тон.</li><li>Ведёте второй аккаунт, например бизнес? Сделайте второй проект со своим тоном.</li></ol>
+<div class="res1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат главы: ИИ пишет вашим голосом без длинных объяснений</div><label class="done-row"><input type="checkbox" data-s="2">Проект с моим тоном создан</label></section>
+
+<section class="step c4" id="s3"><p class="chl">Глава 3 <i>5 минут</i></p><h2><span class="n">3</span>Шапка профиля, которая приводит заявки</h2>
+<p class="why">Человек решает, подписаться или нет, за пару секунд. Шапка должна сразу сказать, кто вы, чем полезны и куда написать.</p>
+<p class="pl">Стиль шапки</p><div class="chips" data-g="bio"><button data-v="просто">Просто и понятно</button><button data-v="опыт">С опытом и цифрой</button><button data-v="юмор">С юмором</button><button data-v="забота">С заботой о читателе</button></div><p class="pl">Призыв в шапке</p><div class="chips" data-g="bcta"><button data-v="whatsapp">Написать в WhatsApp</button><button data-v="сайт">Перейти на сайт</button><button data-v="подписка">Подписаться</button></div>
+<p class="cmdl">Задание для ИИ в вашем проекте <span class="live">меняется от кнопок</span></p><div class="prompt" id="p3"></div><button class="copy" data-copy="p3">Копировать</button>
+<ol class="do"><li>Выберите вариант и вставьте его в Threads: профиль, Редактировать профиль.</li><li>В поле ссылки поставьте ваш WhatsApp в виде https://wa.me/7XXXXXXXXXX, тогда заявки пойдут прямо к вам.</li></ol>
+<div class="ex"><b>Пример:</b> Пеку торты на заказ в Астане. Помогаю выбрать торт к празднику и не переплатить. Заказ в WhatsApp по ссылке.</div>
+<div class="res1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат главы: профиль, который объясняет, кто вы, и ведёт в WhatsApp</div><label class="done-row"><input type="checkbox" data-s="3">Шапка обновлена</label></section>
+
+<section class="step c3" id="s4"><p class="chl">Глава 4 <i>15 минут</i></p><h2><span class="n">4</span>ИИ сам работает в Threads</h2>
+<p class="why">Теперь ИИ сам открывает Threads в вашем браузере, нажимает кнопки и пишет. Вы только смотрите и одобряете.</p>
+<p class="need1">Понадобится: <b>Claude Pro</b> от 20 $ в месяц (17 $ при оплате за год) и браузер Chrome. Цены проверены на <a href="https://claude.com/pricing" target="_blank" rel="noopener">https://claude.com/pricing</a> 16 декабря 2026.</p>
+<ol class="do"><li>Установите расширение Claude в Chrome: <a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn" target="_blank" rel="noopener">https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn</a></li><li>Войдите в расширение аккаунтом Claude, а в этом же Chrome войдите в Threads.</li><li>Откройте панель Claude справа и отправьте одно из заданий ниже.</li></ol>
+<p class="cmdl">Ответить людям под вашими постами</p><div class="prompt" id="p4">Открой мои уведомления на threads.com. Найди новые комментарии под моими постами за сутки и ответь на каждый в тоне моего проекта: по делу и с встречным вопросом. На критику и сложные вопросы покажи мне 2 варианта и жди выбора.</div><button class="copy" data-copy="p4">Копировать</button>
+<p class="pl">Сколько комментариев в день</p><div class="chips" data-g="ccnt"><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div><p class="pl">Какие комментарии <i class="mh">можно несколько</i></p><div class="chips" data-g="cst" data-m="1"><button data-v="совет">Совет по делу</button><button data-v="опыт">Пример из опыта</button><button data-v="вопрос">Вопрос автору</button><button data-v="поддержка">Поддержка</button></div>
+<p class="cmdl">Познакомиться с новыми людьми <span class="live">меняется от кнопок</span></p><div class="prompt" id="p5"></div><button class="copy" data-copy="p5">Копировать</button>
+<div class="tip">Чтобы аккаунт не ограничили: 10-20 комментариев в день, каждый свой и под конкретный пост. Одинаковые комментарии пачкой Meta считает спамом. Всё, что уходит от вашего имени, сначала просматривайте. Банк и личные кабинеты с деньгами в этой же вкладке не держите.</div>
+<div class="res1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат главы: ИИ отвечает людям и приводит новых читателей, а вы только одобряете</div><label class="done-row"><input type="checkbox" data-s="4">ИИ ответил на комментарии и написал первые 10</label></section>
+
+<section class="step c5" id="s5"><p class="chl">Глава 5 <i>20 минут</i></p><h2><span class="n">5</span>Автопилот: посты выходят сами</h2>
+<p class="why">Последний шаг: подключаем планировщик, и ИИ сам ставит посты в расписание. Раз в неделю одна команда, и неделя постов готова.</p>
+<div class="tools">
+<div class="tool"><span class="need">на выбор</span><b>Buffer</b><span class="pr">Бесплатно: до 3 аккаунтов и 10 постов в очереди на аккаунт. Без лимита: 5 $ за аккаунт в месяц при оплате за год.</span><a href="https://buffer.com/pricing" target="_blank" rel="noopener">https://buffer.com/pricing</a></div>
+<div class="tool"><span class="need">на выбор</span><b>Metricool</b><span class="pr">Бесплатно: до 20 постов в месяц и аналитика. Starter от 20 $ в месяц при оплате за год.</span><a href="https://metricool.com/pricing/" target="_blank" rel="noopener">https://metricool.com/pricing/</a></div>
+</div>
+<ol class="do"><li>Зарегистрируйтесь в Buffer или Metricool и добавьте свой Threads. Можно сразу личный и бизнес.</li><li>В Claude откройте Настройки, раздел Connectors, найдите Buffer или Metricool и нажмите Connect.</li><li>Выберите, сколько постов в день, и отправьте команду в свой проект.</li></ol>
+<p class="pl">Постов в день</p><div class="chips" data-g="n"><button data-v="3">3</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="20">20</button></div><p class="pl">Когда публиковать</p><div class="chips" data-g="win"><button data-v="утро">Утро</button><button data-v="день">День</button><button data-v="вечер">Вечер</button><button data-v="весь">Весь день</button></div><p class="pl">Дни</p><div class="chips" data-g="days"><button data-v="7">Каждый день</button><button data-v="5">Только будни</button></div><p class="pl">Сервис</p><div class="chips" data-g="svc"><button data-v="Buffer">Buffer</button><button data-v="Metricool">Metricool</button></div>
+<p class="why" id="cntw"></p>
+<p class="cmdl">Команда раз в неделю <span class="live">меняется от кнопок</span></p><div class="prompt" id="p6"></div><button class="copy" data-copy="p6">Копировать</button>
+<div class="tip">Посты в очереди 10 штук бесплатно, для большего объёма нужен платный Buffer или Metricool. Официальный API Threads разрешает до 250 постов в сутки, так что объём выбираете вы. Главное, чтобы посты были разными и полезными.</div>
+<div class="res1"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Результат главы: посты выходят каждый день без вас</div><label class="done-row"><input type="checkbox" data-s="5">Посты на неделю стоят в расписании</label></section>
+
+<section class="step c7"><h2><span class="n" style="font-size:15px">10′</span>Ваши 10 минут в день</h2>
+<table class="plan"><tr><td>Понедельник</td><td>Команда главы 5: проверить посты на неделю и дать ок</td></tr><tr><td>Каждый день</td><td>Задания главы 4: ответы и новые комментарии, просмотреть и одобрить</td></tr><tr><td>Воскресенье</td><td>Попросить ИИ разобрать статистику и сделать следующую неделю по лучшим постам</td></tr></table>
+</section>
+
+<section class="step qz" id="test"><h2><span class="n" style="background:#f14635">?</span>Мини-тест по уроку</h2>
+<p class="why">5 вопросов, займёт минуту.</p>
+<div id="qz"></div><div class="res" id="res"></div>
+<button class="btn red" id="go">Проверить ответы</button>
+</section>
+
+<section class="got"><span class="pill">Что вы получите</span>
+<h2>Аккаунт, который работает, пока вы заняты своим делом</h2>
+<p>Простыми словами, что ИИ делает за вас каждый день:</p>
+<div class="can"><div class="g1"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 8h8M8 12h5"/></svg>Посты выходят сами</b><span>Вы выбираете, сколько в день: 5, 10 или 20. ИИ пишет и публикует по расписанию</span></div><div class="g3"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5"/><path d="M4 12h11a5 5 0 0 1 5 5v2"/></svg>ИИ отвечает вашим читателям</b><span>Под вашими постами люди пишут, ИИ вежливо отвечает от вашего имени, сложное оставляет вам</span></div><div class="g4"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>ИИ знакомит вас с новыми людьми</b><span>Находит посты на вашу тему и пишет под ними полезные комментарии, и люди переходят к вам в профиль</span></div><div class="g2"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6.1 4.3 1.6 5 4.5"/></svg>Несколько аккаунтов сразу</b><span>Личный и бизнес аккаунт, у каждого свой стиль</span></div><div class="g5"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.9 1.4-1.9-.5-1.2.3-2.1 1.5-2.1H17a4 4 0 0 0 4-4c0-5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8" r="1"/></svg>Пишет вашим голосом</b><span>Мягко, по-доброму, с юмором, как психолог или как эксперт</span></div><div class="g6"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.2"/><path d="M6 16c.6-1.6 1.8-2.4 3-2.4s2.4.8 3 2.4M14 9h4M14 13h3"/></svg>Красивая шапка профиля</b><span>Понятно, кто вы и зачем на вас подписаться</span></div><div class="g7"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Заявки в WhatsApp</b><span>Ссылка на ваш WhatsApp или сайт в профиле и в нужных постах</span></div><div class="g8"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>План постов на месяц</b><span>Темы расписаны, вам не надо думать, о чём писать</span></div><div class="g3"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Пишет о том, что обсуждают</b><span>Каждое утро смотрит, о чём говорят в вашей теме, и делает посты на это</span></div><div class="g1"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Подсказывает, кто готов купить</b><span>Список людей, которые спросили цену или как заказать</span></div><div class="g5"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Показывает, что работает</b><span>Раз в неделю разбор: какие посты зашли и что делать дальше</span></div><div class="g2"><b><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 6 5 7M11 5c-.6 3.5-3 6.5-6 8"/><path d="M13 20l4-9 4 9M14.5 17h5"/></svg>Три языка</b><span>Посты на русском, казахском и английском</span></div></div>
+<div class="kpi"><div><big>150-600</big><span>постов в месяц, от 5 до 20 в день</span></div><div><big>300-600</big><span>полезных комментариев, которые приводят людей к вам</span></div><div><big>10 мин</big><span>вашего времени в день вместо 2-3 часов</span></div></div>
+<div class="ex2" style="background:rgba(255,255,255,.08);border-left:4px solid #ff8a5c;border-radius:0 14px 14px 0;padding:12px 14px;color:#e7ecfa"><b>Пример реального аккаунта</b>, который ведётся с ИИ каждый день: около 300 тысяч охватов за неделю без рекламы.</div>
+<p style="color:#9fb0d6;font-size:13px;margin:8px 0 0">Это пример, а не обещание. Результат зависит от темы, качества постов и регулярности.</p>
+</section>
+
+<section class="love"><h2>Чтобы вас замечали</h2>
+<p>Когда вы пишете каждый день, вас начинают читать, узнавать и писать вам. Под постами появляются люди, которым откликается ваше мнение. Приходят заявки.</p>
+<p>А вместе с этим приходит уверенность: то, что вы знаете и умеете, нужно людям. ИИ берёт на себя рутину, а вы остаётесь собой.</p>
+<small>Это о том, ради чего люди ведут соцсети, а не обещание цифр.</small></section>
+
+<section class="next"><span class="pill">Что дальше</span>
+<h2>Threads это только начало</h2>
+<p style="color:#d5dcf0;margin:0 0 6px">В полном курсе AI SMM 21 урок, и ИИ работает на вас во всех соцсетях:</p>
+<div class="plats"><span class="on">Threads</span><span>Instagram</span><span>TikTok</span><span>Facebook</span><span>Telegram</span><span>LinkedIn</span></div>
+<ul><li>сценарии Reels и TikTok, сторис и карусели с ИИ;</li><li>контент на месяц за пару вечеров;</li><li>ответы и заявки из всех соцсетей в одном месте;</li><li>аналитика: от охвата до денег;</li><li>как продавать ведение соцсетей как услугу.</li></ul>
+<p style="color:#d5dcf0">Курс AI SMM входит в тариф Расширенный: <s style="color:#94a3b8">23&nbsp;800&nbsp;₸</s> <b style="color:#ff9a72;white-space:nowrap">11&nbsp;900&nbsp;₸</b> до конца акции. Тарифы от 9&nbsp;900&nbsp;₸.</p>
+<span class="inst">Можно в рассрочку Kaspi 0% на 12 месяцев</span>
+<div class="btns"><a class="btn red" href="/academy-preview/start/#buy" data-place="free_end">Выбрать тариф со скидкой</a><a class="btn ghost" href="/academy-preview/start/kab/?tier=pro">Сразу в личный кабинет</a></div>
+</section>
+</main>
+<footer>© 2026 AI Академия / ТОО OTES COMPANY · <a href="/academy-preview/start/offer.html">Оферта</a> · <a href="/academy-preview/start/privacy.html">Конфиденциальность</a></footer>
+<script>
+(function(){
+var N=5,K='acad-free-threads3',st={};try{st=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function prog(){var n=0;for(var i=1;i<=N;i++)if(st['s'+i])n++;document.getElementById('pc').textContent=n>=N?'Все главы пройдены':'Глава '+(n+1)+' из '+N;document.getElementById('pb').style.width=(n/N*100)+'%';document.getElementById('pp').textContent=Math.round(n/N*100)+'%'}
+document.querySelectorAll('[data-s]').forEach(function(c){var k='s'+c.dataset.s,sec=c.closest('.step');c.checked=!!st[k];sec.classList.toggle('ok',c.checked);
+  c.onchange=function(){st[k]=c.checked;save();sec.classList.toggle('ok',c.checked);prog();if(c.checked){window.dataLayer&&dataLayer.push({event:'free_step',step:c.dataset.s});var nx=document.getElementById('s'+(+c.dataset.s+1))||document.getElementById('test');setTimeout(function(){nx.scrollIntoView({behavior:'smooth',block:'start'})},350)}}});
+prog();
+var D={niche:'своя',goal:'продажи',fmt:['совет','история','ошибка','вопрос','мнение'],len:'350',emo:'нет',tone:['добрый и поддерживающий','экспертный: конкретика, цифры только проверенные, примеры из практики'],lang:['русский'],addr:'вы',cta:'whatsapp',ctaf:'3',bio:'просто',bcta:'whatsapp',ccnt:'10',cst:['совет','опыт'],n:'5',win:'весь',days:'7',svc:'Buffer'};
+var S=st.o||{};for(var k in D)if(S[k]===undefined)S[k]=D[k];
+var NI={'своя':['[чем вы занимаетесь]','[кто ваш читатель]','[3-5 слов вашей темы]'],'кондитер':['пеку торты и десерты на заказ','мамы и все, кто готовит праздник','торт на заказ, торт на день рождения, десерты'],'салон':['салон красоты, услуги мастеров','женщины, которые следят за собой','маникюр, уход за волосами, салон красоты'],'юрист':['юридические услуги','предприниматели и люди с правовыми вопросами','юрист, договор, налоги ИП'],'ремонт':['ремонт квартир под ключ','владельцы новых и старых квартир','ремонт квартиры, дизайн интерьера, новостройка'],'кафе':['кафе и ресторан','жители города, которые любят вкусно поесть','где поесть, кафе, доставка еды'],'коуч':['эксперт, коуч или психолог','люди, которые хотят изменений в жизни','саморазвитие, мотивация, отношения'],'магазин':['интернет-магазин','покупатели моего товара','где купить, подарок, обзор товара']};
+var GO={'продажи':'продажи: в конце мягко подводи к заказу','бренд':'личный бренд: показывай мой опыт, ценности и взгляды','охваты':'охваты: темы, которые хочется обсудить и переслать другу','доверие':'доверие: польза и честный опыт без давления'};
+var FM={'совет':'совет','история':'история из опыта','ошибка':'частая ошибка','вопрос':'вопрос к читателям','мнение':'моё мнение','список':'список из 3-5 пунктов','доипосле':'было и стало'};
+var CT={'whatsapp':'написать мне в WhatsApp [https://wa.me/7XXXXXXXXXX]','сайт':'перейти на мой сайт [адрес сайта]','подписка':'подписаться на мой профиль'};
+var BI={'просто':'просто и понятно','опыт':'с опытом и одной проверенной цифрой обо мне','юмор':'с лёгким юмором','забота':'с заботой о читателе'};
+var CS={'совет':'конкретный совет по теме','опыт':'короткий пример из моего опыта','вопрос':'уточняющий вопрос автору','поддержка':'искренняя поддержка, когда человеку трудно'};
+function t(id,v){var e=document.getElementById(id);if(e)e.textContent=v}
+function times(n){var w={'утро':[7,11],'день':[11,17],'вечер':[17,23],'весь':[8,22]}[S.win],a=w[0],b=w[1],r=[];for(var i=0;i<n;i++){var m=Math.round((a+(b-a)*(n==1?0:i/(n-1)))*60);r.push(('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2))}return r}
+function build(){var ni=NI[S.niche],fm=S.fmt.length?S.fmt:['совет'],em=S.emo==='нет'?'без эмодзи':'1-2 уместных эмодзи на пост',ad=S.addr==='вы'?'на вы':'на ты';
+ t('p1','Напиши '+fm.length+' '+(fm.length==1?'пост':fm.length<5?'поста':'постов')+' для Threads.\nМоя тема: '+ni[0]+'\nМой читатель: '+ni[1]+'\nЦель: '+GO[S.goal]+'.\nФорматы, по одному посту на каждый: '+fm.map(function(x){return FM[x]}).join(', ')+'.\nДлина: до '+S.len+' символов, '+em+'.\nПиши '+ad+' к читателю, одна мысль в посте, цепляющая первая строка, простой живой язык, без хэштегов и без выдуманных цифр.');
+ t('p2','Ты ведёшь мой Threads от моего имени.\nМоя тема: '+ni[0]+'\nМой читатель: '+ni[1]+'\nЦель: '+GO[S.goal]+'.\nТон: '+(S.tone.length?S.tone.join('; '):'спокойный и дружелюбный')+'.\nЯзык постов: '+(S.lang.length?S.lang.join(', '):'русский')+(S.lang.length>1?', чередуй языки':'')+'.\nОбращайся к читателю '+ad+', '+em+'.\n'+(S.cta==='нет'?'Без призывов и ссылок в постах.':'Призыв: '+CT[S.cta]+(S.ctaf==='1'?', в каждом посте.':', в каждом '+S.ctaf+'-м посте, в остальных без призыва.'))+'\nКоротко, одна мысль в посте, первая строка цепляет. Без канцелярита, без выдуманных фактов и цифр.\nПеред публикацией и отправкой комментариев показывай мне список и жди ок.');
+ t('p3','Предложи 3 варианта описания моего профиля в Threads до 150 символов. Стиль: '+BI[S.bio]+'. Формула: кто я ('+ni[0]+'), для кого пишу ('+ni[1]+'), какая польза от подписки, призыв '+CT[S.bcta]+'.');
+ var cs=S.cst.length?S.cst:['совет'];
+ t('p5','Открой поиск на threads.com, найди по словам '+ni[2]+' свежие посты за сутки, где люди спрашивают или обсуждают проблему. Выбери '+S.ccnt+' и под каждым напиши свой комментарий до 300 символов: '+cs.map(function(x){return CS[x]}).join(' или ')+'. Тон из моего проекта, без ссылок и рекламы, каждый комментарий своими словами. Покажи мне список, после моего ок опубликуй с паузой в несколько минут.');
+ var n=+S.n,dd=+S.days,tm=times(n);
+ t('cntw','Это '+n*dd+' постов в неделю и около '+Math.round(n*dd*30/7)+' в месяц. Время: '+tm.join(', ')+'.');
+ t('p6','Составь посты для моего Threads на неделю вперёд: '+(dd==7?'каждый день':'по будням')+', по '+n+' в день, всего '+n*dd+'. Время публикаций: '+tm.join(', ')+'. Чередуй форматы: '+fm.map(function(x){return FM[x]}).join(', ')+'. Покажи мне план списком, а после моего ок поставь все посты в расписание Threads через '+S.svc+'.');
+ document.querySelectorAll('.chips').forEach(function(c){var g=c.dataset.g,v=S[g];c.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',Array.isArray(v)?v.indexOf(b.dataset.v)>=0:v===b.dataset.v)})});
+ st.o=S;save()}
+document.querySelectorAll('.chips').forEach(function(c){c.onclick=function(e){var b=e.target.closest('button');if(!b)return;var g=c.dataset.g,v=b.dataset.v;
+ if(c.dataset.m){var a=S[g],i=a.indexOf(v);if(i>=0){if(a.length>1)a.splice(i,1)}else a.push(v)}else S[g]=v;build();window.dataLayer&&dataLayer.push({event:'free_chip',group:g})}});
+build();
+document.querySelectorAll('[data-copy]').forEach(function(b){var l=b.textContent;b.onclick=function(){var t=document.getElementById(b.dataset.copy).innerText;function ok(){b.textContent='Скопировано';setTimeout(function(){b.textContent=l},2000)}
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}}});
+var Q=[{q:'Что нужно, чтобы получить первые посты?',a:['Платный планировщик и Chrome','Бесплатный Claude или ChatGPT и задание с вашей темой','Реклама','Ничего, Threads пишет сам'],c:1,w:'Первые посты делаются за 10 минут в бесплатном ИИ.'},
+{q:'Зачем инструкция с тоном в проекте?',a:['Чтобы ИИ писал вашим голосом и не надо было объяснять заново','Чтобы посты стали длиннее','Так требует Threads','Чтобы скрыть, что пишет ИИ'],c:0,w:'Инструкция один раз задаёт тему, тон и язык.'},
+{q:'Что нужно, чтобы ИИ сам отвечал на комментарии в Threads?',a:['Расширение Claude в Chrome на платном плане Claude','Бесплатный ChatGPT','Написать в поддержку Threads','Это невозможно'],c:0,w:'Работать в браузере за вас умеет расширение Claude in Chrome.'},
+{q:'Сколько аккаунтов можно вести по этой системе?',a:['Только один','Несколько, например личный и бизнес','Только бизнес','Ни одного без рекламы'],c:1,w:'Для каждого аккаунта свой проект с тоном, в Buffer бесплатно до 3 аккаунтов.'},
+{q:'Как безопасно комментировать чужие посты с ИИ?',a:['Одинаковый комментарий со ссылкой под 100 постами','10-20 своих полезных комментариев в день, вы видите их до отправки','Каждую минуту без пауз','Только эмодзи'],c:1,w:'Однотипные частые действия Meta считает спамом.'}];
+var h='';Q.forEach(function(q,i){h+='<div class="qz-q" data-i="'+i+'"><b>'+(i+1)+'. '+q.q+'</b>';q.a.forEach(function(a,j){h+='<label><input type="radio" name="q'+i+'" value="'+j+'"><span>'+a+'</span></label>'});h+='<p class="qz-why"></p></div>'});
+var box=document.getElementById('qz');box.innerHTML=h;var res=document.getElementById('res'),go=document.getElementById('go'),sec=document.getElementById('test');
+go.onclick=function(){if(sec.classList.contains('fin')){sec.classList.remove('fin');box.querySelectorAll('input').forEach(function(x){x.disabled=false;x.checked=false});box.querySelectorAll('label').forEach(function(l){l.classList.remove('ok','bad')});res.className='res';go.textContent='Проверить ответы';return}
+  var miss=Q.filter(function(q,i){return !box.querySelector('input[name=q'+i+']:checked')}).length;if(miss){res.className='res on m';res.textContent='Ответьте на все вопросы. Осталось: '+miss+'.';return}
+  var ok=0;Q.forEach(function(q,i){var d=box.querySelector('.qz-q[data-i="'+i+'"]'),v=+d.querySelector('input:checked').value;d.querySelectorAll('label').forEach(function(l,j){if(j===q.c)l.classList.add('ok');else if(j===v)l.classList.add('bad')});d.querySelector('.qz-why').textContent=(v===q.c?'Верно. ':'')+q.w;if(v===q.c)ok++;d.querySelectorAll('input').forEach(function(x){x.disabled=true})});
+  sec.classList.add('fin');res.className='res on '+(ok>=4?'g':'m');res.innerHTML='<big>'+ok+' из 5</big>'+(ok>=4?'Отлично! Ваш Threads на автопилоте. Ниже, что вы получите и что дальше.':'Неплохо. Посмотрите подсказки под вопросами.');go.textContent='Пройти заново';
+  window.dataLayer&&dataLayer.push({event:'free_test',score:ok});res.scrollIntoView({behavior:'smooth',block:'center'})};
+})();
+</script>
+</body></html>

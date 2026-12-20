@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MX3T5BTR');</script>
+<!-- End Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHBG3SNX34"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DHBG3SNX34');</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Cache-Control" content="no-cache, max-age=0">
+<title>Оплата · AI Академия</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Manrope,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f6fb;color:#0b1427;line-height:1.45}
+a{color:inherit}
+.top{background:#0b1427;color:#fff;padding:12px 16px}
+.top .in{max-width:640px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800}
+.brand i{display:inline-flex;width:32px;height:32px;border-radius:9px;background:#ff7a4d;align-items:center;justify-content:center;font-style:normal;color:#0b1427;font-size:13px}
+.top .back{font-size:14px;color:#c9d1e3;text-decoration:none}
+.sale{background:#f14635;color:#fff;text-align:center;font-size:14px;padding:8px 12px;font-weight:600}
+.sale b{font-variant-numeric:tabular-nums}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:26px;line-height:1.2;margin:4px 0 14px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.tiers button{border:2px solid #dfe4ee;background:#fff;border-radius:14px;padding:10px 4px;font:inherit;cursor:pointer;color:#0b1427;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tiers button span{font-size:13px;font-weight:700}
+.tiers button s{font-size:11.5px;color:#7a8398}
+.tiers button strong{font-size:16px}
+.tiers button[aria-pressed="true"]{border-color:#f14635;box-shadow:0 0 0 3px rgba(241,70,53,.15)}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(11,20,39,.07)}
+.card h2{margin:0 0 4px;font-size:20px}
+.tcode{margin:-2px 0 6px;font-size:12px;color:#8a93a6}
+.compose{margin:0 0 14px;color:#4a5468;font-size:14.5px}
+.sum{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff3f1;border:2px dashed #f14635;border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.sum small{display:block;font-size:13px;color:#4a5468;font-weight:600}
+.sum .big{font-size:40px;font-weight:800;line-height:1.05;letter-spacing:-.5px}
+.sum s{color:#7a8398;font-size:15px}
+.copy{border:0;background:#0b1427;color:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;padding:17px 16px;font-size:18px;font-weight:800;text-decoration:none;text-align:center;border:0;cursor:pointer}
+.kaspi{background:#f14635;color:#fff}
+.kaspi:hover{background:#d93a2b}
+.cardpay{background:#0b1427;color:#fff;margin-top:10px}
+.paid{background:#fff;color:#0b1427;border:2px solid #0b1427;font-size:16px;margin-top:12px;padding:14px}
+ol{margin:16px 0 4px;padding-left:20px}
+ol li{margin:0 0 10px}
+.note{font-size:13.5px;color:#5a6478;margin:14px 0 0}
+.legal{font-size:13px;color:#5a6478;margin:18px 0 0;text-align:center}
+.legal a{color:#5a6478}
+form{margin:0}.fld{margin:0 0 10px}.fld label{display:block;font-size:13px;font-weight:700;margin:0 0 4px;color:#33405a}
+.fld input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:2px solid #dfe4ee;border-radius:12px;background:#fff;color:#0b1427}
+.fld input:focus{outline:0;border-color:#f14635}.fld input.bad{border-color:#d93a2b;background:#fff6f5}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.err{color:#c0281b;font-size:14px;font-weight:600;margin:0 0 8px;min-height:0}
+.fine{font-size:12.5px;color:#5a6478;margin:8px 0 0;text-align:center}
+.done{background:#ecfbf1;border:2px solid #1a7f37;border-radius:16px;padding:16px;font-size:15.5px;line-height:1.5}
+.done .btn{margin-top:12px}
+button.btn[disabled]{opacity:.7;cursor:wait}
+.ok{display:none;color:#1a7f37;font-weight:700;font-size:13px;margin-top:6px}
+@media (max-width:380px){.sum .big{font-size:34px}.tiers button strong{font-size:15px}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MX3T5BTR" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<header class="top"><div class="in"><a class="brand" href="/academy-preview/start/"><i>AI</i>AI Академия</a><a class="back" href="/academy-preview/start/#buy">← К тарифам</a></div></header>
+<div class="sale" id="sale"></div>
+<main>
+  <h1>Оплата обучения</h1>
+  <div class="tiers" role="group" aria-label="Выберите тариф" id="tiers"></div>
+  <section class="card" aria-live="polite">
+    <h2 id="tname"></h2><p class="tcode" id="tcode"></p>
+    <p class="compose" id="tcomp"></p>
+    <div class="sum">
+      <div><small>Сумма к оплате, введите ровно её в Kaspi</small><div class="big" id="tsum"></div><s id="told"></s></div>
+      <button class="copy" type="button" id="copy">Скопировать сумму</button>
+    </div>
+    <div class="ok" id="copied">Сумма скопирована</div>
+    <form id="f" novalidate>
+      <div class="fld"><label for="fn">Имя</label><input id="fn" name="name" autocomplete="name" required maxlength="80" placeholder="Как к вам обращаться"></div>
+      <div class="fld"><label for="fp">Телефон</label><input id="fp" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="+7 7__ ___ __ __"></div>
+      <div class="fld"><label for="fe">Email для доступа</label><input id="fe" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120" placeholder="name@mail.kz"></div>
+      <input type="text" name="website" id="fw" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
+      <p class="err" id="ferr" role="alert"></p>
+      <button class="btn kaspi" id="kaspi" type="submit">Оплатить через Kaspi</button>
+      <p class="fine">Нажимая кнопку, вы соглашаетесь с <a href="/academy-preview/start/offer.html">условиями обучения</a> и <a href="/academy-preview/start/privacy.html">политикой конфиденциальности</a>.</p>
+    </form>
+    <div class="done" id="done" hidden><b>Заявка принята.</b> Открываем Kaspi. Оплатите <span id="dsum"></span>, и доступ к урокам придёт на <span id="dmail"></span> после сверки оплаты.<a class="btn kaspi" id="kaspi2" href="#" rel="noopener">Открыть Kaspi ещё раз</a></div>
+    <a class="btn cardpay" id="cardpay" href="#" target="_blank" rel="noopener" hidden>Оплатить картой</a>
+    <ol>
+      <li>Укажите имя, телефон и email и нажмите «Оплатить через Kaspi». На телефоне откроется приложение Kaspi, на компьютере QR-код.</li>
+      <li>Получатель: ТОО «OTES COMPANY». Введите сумму <b id="tsum2"></b> и подтвердите платёж.</li>
+      <li>После сверки оплаты мы пришлём на ваш email личную ссылку на уроки тарифа. Доступ на 12 месяцев. Номер заказа: <b id="order"></b>.</li>
+    </ol>
+    <p class="note">Можно оплатить с Kaspi Gold, Red или в кредит, если Kaspi предложит. Подписки на ИИ-сервисы в цену не входят.</p>
+  </section>
+  <p class="legal"><a href="/academy-preview/start/offer.html">Условия обучения</a> · <a href="/academy-preview/start/refund.html">Возврат</a> · <a href="/academy-preview/start/privacy.html">Конфиденциальность</a></p>
+</main>
+<script src="/academy-preview/assets/pay-config.js?v=20261216a"></script>
+<script>
+(function(){
+  var END=new Date('2026-12-20T23:59:59+05:00').getTime();
+  var T={start:['Базовый',9900,'6 уроков · 1 файл: 12 комплектов промптов'],pro:['Расширенный',11900,'45 уроков · 13 файлов: промпты, 12 бизнес-сценариев, SMM-тетрадь, 10 шаблонов сайтов'],max:['Максимум',14900,'45 уроков · 24 файла: всё из Profession, 5 коммерческих проектов, 10 учебных n8n-заготовок']};
+  var ORDER=['start','pro','max'],PHONE='77010999592',NB=' ';
+  function on(){return Date.now()<END}
+  function price(t){return on()?T[t][1]:T[t][1]*2}
+  function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,NB)+NB+'₸'}
+  function left(){var s=Math.max(0,Math.floor((END-Date.now())/1000)),d=Math.floor(s/86400);s%=86400;var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);s%=60;function p(x){return(x<10?'0':'')+x}return(d?d+' д ':'')+p(h)+':'+p(m)+':'+p(s)}
+  function okUrl(u,k){try{var x=new URL(u);return x.protocol==='https:'&&(!k||/(^|\.)kaspi\.kz$/.test(x.hostname))}catch(e){return false}}
+  var C=window.ACAD_PAY||{};
+  function kaspi(t){var u=(C.kaspiByTier&&C.kaspiByTier[t])||C.kaspi||'';return okUrl(u,true)?u:''}
+  function card(t){var u=(C.cardByTier&&C.cardByTier[t])||C.card||'';return okUrl(u,false)?u:''}
+  var q=new URLSearchParams(location.search),tier=T[q.get('tier')]?q.get('tier'):'start';
+  var oid;try{oid=sessionStorage.getItem('acad_order')}catch(e){}
+  if(!oid){oid='AA-'+Math.random().toString(36).slice(2,7).toUpperCase();try{sessionStorage.setItem('acad_order',oid)}catch(e){}}
+  function $(i){return document.getElementById(i)}
+  function src(){try{var s=JSON.parse(sessionStorage.getItem('acad_src')||'{}');return[s.utm_source||(s.gclid?'google':''),s.utm_campaign].filter(Boolean).join(' / ')}catch(e){return''}}
+  function wa(text){return 'https://wa.me/'+PHONE+'?text='+encodeURIComponent(text)}
+  function tiers(){var h='';ORDER.forEach(function(t){h+='<button type="button" data-t="'+t+'" aria-pressed="'+(t===tier)+'"><span>'+T[t][0]+'</span>'+(on()?'<s>'+fmt(T[t][1]*2)+'</s>':'')+'<strong>'+fmt(price(t))+'</strong></button>'});$('tiers').innerHTML=h}
+  function render(){
+    tiers();
+    $('sale').innerHTML=on()?'Акция −50% до 20 декабря · осталось <b id="left">'+left()+'</b>':'Оплата через Kaspi';
+    $('tname').textContent='Тариф '+T[tier][0];$('tcode').textContent='в условиях обучения: '+({start:'Start',pro:'Profession',max:'Business'})[tier];
+    $('tcomp').textContent=T[tier][2]+' · доступ 12 месяцев';
+    $('tsum').textContent=fmt(price(tier));$('tsum2').textContent=fmt(price(tier));
+    $('told').textContent=on()?'Цена с 21 декабря: '+fmt(T[tier][1]*2):'';
+    $('order').textContent=oid;
+    var k=kaspi(tier);
+    $('kaspi').textContent='Оплатить через Kaspi '+fmt(price(tier));if(k)$('kaspi2').href=k;
+    var c=card(tier);$('cardpay').hidden=!c;if(c)$('cardpay').href=c;
+    document.title='Оплата '+T[tier][0]+' · AI Академия';
+  }
+  /* Одно begin_checkout на тариф: если пользователь уже нажал кнопку оплаты на сайте в последние 30 минут, повтор не шлём */
+  function checkout(method){
+    var last='';try{last=sessionStorage.getItem('acad_bc')||''}catch(e){}
+    var p=last.split('|');if(p[0]===tier&&Date.now()-(+p[1]||0)<1800000)return;
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'begin_checkout',tariff:tier,value:price(tier),currency:'KZT'});
+    try{sessionStorage.setItem('acad_bc',tier+'|'+Date.now())}catch(e){}
+  }
+  $('tiers').addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;tier=b.dataset.t;history.replaceState(null,'','?tier='+tier);render()});
+  function bad(id,on){$(id).classList.toggle('bad',on);return on}
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('fn').value.trim(),ph=$('fp').value.trim(),em=$('fe').value.trim(),dg=ph.replace(/\D/g,'');
+    var b1=bad('fn',n.length<2),b2=bad('fp',dg.length<10||dg.length>15),b3=bad('fe',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em));
+    if(b1||b2||b3){$('ferr').textContent='Проверьте '+[b1?'имя':'',b2?'телефон':'',b3?'email':''].filter(Boolean).join(', ')+'.';return}
+    $('ferr').textContent='';var k=kaspi(tier);var btn=$('kaspi');btn.disabled=true;btn.textContent='Отправляем заявку…';
+    checkout('kaspi');
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'payment_form_submit',tariff:tier,value:price(tier),currency:'KZT'});
+    var fd=new FormData();fd.append('name',n);fd.append('phone',ph);fd.append('email',em);fd.append('tier',tier);fd.append('order',oid);fd.append('src',src());fd.append('website',$('fw').value);
+    var go=function(){try{localStorage.setItem('acad_sent',JSON.stringify({t:tier,o:oid,e:em,at:Date.now()}))}catch(x){}
+      $('f').hidden=true;$('done').hidden=false;$('dsum').textContent=fmt(price(tier));$('dmail').textContent=em;
+      if(k)setTimeout(function(){location.href=k},1500)};
+    var fired=false,to=setTimeout(function(){if(fired)return;fired=true;go()},6000);
+    fetch('/academy-preview/start/pay/order.php',{method:'POST',body:fd,keepalive:true}).then(function(r){return r.json()}).catch(function(){return{ok:false}}).then(function(j){clearTimeout(to);if(fired)return;fired=true;
+      if(j&&j.error==='invalid'){btn.disabled=false;render();$('ferr').textContent='Проверьте данные и попробуйте ещё раз.';return}
+      go()});
+  });
+  $('cardpay').addEventListener('click',function(){checkout('card')});
+  $('paid').addEventListener('click',function(){window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'payment_reported',tariff:tier,value:price(tier),currency:'KZT'})});
+  $('copy').addEventListener('click',function(){var v=String(price(tier));function done(){$('copied').style.display='block';setTimeout(function(){$('copied').style.display='none'},2000)}if(navigator.clipboard)navigator.clipboard.writeText(v).then(done,function(){});else done()});
+  render();
+  setInterval(function(){var l=$('left');if(l)l.textContent=left();if(!on()&&l)render()},1000);
+})();
+</script>
+</body>
+</html>

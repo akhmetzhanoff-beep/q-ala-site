@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Оплата через Kaspi · БИЗНЕС + AI</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="bplus-favicon.svg" type="image/svg+xml">
+<script src="bplus-pay2.js?v=1"></script>
+<link rel="stylesheet" href="bplus-v51.css?v=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DHBG3SNX34"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-DHBG3SNX34');gtag('config','AW-18621183889');</script>
+<style>
+body{padding-bottom:0}
+.co{min-height:100vh;display:grid;align-content:start;gap:18px;padding:22px 0 40px}
+.co-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.co-top a{text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px}
+.co-top .lg{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;display:grid;place-items:center;font-size:14px}
+.co-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:5px}
+.co-tabs a{text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:10px 4px;border-radius:12px;color:var(--ink2)}
+.co-tabs a.on{background:var(--ink);color:#fff}
+.co-card{background:#fff;border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:var(--sh);display:grid;gap:14px;max-width:620px;width:100%}
+.co-card h1{font-size:clamp(28px,5vw,40px)}
+.co-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 14px}
+.co-price .now{font-size:clamp(40px,8vw,56px);font-weight:800;letter-spacing:-.03em}
+.co-price s{font-size:20px;color:var(--muted)}
+.co-price .off{background:var(--kaspi);color:#fff;font-weight:800;border-radius:10px;padding:4px 10px;font-size:15px}
+.co-cd{font-weight:700;color:var(--kaspi);font-variant-numeric:tabular-nums}
+.co-card ul{margin:0;padding-left:20px;display:grid;gap:4px;color:var(--ink2)}
+.co-card .btn{width:100%;min-height:62px;font-size:18px}
+.co-wait{display:none;background:#FFF4F2;border:1px solid #FFD2CB;border-radius:14px;padding:12px 14px;font-size:15px}
+.co-fine{font-size:13px;color:var(--muted);margin:0}.co-fine a{color:var(--ink2)}
+.wrap.co{width:min(620px,100% - 32px)}
+.co-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:c}
+.co-steps li{counter-increment:c;display:grid;grid-template-columns:32px 1fr;gap:2px 12px;background:var(--paper);border-radius:16px;padding:12px 14px}
+.co-steps li:before{content:counter(c);grid-row:span 2;width:32px;height:32px;border-radius:50%;background:var(--kaspi);color:#fff;font-weight:800;display:grid;place-items:center}
+.co-steps b{font-size:16px}.co-steps span{font-size:14px;color:var(--muted)}
+.co-steps .co-amt,.co-steps .co-amt span{color:var(--kaspi);font-size:24px;font-weight:800;white-space:nowrap}
+.co-copy{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin-left:4px}
+.co-steps code{font-family:inherit;font-weight:700;color:var(--ink);background:#fff;border-radius:6px;padding:1px 6px}
+</style>
+</head>
+<body>
+<main class="wrap co">
+  <div class="co-top"><a href="index.html"><span class="lg">B+</span>БИЗНЕС + AI</a><a href="index.html#pricing" style="font-weight:700;font-size:14px">← Все тарифы</a></div>
+  <nav class="co-tabs" aria-label="Тариф"><a href="?tier=start" data-t="start">Start</a><a href="?tier=pro" data-t="pro">Profession</a><a href="?tier=max" data-t="max">Business</a></nav>
+  <section class="co-card">
+    <span class="eyebrow">Оформление заказа</span>
+    <h1 id="coName">Business</h1>
+    <p id="coSub" style="margin:0;color:var(--muted)"></p>
+    <div class="co-price"><span class="now"><span id="coNow">20 900</span> ₸</span><s id="coWas">41 800 ₸</s><span class="off" id="coOff">−50%</span></div>
+    <div class="co-cd" id="coCd">Новогодняя цена до 31 декабря</div>
+    <ul id="coList"></ul>
+    <ol class="co-steps">
+      <li><b>Нажмите «Оплатить через Kaspi»</b><span>Откроется Kaspi: приложение на телефоне или QR-код на компьютере. Получатель ТОО «OTES COMPANY».</span></li>
+      <li><b>Введите сумму <span class="co-amt"><span id="coAmt">17 900</span> ₸</span></b><span>Сумма вводится вручную, точно как здесь. <button type="button" class="co-copy" id="coCopy">Скопировать сумму</button></span></li>
+      <li><b>Если Kaspi предложит комментарий</b><span>напишите тариф и ваш email: <code id="coCmt">Profession, ваш email</code></span></li>
+    </ol>
+    <a class="btn btn-kaspi" id="coPay" href="#" target="_blank" rel="noopener"><i class="kaspi-dot"></i>Оплатить через Kaspi</a>
+    <div class="co-wait" id="coWait">Ссылка на оплату подключается. Обновите страницу немного позже.</div>
+    <p class="co-fine">Разовый платёж, доступ к урокам тарифа 12 месяцев. Подписки ИИ-сервисов и рекламный бюджет оплачиваются отдельно. Оплачивая, вы принимаете <a href="offer.html">публичную оферту</a>. <a href="refund.html">Условия возврата</a> · <a href="privacy.html">Конфиденциальность</a>.</p>
+    <p class="co-fine">ТОО «OTES COMPANY» · БИН 211040003575 · Астана</p>
+  </section>
+</main>
+<script>
+(function(){
+var T={start:{n:'Start',sub:'ChatGPT и Claude для ежедневных задач',p:[14900,29800],l:['6 уроков ChatGPT и Claude','Библиотека: 1 файл, 12 комплектов промптов','Брифы и тексты для рекламы','3 демоурока AI SMM','Тест по модулю, заметки и прогресс']},
+pro:{n:'Profession',sub:'Реклама и соцсети с ИИ: себе или клиентам',p:[17900,35800],l:['Все 45 уроков программы','Маршрут AI-реклама: Google Ads, таргет, аналитика','Полный AI SMM: 21 урок','ИИ-агенты и автоматизация в n8n','Библиотека: 13 файлов, 10 шаблонов сайтов']},
+max:{n:'Business',sub:'ИИ в рекламе, продажах и управлении компанией',p:[20900,41800],l:['Всё из Profession: 45 уроков','Библиотека: 24 файла','10 учебных n8n-заготовок и 5 коммерческих проектов','Отчёты, P&L и CRM для своей компании','Каркас внедрения: экономика, роли, контроль']}};
+var q=new URLSearchParams(location.search),t=q.get('tier');if(!T[t])t='max';var d=T[t];
+var deadline=new Date('2027-01-01T00:00:00+05:00').getTime(),on=Date.now()<deadline;
+function f(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+document.getElementById('coName').textContent=d.n;document.getElementById('coSub').textContent=d.sub;
+document.getElementById('coNow').textContent=f(on?d.p[0]:d.p[1]);
+if(on){document.getElementById('coWas').textContent=f(d.p[1])+' ₸'}else{['coWas','coOff','coCd'].forEach(function(i){document.getElementById(i).style.display='none'})}
+document.getElementById('coList').innerHTML=d.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+document.querySelectorAll('.co-tabs a').forEach(function(a){var tt=a.getAttribute('data-t');if(tt===t)a.className='on';var u=new URLSearchParams(location.search);u.set('tier',tt);a.href='?'+u.toString()});
+var P=window.BPLUS_PAY||{},link=(P.byTier&&P.byTier[t])||P.link||'',btn=document.getElementById('coPay');
+var val=on?d.p[0]:d.p[1];
+document.getElementById('coAmt').textContent=f(val);document.getElementById('coCmt').textContent=d.n+', ваш email';
+gtag('event','view_checkout',{currency:'KZT',value:val,tier:d.n});
+document.getElementById('coCopy').addEventListener('click',function(){var b=this;try{navigator.clipboard.writeText(String(val)).then(function(){b.textContent='Скопировано: '+val})}catch(e){b.textContent=String(val)}});
+if(link){btn.href=link}else{btn.href='#';btn.addEventListener('click',function(e){e.preventDefault();document.getElementById('coWait').style.display='block'})}
+btn.addEventListener('click',function(){dataLayer.push({event:'begin_checkout',tariff:t,value:val,currency:'KZT'});gtag('event','kaspi_pay_click',{currency:'KZT',value:val,tier:d.n,tariff:t});gtag('event','add_payment_info',{currency:'KZT',value:val,payment_type:'kaspi',items:[{item_id:'max_'+t,item_name:'БИЗНЕС + AI '+d.n,price:val}]})});
+function tick(){var x=deadline-Date.now();if(x<=0)return;var dd=Math.floor(x/864e5),h=Math.floor(x%864e5/36e5),m=Math.floor(x%36e5/6e4),s=Math.floor(x%6e4/1e3);function z(n){return(n<10?'0':'')+n}
+document.getElementById('coCd').textContent='Цена −50% ещё '+dd+' дн '+z(h)+':'+z(m)+':'+z(s)}
+if(on){tick();setInterval(tick,1000)}
+})();
+</script>
+</body>
+</html>

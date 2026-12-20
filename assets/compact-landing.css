@@ -1,0 +1,331 @@
+/* Compact examples for the two explicitly opted-in storefronts only.
+   Pricing, the syllabus and the third storefront retain their original layouts. */
+body[data-compact-landing="true"] main > .section {
+  padding-block: 76px;
+}
+
+body[data-compact-landing="true"] .section-head {
+  margin-bottom: 28px;
+}
+
+body[data-compact-landing="true"] .compact-carousel {
+  --compact-control-bg: var(--panel);
+  --compact-control-ink: var(--ink);
+  --compact-control-border: var(--line);
+  --compact-muted: var(--muted);
+  --compact-focus: var(--accent);
+  min-width: 0;
+  max-width: 100%;
+}
+
+body[data-compact-landing="true"] #outcomes .compact-carousel {
+  --compact-control-bg: #f6f8ff;
+  --compact-control-ink: #152b40;
+  --compact-control-border: #f6f8ff;
+  --compact-muted: #c4d1e4;
+  --compact-focus: var(--os-accent, #d0f28c);
+}
+
+/* These rails also remain natively swipeable when enhancement is unavailable. */
+body[data-compact-landing="true"] :is(
+  #applications .jobs-grid,
+  #outcomes .os-grid,
+  #ai-smm .studio-steps,
+  #ai-smm .smm-deliverables,
+  #business .business-extras
+) {
+  --compact-gap: 18px;
+  display: grid;
+  grid-template-columns: none;
+  grid-template-rows: auto;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 36px) / 2.65);
+  gap: var(--compact-gap);
+  align-items: start;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 5px 3px 14px;
+  scroll-padding-inline: 3px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--line);
+  -webkit-overflow-scrolling: touch;
+}
+
+body[data-compact-landing="true"] :is(
+  #applications .jobs-grid,
+  #outcomes .os-grid,
+  #ai-smm .studio-steps,
+  #ai-smm .smm-deliverables,
+  #business .business-extras
+) > * {
+  min-width: 0;
+  max-width: none;
+  width: auto;
+  margin-inline: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  overflow-wrap: break-word;
+}
+
+body[data-compact-landing="true"] :is(
+  #applications .jobs-grid,
+  #ai-smm .smm-deliverables,
+  #business .business-extras
+) {
+  align-items: stretch;
+}
+
+body[data-compact-landing="true"] .compact-rail:focus-visible,
+body[data-compact-landing="true"] .compact-carousel-button:focus-visible {
+  outline: 3px solid var(--compact-focus, var(--accent));
+  outline-offset: 3px;
+}
+
+body[data-compact-landing="true"] .compact-carousel-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: 4px;
+  min-height: 46px;
+}
+
+body[data-compact-landing="true"] .compact-carousel-hint {
+  margin: 0;
+  color: var(--compact-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+body[data-compact-landing="true"] .compact-carousel-navigation {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+
+body[data-compact-landing="true"] .compact-carousel-count {
+  min-width: 66px;
+  color: var(--compact-muted);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+body[data-compact-landing="true"] .compact-carousel-button {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--compact-control-border);
+  border-radius: 50%;
+  color: var(--compact-control-ink);
+  background: var(--compact-control-bg);
+  box-shadow: none;
+  cursor: pointer;
+  transition: opacity .15s ease, border-color .15s ease;
+}
+
+body[data-compact-landing="true"] .compact-carousel-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-compact-landing="true"] .compact-carousel-button:hover:not(:disabled) {
+  border-color: var(--compact-focus);
+}
+
+body[data-compact-landing="true"] .compact-carousel-button:disabled {
+  opacity: .38;
+  cursor: default;
+}
+
+/* The existing six SMM tabs still activate their own panels and keyboard logic. */
+body[data-compact-landing="true"] #ai-smm .smm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+body[data-compact-landing="true"] #ai-smm .smm-layout > div {
+  min-width: 0;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-steps {
+  align-items: stretch;
+  margin-bottom: 0;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step small {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step .step-num {
+  padding-top: 2px;
+  font-size: 11px;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step > .icon {
+  display: none;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-step[aria-selected="true"] {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-stage {
+  position: relative;
+  top: auto;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-body {
+  min-height: 0;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-panel {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+body[data-compact-landing="true"] #ai-smm .studio-controls {
+  margin-top: 12px;
+}
+
+body[data-compact-landing="true"] #ai-smm .smm-deliverables {
+  margin-top: 28px;
+  padding-top: 22px;
+}
+
+body[data-compact-landing="true"] #business .business-extras {
+  margin-top: 24px;
+}
+
+@media (min-width: 761px) and (max-width: 1099px) {
+  body[data-compact-landing="true"] :is(
+    #applications .jobs-grid,
+    #outcomes .os-grid,
+    #ai-smm .studio-steps,
+    #ai-smm .smm-deliverables,
+    #business .business-extras
+  ) {
+    grid-auto-columns: calc((100% - 18px) / 2.15);
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-compact-landing="true"] main > .section {
+    padding-block: 49px;
+  }
+
+  body[data-compact-landing="true"] :is(.section-head, .os-heading) {
+    margin-bottom: 23px;
+  }
+
+  body[data-compact-landing="true"] :is(
+    #applications .jobs-grid,
+    #outcomes .os-grid,
+    #ai-smm .studio-steps,
+    #ai-smm .smm-deliverables,
+    #business .business-extras
+  ) {
+    --compact-gap: 14px;
+    grid-auto-columns: 88%;
+  }
+
+  body[data-compact-landing="true"] .compact-carousel-controls {
+    gap: 10px;
+  }
+
+  body[data-compact-landing="true"] .compact-carousel-hint {
+    max-width: 155px;
+    font-size: 11px;
+  }
+
+  body[data-compact-landing="true"] .compact-carousel-navigation {
+    gap: 5px;
+  }
+
+  body[data-compact-landing="true"] .compact-carousel-count {
+    min-width: 58px;
+    font-size: 11px;
+  }
+
+  body[data-compact-landing="true"] #ai-smm .smm-layout {
+    gap: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-compact-landing="true"] .compact-rail,
+  body[data-compact-landing="true"] :is(
+    #applications .jobs-grid,
+    #outcomes .os-grid,
+    #ai-smm .studio-steps,
+    #ai-smm .smm-deliverables,
+    #business .business-extras
+  ) {
+    scroll-behavior: auto;
+  }
+
+  body[data-compact-landing="true"] .compact-carousel-button {
+    transition: none;
+  }
+}
+
+@media print {
+  body[data-compact-landing="true"] .compact-carousel-controls {
+    display: none;
+  }
+
+  body[data-compact-landing="true"] :is(
+    #applications .jobs-grid,
+    #outcomes .os-grid,
+    #ai-smm .studio-steps,
+    #ai-smm .smm-deliverables,
+    #business .business-extras
+  ) {
+    display: block;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  body[data-compact-landing="true"] .compact-rail > * {
+    break-inside: avoid;
+    margin-bottom: 16px;
+  }
+}
